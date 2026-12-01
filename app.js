@@ -145,7 +145,17 @@ function createApp({ serveStatic = true } = {}) {
       res.sendFile(path.join(root, "admin", "preview.html"));
     });
 
-    app.use(express.static(root, { index: "index.html", dotfiles: "deny" }));
+    // Serve only public files. Never expose the project root: it holds the
+    // SQLite database, server source and private data files.
+    const staticOpts = { dotfiles: "deny", index: false };
+    app.use("/assets", express.static(path.join(root, "assets"), staticOpts));
+    app.use("/careers", express.static(path.join(root, "careers"), staticOpts));
+    app.use("/admin", express.static(path.join(root, "admin"), staticOpts));
+    const publicFiles = ["index.html", "privacy.html", "script.js", "styles.css"];
+    app.get(["/", ...publicFiles.map((f) => `/${f}`)], (req, res) => {
+      const file = req.path === "/" ? "index.html" : req.path.slice(1);
+      res.sendFile(path.join(root, file));
+    });
   }
 
   return app;

@@ -1,72 +1,31 @@
 {
-  "version": 2,
-  "builds": [
-    {
-      "src": "api/index.js",
-      "use": "@vercel/node"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.js": {
+      "maxDuration": 30
     }
-  ],
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "/api/index.js"
-    },
-    {
-      "src": "/careers",
-      "dest": "/careers/index.html"
-    },
-    {
-      "src": "/careers/",
-      "dest": "/careers/index.html"
-    },
-    {
-      "src": "/careers/([^/.]+)",
-      "dest": "/careers/job.html"
-    },
-    {
-      "src": "/privacy",
-      "dest": "/privacy.html"
-    },
-    {
-      "src": "/admin/login",
-      "dest": "/admin/login.html"
-    },
-    {
-      "src": "/admin/hiring",
-      "dest": "/admin/hiring.html"
-    },
-    {
-      "src": "/admin/hiring/preview/([^/.]+)",
-      "dest": "/admin/preview.html"
-    },
-    {
-      "src": "/(.*\\.(html|css|js|svg|png|jpg|jpeg|gif|ico|json))",
-      "headers": {
-        "cache-control": "public, max-age=31536000, immutable"
-      }
-    },
-    {
-      "src": "/(.*)",
-      "dest": "/index.html"
-    }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index.js" },
+    { "source": "/careers", "destination": "/careers/index.html" },
+    { "source": "/careers/:slug", "destination": "/careers/job.html" },
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/admin/login", "destination": "/admin/login.html" },
+    { "source": "/admin/hiring", "destination": "/admin/hiring.html" },
+    { "source": "/admin/hiring/preview/:id", "destination": "/admin/preview.html" }
   ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
-        },
-        {
-          "key": "X-XSS-Protection",
-          "value": "1; mode=block"
-        }
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     }
   ]
 }
