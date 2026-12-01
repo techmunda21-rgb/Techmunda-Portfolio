@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers — TechMunda</title>
+  <meta name="description" content="Join TechMunda. Explore open roles in engineering, design, AI, and growth." />
+  <meta property="og:title" content="Careers — TechMunda" />
+  <meta property="og:description" content="Build future-ready products with TechMunda." />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="/careers" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/careers/careers.css" />
+</head>
+<body>
+  <div id="shell-nav"></div>
+  <main id="main" class="page">
+    <div class="container">
+      <p class="section-label">Careers</p>
+      <h1 class="page-title">Build with TechMunda.</h1>
+      <p class="page-sub">
+        We ship AI-first products for startups and enterprises. Join a small team that values craft,
+        ownership, and practical delivery — from cloud to code to campaigns.
+      </p>
+
+      <form class="filters" id="filters" role="search" aria-label="Filter open roles">
+        <label class="sr-only" for="q">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search roles" autocomplete="off" />
+        <label class="sr-only" for="department">Department</label>
+        <select id="department" name="department">
+          <option value="">All departments</option>
+        </select>
+        <label class="sr-only" for="location">Location</label>
+        <select id="location" name="location">
+          <option value="">All locations</option>
+        </select>
+        <label class="sr-only" for="work_mode">Work mode</label>
+        <select id="work_mode" name="work_mode">
+          <option value="">All work modes</option>
+          <option value="remote">Remote</option>
+          <option value="hybrid">Hybrid</option>
+          <option value="onsite">Onsite</option>
+        </select>
+        <label class="sr-only" for="employment_type">Employment type</label>
+        <select id="employment_type" name="employment_type">
+          <option value="">All types</option>
+          <option value="full_time">Full time</option>
+          <option value="part_time">Part time</option>
+          <option value="contract">Contract</option>
+          <option value="internship">Internship</option>
+        </select>
+      </form>
+
+      <div id="status" class="state-box" role="status" aria-live="polite">Loading open roles…</div>
+      <div id="jobs" class="job-list" hidden></div>
+    </div>
+  </main>
+  <div id="shell-footer"></div>
+  <script src="/careers/shared.js"></script>
+  <script>
+    document.getElementById("shell-nav").innerHTML = TMCareers.navHtml("careers");
+    document.getElementById("shell-footer").innerHTML = TMCareers.footerHtml();
+    TMCareers.bindNav();
+
+    const statusEl = document.getElementById("status");
+    const jobsEl = document.getElementById("jobs");
+    const filters = document.getElementById("filters");
+    let allJobs = [];
+
+    function fillOptions(selectId, values) {
+      const el = document.getElementById(selectId);
+      const current = el.value;
+      const unique = [...new Set(values.filter(Boolean))].sort();
+      el.innerHTML = el.options[0].outerHTML + unique.map(v =>
+        `<option value="${TMCareers.escapeHtml(v)}">${TMCareers.escapeHtml(v)}</option>`
+      ).join("");
+      el.value = current;
+    }
+
+    function render(jobs) {
+      if (!jobs.length) {
+        jobsEl.hidden = true;
+        statusEl.hidden = false;
+        statusEl.className = "empty-box";
+        statusEl.textContent = "No open roles match your filters right now. Check back soon — or send a general note via Contact.";
+        return;
+      }
+      statusEl.hidden = true;
+      jobsEl.hidden = false;
+      jobsEl.innerHTML = jobs.map(job => `
+        <a class="job-item" href="/careers/${encodeURIComponent(job.slug)}">
+          <h2>${TMCareers.escapeHtml(job.title)}</h2>
+          <div class="job-meta">
+            ${job.location ? `<span class="meta-chip">${TMCareers.escapeHtml(job.location)}</span>` : ""}
+            <span class="meta-chip">${TMCareers.escapeHtml(TMCareers.formatLabel(job.work_mode))}</span>
+            <span class="meta-chip">${TMCareers.escapeHtml(TMCareers.formatLabel(job.employment_type))}</span>
+            ${job.department ? `<span class="meta-chip">${TMCareers.escapeHtml(job.department)}</span>` : ""}
+          </div>
+          <p>${TMCareers.escapeHtml(job.short_description || "View role details and apply.")}</p>
+          ${job.application_deadline ? `<div class="job-deadline">Closes ${TMCareers.escapeHtml(new Date(job.application_deadline).toLocaleDateString())}</div>` : ""}
+        </a>
+      `).join("");
+    }
+
+    function applyFilters() {
+      const fd = new FormData(filters);
+      const q = String(fd.get("q") || "").toLowerCase().trim();
+      const department = fd.get("department");
+      const location = fd.get("location");
+      const work_mode = fd.get("work_mode");
+      const employment_type = fd.get("employment_type");
+      const filtered = allJobs.filter(job => {
+        if (department && job.department !== department) return false;
+        if (location && job.location !== location) return false;
+        if (work_mode && job.work_mode !== work_mode) return false;
+        if (employment_type && job.employment_type !== employment_type) return false;
+        if (q) {
+          const hay = `${job.title} ${job.short_description || ""} ${job.department || ""} ${job.location || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      render(filtered);
+    }
+
+    async function load() {
+      try {
+        const res = await fetch("/api/careers/jobs");
+        if (!res.ok) throw new Error("load failed");
+        const data = await res.json();
+        allJobs = data.jobs || [];
+        fillOptions("department", allJobs.map(j => j.department));
+        fillOptions("location", allJobs.map(j => j.location));
+        if (!allJobs.length) {
+          statusEl.className = "empty-box";
+          statusEl.textContent = "We do not have any open positions at the moment. Follow TechMunda or check back later.";
+          return;
+        }
+        applyFilters();
+      } catch {
+        statusEl.className = "error-box";
+        statusEl.textContent = "Could not load open roles. Please refresh and try again.";
+      }
+    }
+
+    filters.addEventListener("input", applyFilters);
+    filters.addEventListener("change", applyFilters);
+    load();
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hiring Admin Login — TechMunda</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <div class="wrap" style="max-width:420px;padding-top:4rem">
+    <div class="brand">Tech<span>Munda</span> Hiring</div>
+    <div class="card">
+      <h1>Staff sign in</h1>
+      <p class="muted" style="margin-bottom:1rem">Authorized TechMunda hiring staff only. There is no public registration.</p>
+      <form id="login-form">
+        <label>Username<input name="username" autocomplete="username" required /></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required /></label>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <script>
+    (async () => {
+      try {
+        const me = await fetch("/api/auth/me", { credentials: "include" });
+        if (me.ok) location.replace("/admin/hiring");
+      } catch {}
+    })();
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const status = document.getElementById("status");
+      status.className = "status";
+      status.textContent = "Signing in…";
+      const fd = new FormData(e.target);
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            username: fd.get("username"),
+            password: fd.get("password")
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          status.className = "status error";
+          status.textContent = data.error || "Login failed.";
+          return;
+        }
+        location.href = "/admin/hiring";
+      } catch {
+        status.className = "status error";
+        status.textContent = "Network error.";
+      }
+    });
+  </script>
+</body>
+</html>

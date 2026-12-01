@@ -1,1024 +1,999 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TechMunda | Smart, Scalable & Future-Ready Tech Solutions</title>
-    <meta
-      name="description"
-      content="TechMunda builds smart, scalable and future‑ready technology solutions — from AI & automation to web, mobile, cloud and digital transformation consulting."
-    />
-    <meta
-      name="keywords"
-      content="TechMunda, software development, AI, automation, web development, mobile apps, cloud, DevOps, UI UX, IT consulting"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <!-- ================= NAVBAR ================= -->
-    <header class="site-header">
-      <div class="container nav-container">
-        <a href="#home" class="brand">
-          <div class="brand-mark">
-            <img src="assets/techmunda-logo.svg" alt="TechMunda Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="logo-fallback" style="display: none;">TM</div>
-          </div>
-          <div class="brand-text">
-            <span class="brand-name">TechMunda</span>
-            <span class="brand-tagline">AI‑First Tech Studio</span>
-          </div>
-        </a>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TechMunda — AI-First Technology Partner</title>
+<meta name="description" content="TechMunda builds AI agents, data platforms, web and mobile products, cloud infrastructure and growth marketing for startups and enterprises worldwide." />
+<meta property="og:title" content="TechMunda — AI-First Technology Partner" />
+<meta property="og:description" content="AI agents, data, web, mobile, DevOps, design and marketing — under one roof." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="/assets/logo.jpeg" />
+<meta name="theme-color" content="#07080a" />
+<link rel="icon" href="/assets/logo.jpeg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ── TOKENS ─────────────────────────────────────────────── */
+  :root{
+    --bg:#07080a; --surface:#0d0f12; --surface-2:#13161a; --surface-3:#1a1e23;
+    --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.13);
+    --text:#f1f3ee; --muted:#9ba19a; --dim:#646a64;
+    --lime:#9be81f; --lime-2:#b6f45a; --lime-ink:#0b1200;
+    --lime-soft:rgba(155,232,31,.09); --lime-line:rgba(155,232,31,.28);
+    --display:'Sora',system-ui,sans-serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+    --r-sm:8px; --r:14px; --r-lg:22px;
+    --wrap:1180px; --nav-h:68px;
+    --ease:cubic-bezier(.2,.7,.2,1);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px}
+  a{color:inherit;text-decoration:none}
+  img,svg{display:block;max-width:100%}
+  button,input,select,textarea{font:inherit;color:inherit}
+  ::selection{background:var(--lime);color:var(--lime-ink)}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip{position:absolute;left:16px;top:-60px;z-index:300;background:var(--lime);color:var(--lime-ink);padding:.6rem 1rem;border-radius:var(--r-sm);font-weight:600}
+  .skip:focus{top:12px}
 
-        <nav class="nav" aria-label="Primary">
-          <button
-            class="nav-toggle"
-            aria-expanded="false"
-            aria-controls="primary-nav"
-          >
-            <span></span><span></span>
-          </button>
-          <ul id="primary-nav" class="nav-links">
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
-            <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#reviews">Reviews</a></li>
-            <li><a href="#founder">Founder</a></li>
-            <li><a href="#insights">Insights</a></li>
-            <li><a href="#contact">Contact</a></li>
-          </ul>
-        </nav>
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .accent{color:var(--lime)}
 
-        <a href="#contact" class="btn btn-sm btn-outline cta-top">Get a Quote</a>
-      </div>
-    </header>
+  /* ── BUTTONS ────────────────────────────────────────────── */
+  .btn{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--sans);font-weight:600;font-size:.95rem;padding:.85rem 1.35rem;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background .2s,border-color .2s,color .2s;white-space:nowrap}
+  .btn svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn-primary{background:var(--lime);color:var(--lime-ink)}
+  .btn-primary:hover{background:var(--lime-2)}
+  .btn-ghost{border-color:var(--line-2);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--text)}
+  .btn-sm{padding:.6rem 1.05rem;font-size:.88rem}
 
-    <main>
-      <!-- ================= HERO ================= -->
-      <section id="home" class="section hero">
-        <div class="container hero-grid">
-          <div class="hero-content">
-            <p class="eyebrow">TechMunda • AI‑First Technology Partner</p>
-            <h1>
-              Building
-              <span class="accent">Smart, Scalable &amp; Future‑Ready</span>
-              Tech Solutions.
-            </h1>
-            <p class="hero-subtitle">
-              We design, build and scale intelligent digital products — from
-              enterprise software and mobile apps to AI‑driven automation,
-              analytics and cloud‑native platforms.
-            </p>
-            <div class="hero-actions">
-              <a href="#contact" class="btn">Contact Us</a>
-              <a href="#services" class="btn btn-outline">View Services</a>
-              <button class="link-btn" data-scroll="#reviews">
-                ★ See what clients say
-              </button>
-            </div>
+  /* ── NAV ────────────────────────────────────────────────── */
+  .nav{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--nav-h);transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+  .nav.scrolled{background:rgba(7,8,10,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom-color:var(--line)}
+  .nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:600;font-size:1.12rem;letter-spacing:-.02em}
+  .brand svg{width:30px;height:30px;flex-shrink:0}
+  .brand b{font-weight:600;color:var(--lime)}
+  .nav-links{display:flex;gap:.25rem;list-style:none}
+  .nav-links a{display:block;padding:.5rem .8rem;border-radius:999px;font-size:.9rem;color:var(--muted);transition:color .2s,background .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-links a.active{color:var(--text);background:var(--surface-2)}
+  .nav-cta{display:flex;align-items:center;gap:.75rem}
+  .menu-btn{display:none;width:42px;height:42px;border-radius:999px;border:1px solid var(--line-2);background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center}
+  .menu-btn span{display:block;width:16px;height:1.5px;background:var(--text);transition:transform .25s var(--ease),opacity .2s}
+  .menu-btn span+span{margin-top:4px}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+  .mobile-menu{position:fixed;inset:var(--nav-h) 0 0 0;z-index:99;background:rgba(7,8,10,.97);backdrop-filter:blur(18px);padding:1.5rem 24px 2rem;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+  .mobile-menu.open{opacity:1;visibility:visible;transform:none}
+  .mobile-menu a{font-family:var(--display);font-size:1.6rem;font-weight:500;letter-spacing:-.02em;padding:.7rem 0;border-bottom:1px solid var(--line);color:var(--muted)}
+  .mobile-menu a:hover{color:var(--text)}
+  .mobile-menu a.btn{margin-top:1.75rem;justify-content:center;font-family:var(--sans);font-size:1rem;letter-spacing:0;padding:.95rem 1.35rem;border-bottom:none;color:var(--lime-ink)}
 
-            <div class="hero-metrics">
-              <div class="metric">
-                <span class="metric-value">30+</span>
-                <span class="metric-label">Projects &amp; MVPs</span>
-              </div>
-              <div class="metric">
-                <span class="metric-value">10+</span>
-                <span class="metric-label">Domains Served</span>
-              </div>
-              <div class="metric">
-                <span class="metric-value">AI‑First</span>
-                <span class="metric-label">Across Every Service</span>
-              </div>
-            </div>
-          </div>
+  /* ── HERO ───────────────────────────────────────────────── */
+  .hero{position:relative;padding:calc(var(--nav-h) + 5.5rem) 0 4.5rem;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);opacity:.6;pointer-events:none}
+  .hero::after{content:'';position:absolute;width:720px;height:720px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(155,232,31,.16),transparent 62%);pointer-events:none}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;padding:.38rem .85rem .38rem .45rem;border:1px solid var(--line-2);border-radius:999px;font-size:.82rem;color:var(--muted);background:rgba(13,15,18,.6)}
+  .eyebrow .dot{display:inline-grid;place-items:center;padding:.15rem .5rem;border-radius:999px;background:var(--lime-soft);color:var(--lime);font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}
+  .hero h1{font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.045em;margin:1.4rem 0 1.4rem;text-wrap:balance}
+  .hero h1 .accent{display:inline-block}
+  .hero-lead{font-size:1.14rem;color:var(--muted);max-width:540px;line-height:1.65}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.2rem}
 
-          <div class="hero-visual" aria-hidden="true">
-            <div class="orb orb-1"></div>
-            <div class="orb orb-2"></div>
-            <div class="hero-card-stack">
-              <div class="hero-card primary">
-                <h3>AI‑Powered Delivery</h3>
-                <p>
-                  From strategy to production — we infuse AI across your product
-                  lifecycle.
-                </p>
-                <ul>
-                  <li>Intelligent automation</li>
-                  <li>Predictive insights</li>
-                  <li>Scalable architectures</li>
-                </ul>
-              </div>
-              <div class="hero-card secondary">
-                <p class="badge">AI‑First Advantage</p>
-                <p class="secondary-text">
-                  Every engagement is designed to be <strong>smart</strong>,
-                  <strong>secure</strong> and
-                  <strong>future‑ready</strong>.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+  .console{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line-2);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(155,232,31,.04)}
+  .console-bar{display:flex;align-items:center;gap:.45rem;padding:.85rem 1rem;border-bottom:1px solid var(--line)}
+  .console-bar i{width:10px;height:10px;border-radius:50%;background:var(--surface-3);border:1px solid var(--line-2)}
+  .console-bar span{margin-left:.6rem;font-family:var(--mono);font-size:.74rem;color:var(--dim)}
+  .console-body{padding:1.2rem 1.25rem 1.35rem;font-family:var(--mono);font-size:.82rem;line-height:1.9}
+  .cl{display:flex;justify-content:space-between;gap:1rem;opacity:0;transform:translateY(4px);animation:line .5s var(--ease) forwards}
+  .cl .cmd{color:var(--text)} .cl .cmd em{font-style:normal;color:var(--dim)}
+  .cl .ok{color:var(--lime)} .cl .run{color:#f5c84b}
+  .cl:nth-child(1){animation-delay:.35s}.cl:nth-child(2){animation-delay:.75s}.cl:nth-child(3){animation-delay:1.15s}.cl:nth-child(4){animation-delay:1.55s}
+  .run::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:.45rem;vertical-align:1px;animation:blink 1.2s ease-in-out infinite}
+  @keyframes line{to{opacity:1;transform:none}}
+  @keyframes blink{50%{opacity:.25}}
+  .console-focus{border-top:1px solid var(--line);display:grid}
+  .focus-row{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;padding:1rem 1.25rem;border-bottom:1px solid var(--line)}
+  .focus-row:last-child{border-bottom:none}
+  .focus-row .ico{width:34px;height:34px;border-radius:10px;background:var(--lime-soft);border:1px solid var(--lime-line);display:grid;place-items:center;color:var(--lime)}
+  .focus-row .ico svg{width:17px;height:17px}
+  .focus-row h3{font-family:var(--display);font-size:.95rem;font-weight:600;letter-spacing:-.01em}
+  .focus-row p{font-size:.84rem;color:var(--muted);line-height:1.5;margin-top:.1rem}
 
-      <!-- ================= HIGHLIGHTS ================= -->
-      <section class="section section-alt">
-        <div class="container highlights">
-          <div class="highlight-text">
-            <h2>Full‑stack, AI‑enhanced technology partner.</h2>
-            <p>
-              TechMunda combines product thinking, engineering excellence and
-              AI‑driven innovation to help startups and enterprises ship faster,
-              scale smarter and stay ahead of the curve.
-            </p>
-          </div>
-          <div class="highlight-grid">
-            <article class="pill">
-              <h3>End‑to‑End Product Delivery</h3>
-              <p>From discovery and design to build, launch and growth.</p>
-            </article>
-            <article class="pill">
-              <h3>AI &amp; Automation at the Core</h3>
-              <p>Workflows, decisions and experiences upgraded with AI.</p>
-            </article>
-            <article class="pill">
-              <h3>Secure, Cloud‑Native by Design</h3>
-              <p>Architectures built for scale, resilience and compliance.</p>
-            </article>
-          </div>
-        </div>
-      </section>
+  .stats{position:relative;z-index:1;margin-top:4.5rem;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:1.6rem 1.5rem}
+  .stat+.stat{border-left:1px solid var(--line)}
+  .stat-num{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+  .stat-num span{color:var(--lime)}
+  .stat-label{font-size:.88rem;color:var(--muted);margin-top:.45rem}
 
-      <!-- ================= ABOUT ================= -->
-      <section id="about" class="section">
-        <div class="container two-col">
-          <div class="section-heading">
-            <p class="eyebrow">About TechMunda</p>
-            <h2>TechMunda — global, AI‑first technology partner.</h2>
-            <p>
-              TechMunda is a startup dedicated to providing top‑notch technology
-              solutions to clients all over the world. Our mission is to deliver
-              innovative, scalable and reliable tech services while maintaining
-              strong relationships built on trust, loyalty and excellence.
-            </p>
-            <p>
-              Founded by <strong>Keshav Purohit</strong> (Founder) and
-              <strong>Dhananjay Pathak</strong> (Co‑Founder), TechMunda was
-              created to bridge the gap between ideas and execution. With a
-              dedicated team of skilled technology professionals, we ensure
-              every project benefits from cutting‑edge expertise and a
-              client‑first approach.
-            </p>
-            <p>
-              We serve businesses, startups and individuals globally, offering
-              solutions that combine innovation, efficiency and long‑term
-              value. Whether it’s software development, AI integration, web and
-              mobile apps or IT consulting, TechMunda is committed to helping
-              clients succeed on a global scale.
-            </p>
-          </div>
+  /* ── MARQUEE ────────────────────────────────────────────── */
+  .marquee{overflow:hidden;padding:1.35rem 0;border-bottom:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .marquee-track{display:flex;width:max-content;animation:marquee 45s linear infinite}
+  .marquee-track span{font-family:var(--display);font-size:1.05rem;color:var(--dim);padding:0 1.4rem;white-space:nowrap;display:flex;align-items:center;gap:2.8rem}
+  .marquee-track span::after{content:'';width:6px;height:6px;border-radius:2px;background:var(--lime);transform:skewX(-14deg);opacity:.75}
+  @keyframes marquee{to{transform:translateX(-50%)}}
 
-          <div class="about-grid">
-            <div class="about-card">
-              <h3>Mission</h3>
-              <p>
-                To deliver innovative, scalable and reliable technology
-                solutions that turn ideas into impact — while building
-                relationships rooted in <strong>trust, loyalty and
-                excellence</strong>.
-              </p>
-            </div>
-            <div class="about-card">
-              <h3>Why choose TechMunda</h3>
-              <ul>
-                <li><strong>Global reach</strong>: serving clients worldwide with tailored technology solutions.</li>
-                <li><strong>Loyal &amp; trusted team</strong>: long‑term partnerships built on reliability and integrity.</li>
-                <li><strong>Best tech talent</strong>: a highly skilled, innovative and adaptive technology team.</li>
-                <li><strong>Future‑ready solutions</strong>: leveraging AI, automation and modern tech for scalable growth.</li>
-              </ul>
-            </div>
-            <div class="about-card">
-              <h3>How we work</h3>
-              <ul>
-                <li>Client‑first mindset from discovery to delivery.</li>
-                <li>Strong focus on quality, security and reliability.</li>
-                <li>Clear communication, transparent timelines and outcomes.</li>
-                <li>AI‑first, product‑driven approach to every engagement.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
+  /* ── SECTIONS ───────────────────────────────────────────── */
+  .section{padding:7rem 0}
+  .section-head{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;align-items:end;margin-bottom:3.5rem}
+  .kicker{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+  .kicker::before{content:'';width:18px;height:1px;background:currentColor}
+  .h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4vw,3.1rem);line-height:1.06;letter-spacing:-.04em;text-wrap:balance}
+  .section-lead{color:var(--muted);font-size:1.04rem;max-width:480px;line-height:1.7}
 
-      <!-- ================= FOUNDER ================= -->
-      <section id="founder" class="section section-alt">
-        <div class="container founder-grid">
-          <div class="founder-photo">
-            <div class="avatar-placeholder">
-              <span>KP</span>
-            </div>
-            <p class="photo-note">
-              Replace this placeholder with a professional photo.
-            </p>
-          </div>
-          <div class="founder-content">
-            <p class="eyebrow">Founder &amp; CEO</p>
-            <h2>Keshav Purohit</h2>
-            <p class="founder-bio">
-              Keshav started his career as a <strong>BCA student from Rajasthan</strong>, 
-              driven by a passion for technology and innovation. He went on to complete 
-              his <strong>Masters from MIT WPU Pune</strong>, where he deepened his 
-              expertise in software engineering, AI, and digital transformation.
-            </p>
-            <p>
-              After completing his education, Keshav thought about starting a business 
-              as a <strong>solo entrepreneur</strong> — believing that with dedication, 
-              innovation, and a client-first approach, he could achieve big in the tech 
-              world. This vision led to the founding of TechMunda, a company dedicated 
-              to delivering innovative, scalable, and reliable technology solutions 
-              globally.
-            </p>
-            <p>
-              His leadership philosophy is simple:
-              <strong>ship fast, learn fast, and never compromise on quality or
-              trust</strong>. Every project is treated like a long‑term
-              partnership, not a one‑off engagement.
-            </p>
-            <blockquote class="founder-message">
-              “We’re entering a decade where AI‑first companies will define the
-              market. My goal with TechMunda is to give every business — from
-              startup to enterprise — access to that level of capability in a
-              pragmatic, outcome‑driven way. I started as a solo entrepreneur with 
-              a dream to achieve big in tech life, and together with our team, we're 
-              making that vision a reality.”
-            </blockquote>
-            <div class="signature">— Keshav Purohit</div>
-          </div>
-        </div>
-      </section>
+  /* ── SERVICES ───────────────────────────────────────────── */
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+  .svc{background:var(--bg);padding:1.75rem 1.6rem 1.9rem;display:flex;flex-direction:column;gap:.85rem;transition:background .25s;min-height:290px}
+  .svc:hover{background:var(--surface)}
+  .svc-top{display:flex;justify-content:space-between;align-items:center}
+  .svc-num{font-family:var(--mono);font-size:.76rem;color:var(--dim)}
+  .svc-ico{width:40px;height:40px;border-radius:12px;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--text);transition:color .25s,border-color .25s,background .25s}
+  .svc-ico svg{width:19px;height:19px}
+  .svc:hover .svc-ico{color:var(--lime);border-color:var(--lime-line);background:var(--lime-soft)}
+  .svc h3{font-family:var(--display);font-size:1.15rem;font-weight:600;letter-spacing:-.02em;margin-top:.6rem}
+  .svc p{font-size:.92rem;color:var(--muted);line-height:1.6}
+  .svc ul{list-style:none;margin-top:auto;padding-top:.6rem;display:flex;flex-wrap:wrap;gap:.35rem}
+  .svc li{font-size:.76rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .svc.feature{grid-column:span 2;background:linear-gradient(140deg,rgba(155,232,31,.1),transparent 55%),var(--bg)}
+  .svc.feature:hover{background:linear-gradient(140deg,rgba(155,232,31,.14),transparent 55%),var(--surface)}
+  .svc.feature h3{font-size:1.5rem}
+  .svc.feature p{font-size:1rem;max-width:440px}
+  .svc.feature .svc-ico{color:var(--lime);border-color:var(--lime-line);background:var(--lime-soft)}
 
-      <!-- ================= SERVICES ================= -->
-      <section id="services" class="section">
-        <div class="container">
-          <div class="section-heading center">
-            <p class="eyebrow">Services</p>
-            <h2>What we build, design &amp; optimize for you.</h2>
-            <p>
-              A full spectrum of services — all with an
-              <strong>AI‑first advantage</strong> — to help you design, build,
-              launch and scale digital products with confidence.
-            </p>
-          </div>
+  /* ── PROCESS ────────────────────────────────────────────── */
+  .process{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;counter-reset:step}
+  .step{position:relative;padding-top:2rem}
+  .step::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--line-2)}
+  .step::after{content:'';position:absolute;top:-4px;left:0;width:9px;height:9px;border-radius:2px;background:var(--lime);transform:skewX(-14deg)}
+  .step-num{font-family:var(--mono);font-size:.76rem;color:var(--lime)}
+  .step h3{font-family:var(--display);font-size:1.25rem;font-weight:600;letter-spacing:-.02em;margin:.55rem 0 .5rem}
+  .step p{font-size:.93rem;color:var(--muted);line-height:1.6}
 
-          <div class="service-category-grid">
-            <article class="service-category">
-              <h3>Software, Web &amp; App Development</h3>
-              <p class="category-tagline">
-                Robust, scalable and secure digital products, engineered end to
-                end.
-              </p>
-              <div class="service-grid">
-                <div class="service-card">
-                  <h4>Software Development</h4>
-                  <p>
-                    Custom, enterprise and SaaS products tailored to your
-                    business workflows.
-                  </p>
-                  <ul>
-                    <li>Custom &amp; enterprise apps</li>
-                    <li>SaaS platforms &amp; APIs</li>
-                    <li>Cloud‑based &amp; microservices</li>
-                  </ul>
-                </div>
-                <div class="service-card">
-                  <h4>Web Development</h4>
-                  <p>
-                    Modern, responsive websites and platforms that convert and
-                    scale.
-                  </p>
-                  <ul>
-                    <li>Full‑stack web apps</li>
-                    <li>E‑commerce &amp; CMS</li>
-                    <li>Performance &amp; SEO optimized</li>
-                  </ul>
-                </div>
-                <div class="service-card">
-                  <h4>Mobile App Development</h4>
-                  <p>
-                    Native and cross‑platform apps with seamless experiences
-                    across devices.
-                  </p>
-                  <ul>
-                    <li>Android &amp; iOS</li>
-                    <li>Flutter / React Native</li>
-                    <li>Progressive Web Apps (PWA)</li>
-                  </ul>
-                </div>
-              </div>
-            </article>
+  /* ── WORK ───────────────────────────────────────────────── */
+  .work{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .case{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:transform .3s var(--ease),border-color .3s}
+  .case:hover{transform:translateY(-4px);border-color:var(--line-2)}
+  .case-head{position:relative;padding:1.5rem 1.5rem 1.35rem;border-bottom:1px solid var(--line);overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,var(--tint),transparent 60%)}
+  .case-cat{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .case-metric{font-family:var(--display);font-size:2.9rem;font-weight:600;letter-spacing:-.05em;line-height:1;margin-top:1.4rem}
+  .case-metric-label{font-size:.88rem;color:var(--muted);margin-top:.4rem}
+  .case-body{padding:1.4rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+  .case h3{font-family:var(--display);font-size:1.12rem;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+  .case p{font-size:.9rem;color:var(--muted);line-height:1.6}
+  .case-also{font-size:.84rem;color:var(--text);display:flex;gap:.45rem;align-items:center}
+  .case-also::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--lime);flex-shrink:0}
+  .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.5rem}
+  .chips span{font-family:var(--mono);font-size:.7rem;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:.2rem .5rem}
+  .t-lime{--tint:rgba(155,232,31,.16)} .t-sky{--tint:rgba(80,170,255,.15)} .t-violet{--tint:rgba(160,120,255,.15)}
+  .t-teal{--tint:rgba(45,212,191,.14)} .t-amber{--tint:rgba(245,170,60,.15)} .t-rose{--tint:rgba(244,100,120,.14)}
 
-            <article class="service-category">
-              <h3>AI, Automation &amp; Data</h3>
-              <p class="category-tagline">
-                Embed intelligence into your products, processes and decisions.
-              </p>
-              <div class="service-grid">
-                <div class="service-card">
-                  <h4>AI &amp; ML Solutions</h4>
-                  <p>
-                    From prototypes to productionized AI features and services.
-                  </p>
-                  <ul>
-                    <li>Predictive models &amp; analytics</li>
-                    <li>Chatbots &amp; virtual assistants</li>
-                    <li>Computer vision &amp; generative AI</li>
-                  </ul>
-                </div>
-                <div class="service-card">
-                  <h4>Automation &amp; RPA</h4>
-                  <p>
-                    Automate repetitive work and orchestrate complex workflows.
-                  </p>
-                  <ul>
-                    <li>Business process automation</li>
-                    <li>RPA for back‑office tasks</li>
-                    <li>AI‑driven decision flows</li>
-                  </ul>
-                </div>
-                <div class="service-card">
-                  <h4>Data &amp; Analytics</h4>
-                  <p>
-                    Turn raw data into clear insights and real‑time decisions.
-                  </p>
-                  <ul>
-                    <li>Data pipelines &amp; warehousing</li>
-                    <li>BI dashboards &amp; reporting</li>
-                    <li>AI‑driven insights</li>
-                  </ul>
-                </div>
-              </div>
-            </article>
+  /* ── STACK ──────────────────────────────────────────────── */
+  .stack{border-top:1px solid var(--line)}
+  .stack-row{display:grid;grid-template-columns:220px 1fr;gap:2rem;padding:1.5rem 0;border-bottom:1px solid var(--line);align-items:center}
+  .stack-row h3{font-family:var(--display);font-size:1rem;font-weight:500;color:var(--muted)}
+  .stack-items{display:flex;flex-wrap:wrap;gap:.5rem}
+  .stack-items span{font-size:.95rem;padding:.5rem .95rem;border:1px solid var(--line-2);border-radius:999px;transition:border-color .2s,color .2s,background .2s}
+  .stack-items span:hover{border-color:var(--lime-line);color:var(--lime);background:var(--lime-soft)}
 
-            <article class="service-category">
-              <h3>Experience, Cloud &amp; Growth</h3>
-              <p class="category-tagline">
-                Design delightful experiences and ensure they scale reliably.
-              </p>
-              <div class="service-grid">
-                <div class="service-card">
-                  <h4>UI/UX &amp; Product Design</h4>
-                  <p>
-                    Human‑centered experiences that are intuitive, beautiful and
-                    consistent.
-                  </p>
-                  <ul>
-                    <li>User research &amp; discovery</li>
-                    <li>Wireframes &amp; prototypes</li>
-                    <li>Design systems &amp; branding UI</li>
-                  </ul>
-                </div>
-                <div class="service-card">
-                  <h4>Cloud, DevOps &amp; Security</h4>
-                  <p>
-                    Architectures and pipelines built for speed, safety and
-                    scale.
-                  </p>
-                  <ul>
-                    <li>AWS, Azure, GCP</li>
-                    <li>CI/CD &amp; containerization</li>
-                    <li>Security, monitoring &amp; audits</li>
-                  </ul>
-                </div>
-                <div class="service-card">
-                  <h4>Consulting, Training &amp; Growth</h4>
-                  <p>
-                    Strategic guidance, capability building and data‑driven
-                    growth.
-                  </p>
-                  <ul>
-                    <li>Digital transformation &amp; AI strategy</li>
-                    <li>Corporate training &amp; bootcamps</li>
-                    <li>Marketing, analytics &amp; conversion</li>
-                  </ul>
-                </div>
-              </div>
-            </article>
-          </div>
+  /* ── ABOUT ──────────────────────────────────────────────── */
+  .about{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:start}
+  .about-copy p{color:var(--muted);font-size:1.05rem;line-height:1.75;margin-top:1.2rem;max-width:560px}
+  .about-copy strong{color:var(--text);font-weight:600}
+  .founder{display:flex;align-items:center;gap:1rem;margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--line);max-width:560px}
+  .founder-mark{width:48px;height:48px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1rem;flex-shrink:0}
+  .founder b{display:block;font-family:var(--display);font-weight:600}
+  .founder span{font-size:.88rem;color:var(--muted)}
+  .values{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+  .value{background:var(--bg);padding:1.35rem 1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+  .value svg{width:20px;height:20px;color:var(--lime);margin-top:.15rem}
+  .value h3{font-family:var(--display);font-size:1rem;font-weight:600;letter-spacing:-.01em}
+  .value p{font-size:.9rem;color:var(--muted);margin-top:.15rem;line-height:1.55}
 
-          <div class="ai-banner">
-            <p>
-              <strong>AI‑First Advantage:</strong> Every service can be enhanced
-              with <strong>smart automation</strong>,
-              <strong>predictive decision‑making</strong>,
-              <strong>personalized experiences</strong> and
-              <strong>intelligent data analysis</strong>.
-            </p>
-          </div>
-        </div>
-      </section>
+  /* ── CONTACT ────────────────────────────────────────────── */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4.5rem;align-items:start}
+  .contact-copy .section-lead{margin-top:1.2rem}
+  .contact-list{margin-top:2.25rem;display:grid;gap:.6rem}
+  .contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s}
+  a.contact-item:hover{border-color:var(--lime-line);background:var(--lime-soft)}
+  .contact-item .ico{width:38px;height:38px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;color:var(--lime);flex-shrink:0}
+  .contact-item .ico svg{width:18px;height:18px}
+  .contact-item small{display:block;font-size:.78rem;color:var(--dim)}
+  .contact-item span{font-size:.97rem;word-break:break-word}
+  .form-card{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:2rem}
+  .form-card h3{font-family:var(--display);font-size:1.3rem;font-weight:600;letter-spacing:-.02em}
+  .form-card > p{color:var(--muted);font-size:.92rem;margin:.3rem 0 1.6rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+  .field label{font-size:.84rem;color:var(--muted);font-weight:500}
+  .field input,.field select,.field textarea{background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.8rem .9rem;font-size:.95rem;transition:border-color .2s,box-shadow .2s;width:100%}
+  .field input::placeholder,.field textarea::placeholder{color:var(--dim)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px var(--lime-soft)}
+  .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%239ba19a' stroke-width='1.6' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.2rem}
+  .field select option{background:var(--surface)}
+  .field textarea{min-height:130px;resize:vertical}
+  .form-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:.4rem}
+  .form-foot small{color:var(--dim);font-size:.8rem}
+  .form-foot small a{text-decoration:underline;text-underline-offset:2px}
+  .form-status{min-height:1.4rem;margin-top:.9rem;font-size:.9rem}
+  .form-status.ok{color:var(--lime)} .form-status.err{color:#ff8a8a}
+  .btn[disabled]{opacity:.6;cursor:wait}
 
-      <!-- ================= PORTFOLIO ================= -->
-      <section id="portfolio" class="section section-alt">
-        <div class="container">
-          <div class="section-heading center">
-            <p class="eyebrow">Portfolio &amp; Projects</p>
-            <h2>Selected projects &amp; sample case studies.</h2>
-            <p>
-              A snapshot of the kind of solutions TechMunda designs, builds and
-              scales. Real project details can be plugged in as they go live.
-            </p>
-          </div>
+  /* ── FOOTER ─────────────────────────────────────────────── */
+  .footer{border-top:1px solid var(--line);padding:4.5rem 0 2rem}
+  .footer-cta{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;padding-bottom:3.5rem;border-bottom:1px solid var(--line)}
+  .footer-cta h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.045em;line-height:1.02;max-width:720px}
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;padding:3rem 0}
+  .footer-grid p{color:var(--muted);font-size:.92rem;max-width:300px;margin-top:1rem;line-height:1.65}
+  .footer-col h4{font-size:.8rem;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:1rem}
+  .footer-col ul{list-style:none;display:grid;gap:.6rem}
+  .footer-col a{color:var(--muted);font-size:.93rem;transition:color .2s}
+  .footer-col a:hover{color:var(--lime)}
+  .footer-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.75rem;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem}
 
-          <div class="portfolio-grid">
-            <article class="project-card">
-              <div class="project-badge">AI &amp; Automation</div>
-              <h3>Intelligent Support Automation for SaaS</h3>
-              <p>
-                Deployed an AI‑driven support assistant that categorizes tickets,
-                suggests responses and automates routine workflows for a
-                fast‑growing SaaS product.
-              </p>
-              <ul class="project-meta">
-                <li><strong>Tech</strong>: Python, FastAPI, React, OpenAI, RPA</li>
-                <li><strong>Outcome</strong>: 40% faster resolution, 25% fewer
-                  manual tickets</li>
-              </ul>
-            </article>
+  /* ── REVEAL ─────────────────────────────────────────────── */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .no-js .reveal{opacity:1;transform:none}
 
-            <article class="project-card">
-              <div class="project-badge">Web &amp; Mobile</div>
-              <h3>Omnichannel Commerce Platform</h3>
-              <p>
-                Designed and developed a responsive e‑commerce experience with
-                unified inventory, analytics and customer personalization.
-              </p>
-              <ul class="project-meta">
-                <li><strong>Tech</strong>: Next.js, Node.js, PostgreSQL, Stripe</li>
-                <li><strong>Outcome</strong>: 3x faster checkout, +18% conversion
-                  rate</li>
-              </ul>
-            </article>
+  /* ── RESPONSIVE ─────────────────────────────────────────── */
+  @media (max-width:1060px){
+    .services{grid-template-columns:repeat(2,1fr)}
+    .work{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr);row-gap:2.5rem}
+  }
+  @media (max-width:920px){
+    .nav-links,.nav-cta .btn{display:none}
+    .menu-btn{display:flex}
+    .hero{padding-top:calc(var(--nav-h) + 3.5rem)}
+    .hero-grid,.about-grid,.contact-grid,.section-head{grid-template-columns:1fr;gap:2.5rem}
+    .section-head{gap:1.25rem}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(3){border-left:none}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .footer-grid > div:first-child{grid-column:1 / -1}
+    .stack-row{grid-template-columns:1fr;gap:.9rem}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .section{padding:4.75rem 0}
+    .services,.work,.steps{grid-template-columns:1fr}
+    .svc.feature{grid-column:auto}
+    .svc{min-height:0}
+    .form-row{grid-template-columns:1fr;gap:0}
+    .form-card{padding:1.4rem}
+    .stat{padding:1.25rem 1rem}
+    .hero-lead{font-size:1.04rem}
+    .console-body{font-size:.74rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .cl{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');</script>
+<a class="skip" href="#main">Skip to content</a>
 
-            <article class="project-card">
-              <div class="project-badge">Cloud &amp; Data</div>
-              <h3>Analytics Platform for Operations</h3>
-              <p>
-                Built a data pipeline and dashboard layer that consolidates
-                operational data into actionable, AI‑assisted insights.
-              </p>
-              <ul class="project-meta">
-                <li><strong>Tech</strong>: AWS, Docker, dbt, Power BI</li>
-                <li><strong>Outcome</strong>: 60% faster reporting cycles, better
-                  forecasting</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-      </section>
+<!-- Logo mark, reused by nav + footer -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tm-mark" viewBox="-1 -1 42 42">
+    <g stroke-linejoin="round" stroke-width="1.6">
+      <polygon points="9.2,5.6 20,5.6 11,27.6 0,27.6" fill="#9be81f" stroke="#9be81f"/>
+      <polygon points="28,0 39,0 32,14.6 21,14.6" fill="#ffffff" stroke="#ffffff"/>
+      <polygon points="20,18 31,18 21,39.6 10,39.6" fill="#9be81f" stroke="#9be81f"/>
+    </g>
+  </symbol>
+</svg>
 
-      <!-- ================= REVIEWS ================= -->
-      <section id="reviews" class="section">
-        <div class="container">
-          <div class="section-heading center">
-            <p class="eyebrow">Client Feedback &amp; Reviews</p>
-            <h2>Trusted by forward‑thinking teams.</h2>
-            <p>
-              Here’s what partners and clients say about working with TechMunda.
-              You can replace these with real testimonials and live Google
-              Reviews.
-            </p>
-          </div>
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="TechMunda home">
+      <svg aria-hidden="true"><use href="#tm-mark"/></svg>
+      <span>Tech<b>Munda</b></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="/careers">Careers</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary btn-sm">Start a project</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
 
-          <div class="reviews-layout">
-            <div class="testimonial-slider" aria-label="Client testimonials">
-              <article class="testimonial active">
-                <div class="stars" aria-hidden="true">★★★★★</div>
-                <p class="quote">
-                  “TechMunda felt like an extension of our own product team.
-                  They helped us move from idea to AI‑powered MVP in record
-                  time, without sacrificing quality.”
-                </p>
-                <p class="person">
-                  <strong>Rahul Sharma</strong> • Product Lead, SaaS Startup
-                </p>
-              </article>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#work">Work</a>
+  <a href="#stack">Stack</a>
+  <a href="#about">About</a>
+  <a href="/careers">Careers</a>
+  <a href="#contact" class="btn btn-primary">Start a project</a>
+</div>
 
-              <article class="testimonial">
-                <div class="stars" aria-hidden="true">★★★★★</div>
-                <p class="quote">
-                  “From architecture decisions to day‑to‑day delivery, the team
-                  was proactive, transparent and deeply technical. Our cloud
-                  migration was smoother than we imagined.”
-                </p>
-                <p class="person">
-                  <strong>Ananya Rao</strong> • CTO, Retail Enterprise
-                </p>
-              </article>
+<main id="main">
 
-              <article class="testimonial">
-                <div class="stars" aria-hidden="true">★★★★★</div>
-                <p class="quote">
-                  “We engaged TechMunda for training and consulting on AI and
-                  automation. The sessions were practical, clear and immediately
-                  useful for our engineering teams.”
-                </p>
-                <p class="person">
-                  <strong>Vikram Patel</strong> • Head of Engineering, FinTech
-                </p>
-              </article>
-
-              <div class="slider-dots" role="tablist" aria-label="Select testimonial">
-                <button class="dot active" data-index="0" aria-label="Testimonial 1"></button>
-                <button class="dot" data-index="1" aria-label="Testimonial 2"></button>
-                <button class="dot" data-index="2" aria-label="Testimonial 3"></button>
-              </div>
-            </div>
-
-            <aside class="google-reviews">
-              <h3>Google Reviews</h3>
-              <div class="google-rating">
-                <div class="rating-score">
-                  <span class="score">5.0</span>
-                  <span class="score-stars">★★★★★</span>
-                </div>
-                <p class="rating-caption">Based on client feedback</p>
-              </div>
-              <div class="google-reviews-embed">
-                <div class="google-map-container">
-                  <a
-                    href="https://maps.app.goo.gl/pM1wwMuXmJiJBMo29"
-                    target="_blank"
-                    rel="noreferrer"
-                    class="google-map-link"
-                  >
-                    <div class="map-preview">
-                      <p>📍 View TechMunda on Google Maps</p>
-                      <p class="map-subtitle">Click to see location, reviews, and leave feedback</p>
-                    </div>
-                  </a>
-                </div>
-                <div class="google-reviews-link">
-                  <a
-                    href="https://maps.app.goo.gl/pM1wwMuXmJiJBMo29"
-                    target="_blank"
-                    rel="noreferrer"
-                    class="btn btn-sm btn-outline"
-                  >
-                    View Reviews &amp; Leave Feedback
-                  </a>
-                </div>
-              </div>
-              <ul class="mini-review-list">
-                <li>
-                  <span class="mini-stars">★★★★★</span>
-                  "Excellent communication and reliable delivery."
-                </li>
-                <li>
-                  <span class="mini-stars">★★★★★</span>
-                  "Modern tech stack, strong engineering discipline."
-                </li>
-              </ul>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= FOUNDER MESSAGE STANDALONE ================= -->
-      <section class="section section-accent">
-        <div class="container narrow">
-          <h2 class="center">A note from the founder.</h2>
-          <p class="founder-note">
-            “TechMunda exists for teams that want to move fast without breaking
-            trust. Whether you’re validating a new idea, modernizing legacy
-            systems or embedding AI into your product, we’re here to be a
-            <strong>long‑term technology partner</strong> — not just another
-            vendor.”
-          </p>
-          <p class="founder-note-signature">— Keshav Purohit, Founder &amp; CEO</p>
-        </div>
-      </section>
-
-      <!-- ================= CONTACT ================= -->
-      <section id="contact" class="section">
-        <div class="container contact-grid">
-          <div class="section-heading">
-            <p class="eyebrow">Contact</p>
-            <h2>Contact us for services &amp; collaborations.</h2>
-            <p>
-              We’re here to help you turn ideas into innovative, scalable
-              technology solutions. Get in touch for service enquiries, project
-              discussions or partnership opportunities.
-            </p>
-            <div class="contact-details">
-              <p><strong>Founder</strong>: Keshav Purohit</p>
-              <p><strong>Co‑Founder</strong>: Dhananjay Pathak</p>
-              <p>
-                <strong>Phone</strong>:
-                <a href="tel:+91-7976701222">+91&nbsp;79767&nbsp;01222</a>
-              </p>
-              <p>
-                <strong>Email</strong>:
-                <a href="mailto:Techmunda21@gmail.com">Techmunda21@gmail.com</a>
-              </p>
-              <p class="contact-cta">
-                We typically respond within <strong>24 hours</strong>.
-                Looking for partnerships, training or long‑term engagements?
-                <strong>Let’s talk.</strong>
-              </p>
-              <div class="contact-ctas">
-                <a href="#contact" class="btn btn-sm">Get in Touch Today</a>
-                <button class="btn btn-sm btn-outline" type="button" data-form="discuss-project">
-                  Discuss Your Project
-                </button>
-                <button class="btn btn-sm btn-outline" type="button" data-form="free-consultation">
-                  Request a Free Consultation
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="contact-card">
-            <form class="contact-form" autocomplete="on">
-              <div class="form-row">
-                <div class="field">
-                  <label for="name">Name</label>
-                  <input id="name" name="name" type="text" placeholder="Your full name" required />
-                </div>
-                <div class="field">
-                  <label for="email">Email</label>
-                  <input id="email" name="email" type="email" placeholder="you@company.com" required />
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="field">
-                  <label for="phone">Phone (optional)</label>
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    placeholder="+91‑XXXXXXXXXX"
-                  />
-                </div>
-                <div class="field">
-                  <label for="service">Service interested in</label>
-                  <select id="service" name="service">
-                    <option value="">Select a service</option>
-                    <option>Software Development</option>
-                    <option>Web Development</option>
-                    <option>Mobile App Development</option>
-                    <option>AI &amp; Automation</option>
-                    <option>Cloud &amp; DevOps</option>
-                    <option>UI/UX Design</option>
-                    <option>IT Consulting &amp; Digital Transformation</option>
-                    <option>Training &amp; Tech Education</option>
-                    <option>IT Support &amp; Managed Services</option>
-                    <option>Digital Marketing &amp; Growth Tech</option>
-                    <option>Other / Not sure</option>
-                  </select>
-                </div>
-              </div>
-              <div class="field">
-                <label for="project">Service interested in / project details</label>
-                <textarea
-                  id="project"
-                  name="project"
-                  rows="4"
-                  placeholder="Tell us about your idea, product or challenge..."
-                  required
-                ></textarea>
-              </div>
-              <div class="field">
-                <label for="message">Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="3"
-                  placeholder="Any additional context or questions..."
-                ></textarea>
-              </div>
-              <button type="submit" class="btn btn-full">Send Message</button>
-              <p class="form-status" aria-live="polite"></p>
-            </form>
-
-            <div class="map-placeholder" aria-label="Location map">
-              <p>
-                Add a Google Maps embed here when your office location is ready.
-              </p>
-              <p>
-                You can also integrate a WhatsApp chat button such as:
-                <code>https://wa.me/917976701222</code>
-                for quick conversations.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <!-- ================= DISCUSS YOUR PROJECT ================= -->
-      <section id="discuss-project" class="section">
-        <div class="container">
-          <div class="section-heading center">
-            <p class="eyebrow">Discuss Your Project</p>
-            <h2>Share your project details &amp; let's build together.</h2>
-            <p>
-              Tell us about your project idea, requirements, and goals. We'll review 
-              your details and get back to you with a tailored proposal.
-            </p>
-          </div>
-
-          <div class="form-container">
-            <form class="project-form" autocomplete="on">
-              <div class="form-row">
-                <div class="field">
-                  <label for="project-name">Your Name <span class="required">*</span></label>
-                  <input id="project-name" name="name" type="text" placeholder="Full name" required />
-                </div>
-                <div class="field">
-                  <label for="project-email">Email <span class="required">*</span></label>
-                  <input id="project-email" name="email" type="email" placeholder="you@company.com" required />
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="field">
-                  <label for="project-phone">Phone</label>
-                  <input id="project-phone" name="phone" type="tel" placeholder="+91‑XXXXXXXXXX" />
-                </div>
-                <div class="field">
-                  <label for="project-company">Company / Organization</label>
-                  <input id="project-company" name="company" type="text" placeholder="Optional" />
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="field">
-                  <label for="project-type">Project Type</label>
-                  <select id="project-type" name="projectType">
-                    <option value="">Select project type</option>
-                    <option>Web Application</option>
-                    <option>Mobile App</option>
-                    <option>AI/ML Solution</option>
-                    <option>Automation &amp; RPA</option>
-                    <option>Cloud Migration</option>
-                    <option>UI/UX Design</option>
-                    <option>Digital Transformation</option>
-                    <option>Other</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="project-budget">Estimated Budget</label>
-                  <select id="project-budget" name="budget">
-                    <option value="">Select budget range</option>
-                    <option>&lt; $10,000</option>
-                    <option>$10,000 - $25,000</option>
-                    <option>$25,000 - $50,000</option>
-                    <option>$50,000 - $100,000</option>
-                    <option>&gt; $100,000</option>
-                    <option>Not sure yet</option>
-                  </select>
-                </div>
-              </div>
-              <div class="field">
-                <label for="project-description">Project Description <span class="required">*</span></label>
-                <textarea
-                  id="project-description"
-                  name="description"
-                  rows="6"
-                  placeholder="Describe your project idea, goals, target audience, key features, timeline expectations, and any specific requirements..."
-                  required
-                ></textarea>
-              </div>
-              <div class="field">
-                <label for="project-timeline">Preferred Timeline</label>
-                <select id="project-timeline" name="timeline">
-                  <option value="">Select timeline</option>
-                  <option>ASAP / Urgent</option>
-                  <option>1-2 months</option>
-                  <option>3-6 months</option>
-                  <option>6+ months</option>
-                  <option>Flexible</option>
-                </select>
-              </div>
-              <button type="submit" class="btn btn-full">Submit Project Details</button>
-              <p class="form-status" aria-live="polite"></p>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= REQUEST FREE CONSULTATION ================= -->
-      <section id="free-consultation" class="section section-alt">
-        <div class="container">
-          <div class="section-heading center">
-            <p class="eyebrow">Free Consultation</p>
-            <h2>Request a free consultation &amp; explore possibilities.</h2>
-            <p>
-              Not sure where to start? Book a free consultation call with our team. 
-              We'll discuss your challenges, explore solutions, and provide expert 
-              guidance tailored to your needs.
-            </p>
-          </div>
-
-          <div class="form-container">
-            <form class="consultation-form" autocomplete="on">
-              <div class="form-row">
-                <div class="field">
-                  <label for="consult-name">Your Name <span class="required">*</span></label>
-                  <input id="consult-name" name="name" type="text" placeholder="Full name" required />
-                </div>
-                <div class="field">
-                  <label for="consult-email">Email <span class="required">*</span></label>
-                  <input id="consult-email" name="email" type="email" placeholder="you@company.com" required />
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="field">
-                  <label for="consult-phone">Phone <span class="required">*</span></label>
-                  <input id="consult-phone" name="phone" type="tel" placeholder="+91‑XXXXXXXXXX" required />
-                </div>
-                <div class="field">
-                  <label for="consult-company">Company / Organization</label>
-                  <input id="consult-company" name="company" type="text" placeholder="Optional" />
-                </div>
-              </div>
-              <div class="form-row">
-                <div class="field">
-                  <label for="consult-topic">Consultation Topic</label>
-                  <select id="consult-topic" name="topic">
-                    <option value="">Select a topic</option>
-                    <option>AI &amp; Automation Strategy</option>
-                    <option>Digital Transformation</option>
-                    <option>Software Development Planning</option>
-                    <option>Cloud Migration &amp; DevOps</option>
-                    <option>UI/UX Design Consultation</option>
-                    <option>Technology Stack Selection</option>
-                    <option>Startup Tech Strategy</option>
-                    <option>General Inquiry</option>
-                  </select>
-                </div>
-                <div class="field">
-                  <label for="consult-preferred-time">Preferred Time</label>
-                  <select id="consult-preferred-time" name="preferredTime">
-                    <option value="">Select preferred time</option>
-                    <option>Morning (9 AM - 12 PM)</option>
-                    <option>Afternoon (12 PM - 4 PM)</option>
-                    <option>Evening (4 PM - 7 PM)</option>
-                    <option>Flexible</option>
-                  </select>
-                </div>
-              </div>
-              <div class="field">
-                <label for="consult-message">Tell us about your challenge or goal <span class="required">*</span></label>
-                <textarea
-                  id="consult-message"
-                  name="message"
-                  rows="5"
-                  placeholder="Briefly describe what you'd like to discuss, your current challenges, goals, or questions..."
-                  required
-                ></textarea>
-              </div>
-              <button type="submit" class="btn btn-full">Request Free Consultation</button>
-              <p class="form-status" aria-live="polite"></p>
-              <p class="form-note">
-                <small>We'll review your request and get back to you within 24 hours to schedule your consultation call.</small>
-              </p>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= INSIGHTS & COMING SOON ================= -->
-      <section id="insights" class="section section-alt">
-        <div class="container">
-          <div class="section-heading center">
-            <p class="eyebrow">Insights &amp; Coming Soon</p>
-            <h2>What's next at TechMunda.</h2>
-            <p>
-              Exciting initiatives and events we're organizing to foster innovation,
-              recognize talent, and build a stronger tech community.
-            </p>
-          </div>
-
-          <div class="insights-grid">
-            <article class="insight-card">
-              <div class="insight-icon">🏆</div>
-              <h3>Hackathon by TechMunda Team</h3>
-              <p>
-                Join us for an exciting hackathon event where developers, designers,
-                and innovators come together to build innovative solutions. Showcase
-                your skills, network with peers, and compete for amazing prizes.
-              </p>
-              <div class="insight-badge">Coming Soon</div>
-            </article>
-
-            <article class="insight-card">
-              <div class="insight-icon">🎖️</div>
-              <h3>Skill Badges</h3>
-              <p>
-                Earn recognition for your technical expertise with TechMunda Skill
-                Badges. Validate your proficiency in AI, cloud technologies, software
-                development, and more. Build your professional profile and stand out
-                in the tech community.
-              </p>
-              <div class="insight-badge">Coming Soon</div>
-            </article>
-
-            <article class="insight-card">
-              <div class="insight-icon">🤖</div>
-              <h3>AI Runnerup's Recognition</h3>
-              <p>
-                Celebrating excellence in AI innovation. Our AI Runnerup's program
-                recognizes outstanding achievements in artificial intelligence,
-                machine learning, and automation solutions. Be part of the AI
-                revolution and get the recognition you deserve.
-              </p>
-              <div class="insight-badge">Coming Soon</div>
-            </article>
-
-            <article class="insight-card">
-              <div class="insight-icon">👥</div>
-              <h3>Leader's Meetup</h3>
-              <p>
-                Connect with industry leaders, entrepreneurs, and tech visionaries
-                at our exclusive Leader's Meetup events. Share insights, discuss
-                trends, and build meaningful relationships that drive innovation
-                forward.
-              </p>
-              <div class="insight-badge">Coming Soon</div>
-            </article>
-          </div>
-
-          <div class="insights-cta">
-            <p>
-              Stay updated on these exciting initiatives. Follow us on social media
-              or <a href="#contact">contact us</a> to learn more.
-            </p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ================= FOOTER ================= -->
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div class="footer-brand">
-          <div class="brand-mark small">
-            <img src="assets/techmunda-logo.svg" alt="TechMunda Logo" class="logo-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="logo-fallback" style="display: none;">TM</div>
-          </div>
-          <div>
-            <p class="brand-name">TechMunda</p>
-            <p class="brand-tagline">Smart, scalable &amp; AI‑first.</p>
-          </div>
-        </div>
-
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#services">Services</a>
-          <a href="#portfolio">Portfolio</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#insights">Insights</a>
-          <a href="#contact">Contact</a>
-        </nav>
-
-        <div class="footer-social">
-          <a
-            href="https://www.linkedin.com/company/techmunda"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="TechMunda on LinkedIn"
-            >in</a
-          >
-          <a
-            href="https://www.instagram.com/techmunda21/"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="TechMunda on Instagram"
-            >IG</a
-          >
-       
-          <a
-            href="https://github.com"
-            target="_blank"
-            rel="noreferrer"
-            aria-label="TechMunda on GitHub"
-            >GH</a
-          >
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot">AI-FIRST</span> Technology partner for startups &amp; enterprises</span>
+        <h1>Building <span class="accent">future-ready</span> products, end to end.</h1>
+        <p class="hero-lead">TechMunda designs, builds and scales software — AI agents, data platforms, web and mobile apps, cloud infrastructure and growth marketing — for teams worldwide.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Start a project
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a href="#work" class="btn btn-ghost">See our work</a>
         </div>
       </div>
-      <div class="container footer-bottom">
-        <p>© <span id="year"></span> TechMunda. All rights reserved.</p>
-      </div>
-    </footer>
 
-    <script src="script.js" defer></script>
-  </body>
+      <div class="console reveal" aria-label="How TechMunda delivers">
+        <div class="console-bar"><i></i><i></i><i></i><span>techmunda ~ delivery</span></div>
+        <div class="console-body" aria-hidden="true">
+          <div class="cl"><span class="cmd">discover <em>--goals</em></span><span class="ok">✓ scoped</span></div>
+          <div class="cl"><span class="cmd">design <em>--ux</em></span><span class="ok">✓ prototyped</span></div>
+          <div class="cl"><span class="cmd">build <em>--ai-first</em></span><span class="ok">✓ shipped</span></div>
+          <div class="cl"><span class="cmd">scale <em>--cloud</em></span><span class="run">running</span></div>
+        </div>
+        <div class="console-focus">
+          <div class="focus-row">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></div>
+            <div><h3>Autonomous AI agents</h3><p>Agents and copilots that automate operations and decisions.</p></div>
+          </div>
+          <div class="focus-row">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+            <div><h3>Data engineering &amp; analytics</h3><p>Pipelines, warehouses and dashboards that drive decisions.</p></div>
+          </div>
+          <div class="focus-row">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+            <div><h3>End-to-end product delivery</h3><p>Web, mobile, DevOps, design and marketing under one roof.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="stat-num">30<span>+</span></div><div class="stat-label">Projects delivered</div></div>
+      <div class="stat"><div class="stat-num">10<span>+</span></div><div class="stat-label">Domains served</div></div>
+      <div class="stat"><div class="stat-num">24<span>h</span></div><div class="stat-label">Response time</div></div>
+      <div class="stat"><div class="stat-num">AI<span>-1st</span></div><div class="stat-label">In every service</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>AI Agents</span><span>Data Engineering</span><span>Managed DevOps</span><span>Web Development</span><span>Mobile Apps</span><span>UI/UX Design</span><span>Content Marketing</span><span>Social Media</span><span>Logistics CRM</span><span>School ERP</span>
+    <span>AI Agents</span><span>Data Engineering</span><span>Managed DevOps</span><span>Web Development</span><span>Mobile Apps</span><span>UI/UX Design</span><span>Content Marketing</span><span>Social Media</span><span>Logistics CRM</span><span>School ERP</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Services</div>
+        <h2 class="h2">Everything you need to <span class="accent">ship and scale</span>.</h2>
+      </div>
+      <p class="section-lead">From AI and data to web, mobile, cloud, design, marketing and ready-to-adapt industry platforms — one team, AI-enhanced at every step, with no vendor lock-in.</p>
+    </div>
+
+    <div class="services reveal">
+      <article class="svc feature">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></div><span class="svc-num">01</span></div>
+        <h3>Autonomous AI Agents</h3>
+        <p>Custom AI agents that automate business operations, decision-making and workflows across your enterprise systems.</p>
+        <ul><li>AI automation</li><li>Enterprise copilots</li><li>Multi-agent systems</li><li>Workflow AI</li></ul>
+      </article>
+      <article class="svc feature">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div><span class="svc-num">02</span></div>
+        <h3>Data Engineering &amp; Analytics</h3>
+        <p>End-to-end data pipelines, cloud data architecture and real-time analytics that power intelligent business decisions.</p>
+        <ul><li>ETL pipelines</li><li>Big data</li><li>Data warehousing</li><li>BI dashboards</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18H7z"/></svg></div><span class="svc-num">03</span></div>
+        <h3>Managed Cloud &amp; DevOps</h3>
+        <p>Server setup to CI/CD, Kubernetes and architecture consulting.</p>
+        <ul><li>Monitoring</li><li>Docker &amp; K8s</li><li>CI/CD</li><li>Migration</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 14l-2 1.5L8 17M16 14l2 1.5-2 1.5"/></svg></div><span class="svc-num">04</span></div>
+        <h3>Web Development</h3>
+        <p>Fast, responsive websites and platforms built to convert, scale and perform.</p>
+        <ul><li>Web apps</li><li>Dashboards</li><li>E-commerce</li><li>APIs</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><span class="svc-num">05</span></div>
+        <h3>Mobile Apps</h3>
+        <p>Native and cross-platform apps with a seamless experience on Android and iOS.</p>
+        <ul><li>Android &amp; iOS</li><li>Flutter</li><li>React Native</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></div><span class="svc-num">06</span></div>
+        <h3>UI/UX Design</h3>
+        <p>Human-centred design that is intuitive, beautiful and conversion-focused.</p>
+        <ul><li>Research</li><li>Wireframes</li><li>Interface design</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></div><span class="svc-num">07</span></div>
+        <h3>Digital &amp; Content Marketing</h3>
+        <p>Strategy-led content, SEO and blog management for organic growth.</p>
+        <ul><li>Content strategy</li><li>SEO</li><li>Blogs</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10H4zM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></div><span class="svc-num">08</span></div>
+        <h3>Social Media Marketing</h3>
+        <p>Management, performance campaigns and brand positioning to grow your audience.</p>
+        <ul><li>Management</li><li>Paid campaigns</li><li>Brand</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></div><span class="svc-num">09</span></div>
+        <h3>Logistics &amp; Import-Export CRM</h3>
+        <p>A CRM built for trade and logistics — leads, shipments, documents and customers in one place.</p>
+        <ul><li>Shipment tracking</li><li>Export docs</li><li>Lead pipeline</li><li>Invoicing</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5-10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v5"/></svg></div><span class="svc-num">10</span></div>
+        <h3>School &amp; College ERP</h3>
+        <p>Modular ERP for schools and colleges — admissions to results, fees to staff, on web and mobile.</p>
+        <ul><li>Admissions</li><li>Fees</li><li>Attendance</li><li>Exams &amp; results</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">How we work</div>
+        <h2 class="h2">A clear path from <span class="accent">idea to impact</span>.</h2>
+      </div>
+      <p class="section-lead">Small, senior teams. Short feedback loops. You always know what's shipping next and why.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><span class="step-num">01</span><h3>Discover</h3><p>We map your goals, users and constraints, then scope the smallest version worth building.</p></div>
+      <div class="step"><span class="step-num">02</span><h3>Design</h3><p>Flows, wireframes and high-fidelity prototypes you can click through before a line of code.</p></div>
+      <div class="step"><span class="step-num">03</span><h3>Build</h3><p>AI-assisted engineering in weekly increments, with demos, tests and CI/CD from day one.</p></div>
+      <div class="step"><span class="step-num">04</span><h3>Scale</h3><p>Launch, monitor and grow — cloud, analytics and marketing that keep compounding.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Selected work</div>
+        <h2 class="h2">Real problems, <span class="accent">measurable results</span>.</h2>
+      </div>
+      <p class="section-lead">A snapshot of what TechMunda designs, builds and scales for businesses across industries.</p>
+    </div>
+    <div class="work">
+      <article class="case reveal">
+        <div class="case-head t-lime"><div class="case-cat">AI &amp; Automation</div><div class="case-metric">40%</div><div class="case-metric-label">faster ticket resolution</div></div>
+        <div class="case-body">
+          <h3>Intelligent support automation for SaaS</h3>
+          <p>An AI support assistant that categorises tickets, suggests responses and automates workflows for a fast-growing SaaS product.</p>
+          <div class="case-also">25% fewer manual tickets</div>
+          <div class="chips"><span>Python</span><span>FastAPI</span><span>React</span><span>OpenAI</span><span>RPA</span></div>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="case-head t-sky"><div class="case-cat">Web &amp; Mobile</div><div class="case-metric">+18%</div><div class="case-metric-label">conversion rate</div></div>
+        <div class="case-body">
+          <h3>Omnichannel commerce platform</h3>
+          <p>Responsive e-commerce with unified inventory, analytics and customer personalisation across every channel.</p>
+          <div class="case-also">3× faster checkout</div>
+          <div class="chips"><span>Next.js</span><span>Node.js</span><span>PostgreSQL</span><span>Stripe</span></div>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="case-head t-violet"><div class="case-cat">Cloud &amp; Data</div><div class="case-metric">60%</div><div class="case-metric-label">faster reporting</div></div>
+        <div class="case-body">
+          <h3>Analytics platform for operations</h3>
+          <p>A data pipeline and dashboard layer that turns operational data into actionable, AI-assisted insights for leadership.</p>
+          <div class="case-also">Improved forecasting accuracy</div>
+          <div class="chips"><span>AWS</span><span>Docker</span><span>dbt</span><span>Power BI</span></div>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="case-head t-teal"><div class="case-cat">Mobile App</div><div class="case-metric">−50%</div><div class="case-metric-label">missed deliveries</div></div>
+        <div class="case-body">
+          <h3>Cross-platform logistics app</h3>
+          <p>A Flutter logistics app with real-time GPS tracking, driver management and automated delivery notifications.</p>
+          <div class="case-also">Real-time fleet visibility</div>
+          <div class="chips"><span>Flutter</span><span>Firebase</span><span>Google Maps</span></div>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="case-head t-amber"><div class="case-cat">UI/UX Design</div><div class="case-metric">+35%</div><div class="case-metric-label">user retention</div></div>
+        <div class="case-body">
+          <h3>FinTech dashboard redesign</h3>
+          <p>A complete UX overhaul — research, wireframing and high-fidelity design — for a FinTech serving 10k+ users.</p>
+          <div class="case-also">NPS up 22 points</div>
+          <div class="chips"><span>Figma</span><span>User research</span><span>Prototyping</span></div>
+        </div>
+      </article>
+      <article class="case reveal">
+        <div class="case-head t-rose"><div class="case-cat">DevOps &amp; Migration</div><div class="case-metric">0</div><div class="case-metric-label">downtime during migration</div></div>
+        <div class="case-body">
+          <h3>Enterprise cloud migration</h3>
+          <p>A legacy on-premise stack moved to sovereign cloud with Kubernetes orchestration and full CI/CD pipelines.</p>
+          <div class="case-also">40% infrastructure cost savings</div>
+          <div class="chips"><span>Kubernetes</span><span>Docker</span><span>Terraform</span><span>CI/CD</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="section" id="stack" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Technology</div>
+        <h2 class="h2">Built with <span class="accent">battle-tested</span> tools.</h2>
+      </div>
+      <p class="section-lead">We pick the right tool for the job — modern, reliable and easy for your team to own after handover.</p>
+    </div>
+    <div class="stack reveal">
+      <div class="stack-row"><h3>Frontend &amp; mobile</h3><div class="stack-items"><span>React</span><span>Next.js</span><span>Flutter</span><span>React Native</span></div></div>
+      <div class="stack-row"><h3>Backend &amp; data</h3><div class="stack-items"><span>Python</span><span>Node.js</span><span>FastAPI</span><span>PostgreSQL</span><span>Firebase</span><span>dbt</span><span>Power BI</span></div></div>
+      <div class="stack-row"><h3>Cloud &amp; DevOps</h3><div class="stack-items"><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span><span>CI/CD</span></div></div>
+      <div class="stack-row"><h3>AI &amp; LLMs</h3><div class="stack-items"><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>LLaMA</span><span>Mistral</span><span>LangChain</span><span>AutoGen</span><span>Hugging Face</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <div class="kicker">About TechMunda</div>
+        <h2 class="h2">A global, <span class="accent">AI-first</span> technology partner.</h2>
+        <p>TechMunda is a startup dedicated to delivering top-notch technology solutions to clients worldwide. We specialise in cloud infrastructure, AI/ML and complete digital transformation for businesses of every size.</p>
+        <p>We combine innovation, efficiency and long-term value. From infrastructure to marketing, we're your <strong>end-to-end technology partner — with no vendor lock-in</strong>.</p>
+        <div class="founder">
+          <div class="founder-mark" aria-hidden="true">KP</div>
+          <div><b>Keshav Purohit</b><span>Founder &amp; CEO</span></div>
+        </div>
+      </div>
+      <div class="values reveal">
+        <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><div><h3>Global reach</h3><p>Clients across India and worldwide, working in your timezone.</p></div></div>
+        <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 2 5 5.5 5 9l-2.5 3h-5L7 12c0-3.5 2-7 5-9zM9.5 15l-2 4 3-1M14.5 15l2 4-3-1"/><circle cx="12" cy="9.5" r="1.5"/></svg><div><h3>Startup-friendly</h3><p>Lean scoping and pricing that grows with you.</p></div></div>
+        <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><div><h3>AI-first approach</h3><p>AI built into every service, from code to campaigns.</p></div></div>
+        <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg><div><h3>Scalable solutions</h3><p>Architecture that's ready for your next 10× of growth.</p></div></div>
+        <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-1v-6h3M4 13v4a2 2 0 0 0 2 2h1v-6H4"/></svg><div><h3>Dedicated support</h3><p>A real team that replies within 24 hours.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-copy reveal">
+        <div class="kicker">Contact</div>
+        <h2 class="h2">Let's build something <span class="accent">great</span> together.</h2>
+        <p class="section-lead">Tell us about your project, a challenge you're facing, or a partnership idea. We typically respond within 24 hours.</p>
+        <div class="contact-list">
+          <a class="contact-item" href="mailto:Techmunda21@gmail.com">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></div>
+            <div><small>Company email</small><span>Techmunda21@gmail.com</span></div>
+          </a>
+          <a class="contact-item" href="tel:+917976701222">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+            <div><small>Phone &amp; WhatsApp</small><span>+91 79767 01222</span></div>
+          </a>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <h3>Send us a message</h3>
+        <p>Share a few details and we'll come back with next steps.</p>
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field"><label for="fname">Name *</label><input type="text" id="fname" name="name" autocomplete="name" placeholder="Your full name" required /></div>
+            <div class="field"><label for="femail">Email *</label><input type="email" id="femail" name="email" autocomplete="email" placeholder="you@company.com" required /></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="fphone">Phone</label><input type="tel" id="fphone" name="phone" autocomplete="tel" placeholder="+91 XXXXX XXXXX" /></div>
+            <div class="field"><label for="fcompany">Company</label><input type="text" id="fcompany" name="company" autocomplete="organization" placeholder="Company name" /></div>
+          </div>
+          <div class="field">
+            <label for="fservice">Service you're interested in</label>
+            <select id="fservice" name="service">
+              <option value="">Select a service</option>
+              <option>Autonomous AI Agents</option>
+              <option>Data Engineering &amp; Analytics</option>
+              <option>Managed Cloud &amp; DevOps</option>
+              <option>Web Development</option>
+              <option>Mobile App Development</option>
+              <option>UI/UX Design</option>
+              <option>Digital &amp; Content Marketing</option>
+              <option>Social Media Marketing</option>
+              <option>Logistics &amp; Import-Export CRM</option>
+              <option>School &amp; College ERP</option>
+              <option>Other / Not sure</option>
+            </select>
+          </div>
+          <div class="field"><label for="fmsg">Message *</label><textarea id="fmsg" name="message" placeholder="Tell us about your project, challenges or goals…" required></textarea></div>
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary" id="formSubmit">Send message
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+            <small>By sending, you agree to our <a href="/privacy">privacy policy</a>.</small>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <h2>Have an idea? Let's make it <span class="accent">real</span>.</h2>
+      <a href="#contact" class="btn btn-primary">Start a project
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="brand" aria-label="TechMunda home"><svg aria-hidden="true"><use href="#tm-mark"/></svg><span>Tech<b>Munda</b></span></a>
+        <p>Smart, scalable, AI-first technology for startups and enterprises worldwide. From cloud to code to campaigns.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">AI Agents</a></li>
+          <li><a href="#services">Data &amp; Analytics</a></li>
+          <li><a href="#services">Cloud &amp; DevOps</a></li>
+          <li><a href="#services">Web &amp; Mobile</a></li>
+          <li><a href="#services">Design &amp; Marketing</a></li>
+          <li><a href="#services">Logistics CRM</a></li>
+          <li><a href="#services">School &amp; College ERP</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="mailto:Techmunda21@gmail.com">Email</a></li>
+          <li><a href="tel:+917976701222">Call us</a></li>
+          <li><a href="https://www.instagram.com/techmunda21/" target="_blank" rel="noreferrer">Instagram</a></li>
+          <li><a href="https://www.linkedin.com/in/techmunda21/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> TechMunda. All rights reserved.</span>
+      <span>Made in India, for the world.</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════ AI ASSISTANT WIDGET ═══════════════════════ -->
+<style>
+  #tm-agent{position:fixed;right:22px;bottom:22px;z-index:150;font-family:var(--sans)}
+  #tm-launcher{width:56px;height:56px;border-radius:50%;border:none;background:var(--lime);color:var(--lime-ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(155,232,31,.55);transition:transform .2s var(--ease);position:relative}
+  #tm-launcher:hover{transform:scale(1.06)}
+  #tm-launcher svg{width:24px;height:24px;fill:currentColor;grid-area:1/1;transition:opacity .2s,transform .25s var(--ease)}
+  #tm-launcher .close-icon{opacity:0;transform:rotate(-90deg)}
+  #tm-launcher.open .chat-icon{opacity:0;transform:rotate(90deg)}
+  #tm-launcher.open .close-icon{opacity:1;transform:none}
+  #tm-notif{position:absolute;top:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:#fff;color:#000;font-size:.7rem;font-weight:700;display:none;align-items:center;justify-content:center;border:2px solid var(--bg)}
+  #tm-panel{position:absolute;right:0;bottom:72px;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);opacity:0;visibility:hidden;transform:translateY(12px) scale(.98);transform-origin:bottom right;transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+  #tm-panel.open{opacity:1;visibility:visible;transform:none}
+  .tm-header{display:flex;align-items:center;gap:.75rem;padding:1rem 1.1rem;border-bottom:1px solid var(--line)}
+  .tm-avatar{width:38px;height:38px;border-radius:12px;background:var(--bg);border:1px solid var(--line-2);display:grid;place-items:center}
+  .tm-avatar svg{width:22px;height:22px}
+  .tm-header-info{flex:1}
+  .tm-header-info h4{font-family:var(--display);font-size:.95rem;font-weight:600}
+  .tm-header-info p{font-size:.76rem;color:var(--lime)}
+  .tm-header-actions{display:flex;gap:.3rem}
+  .tm-hbtn{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:.85rem;transition:color .2s,border-color .2s}
+  .tm-hbtn:hover{color:var(--text);border-color:var(--line-2)}
+  .tm-chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:.85rem 1.1rem;border-bottom:1px solid var(--line)}
+  .tm-chip{font-size:.78rem;padding:.35rem .7rem;border-radius:999px;border:1px solid var(--line-2);background:none;color:var(--muted);cursor:pointer;transition:all .2s}
+  .tm-chip:hover{border-color:var(--lime-line);color:var(--lime);background:var(--lime-soft)}
+  #tm-messages{flex:1;overflow-y:auto;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.85rem}
+  .tm-msg{display:flex;gap:.55rem;max-width:90%}
+  .tm-msg.user{align-self:flex-end;flex-direction:row-reverse}
+  .tm-msg-avatar{display:none}
+  .tm-bubble{font-size:.87rem;line-height:1.55;padding:.7rem .9rem;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+  .tm-msg.bot .tm-bubble{border-bottom-left-radius:4px}
+  .tm-msg.user .tm-bubble{background:var(--lime);color:var(--lime-ink);border-color:transparent;border-bottom-right-radius:4px}
+  .tm-bubble strong{font-weight:600}
+  .tm-time{display:block;font-size:.68rem;color:var(--dim);margin-top:.25rem}
+  .tm-msg.user .tm-time{text-align:right}
+  .tm-typing{display:flex;gap:4px;padding:.85rem .9rem}
+  .tm-typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:tmdot 1.2s infinite}
+  .tm-typing span:nth-child(2){animation-delay:.15s}.tm-typing span:nth-child(3){animation-delay:.3s}
+  @keyframes tmdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+  .tm-input-bar{border-top:1px solid var(--line);padding:.75rem .9rem .6rem}
+  .tm-input-row{display:flex;gap:.5rem;align-items:flex-end;background:var(--bg);border:1px solid var(--line-2);border-radius:14px;padding:.4rem .4rem .4rem .8rem}
+  .tm-input-row:focus-within{border-color:var(--lime)}
+  #tm-input{flex:1;background:none;border:none;outline:none;resize:none;font-size:.88rem;padding:.4rem 0;max-height:100px}
+  #tm-input::placeholder{color:var(--dim)}
+  #tm-send{width:36px;height:36px;border-radius:10px;border:none;background:var(--lime);color:var(--lime-ink);cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+  #tm-send:disabled{opacity:.5;cursor:wait}
+  #tm-send svg{width:16px;height:16px;fill:currentColor}
+  .tm-footer-note{font-size:.68rem;color:var(--dim);text-align:center;margin-top:.45rem}
+  @media (max-width:640px){#tm-agent{right:16px;bottom:16px}}
+</style>
+
+<div id="tm-agent">
+  <button id="tm-launcher" aria-label="Chat with the TechMunda assistant" aria-expanded="false" aria-controls="tm-panel">
+    <span id="tm-notif">1</span>
+    <svg class="chat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 10H6v-2h12v2zm0-3H6V7h12v2z"/></svg>
+    <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  </button>
+
+  <div id="tm-panel" role="dialog" aria-label="TechMunda assistant">
+    <div class="tm-header">
+      <div class="tm-avatar"><svg aria-hidden="true"><use href="#tm-mark"/></svg></div>
+      <div class="tm-header-info">
+        <h4>TechMunda Assistant</h4>
+        <p>● Online · replies instantly</p>
+      </div>
+      <div class="tm-header-actions">
+        <button class="tm-hbtn" type="button" title="Clear chat" aria-label="Clear chat" onclick="clearChat()">↺</button>
+        <button class="tm-hbtn" type="button" title="Close" aria-label="Close chat" onclick="toggleChat()">✕</button>
+      </div>
+    </div>
+    <div class="tm-chips" id="tm-chips">
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Website cost?</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Build an app</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">AI agents</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Data &amp; R&amp;D</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Logistics CRM</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">School ERP</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Social media</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Pricing</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Talk to the team</button>
+    </div>
+    <div id="tm-messages" aria-live="polite"></div>
+    <div class="tm-input-bar">
+      <div class="tm-input-row">
+        <label for="tm-input" class="sr-only">Message</label>
+        <textarea id="tm-input" placeholder="Ask about services, pricing, timelines…" rows="1" maxlength="500"></textarea>
+        <button id="tm-send" type="button" onclick="sendMessage()" aria-label="Send">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+      <p class="tm-footer-note">Automated answers · our team follows up personally</p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── TechMunda assistant (rule-based, runs entirely in the browser) ── */
+const TM_AGENT = (() => {
+  let isOpen = false, isTyping = false, welcomed = false;
+
+  const RULES = [
+    { k:/logistic|import|export|shipment|freight|cargo|\bcrm\b/i,
+      r:"Our **Logistics & Import-Export CRM** keeps your trade business in one place.\n\n• Lead & customer pipeline\n• Shipment tracking\n• Export / import documents\n• Quotes & invoicing\n\nWe tailor it to your workflow — pricing depends on modules and users.\n\nEmail **Techmunda21@gmail.com** or call **+91 79767 01222** for a demo." },
+    { k:/school|college|erp|student|admission|fees|attendance|\bexams?\b|university|institute/i,
+      r:"Our **School & College ERP** is modular, so you pick only what you need.\n\n• Admissions & student records\n• Fee collection\n• Attendance & timetables\n• Exams & results\n• Staff management\n\nAvailable on web and mobile. Pricing depends on modules and student count.\n\nEmail **Techmunda21@gmail.com** or call **+91 79767 01222** for a demo." },
+    { k:/website|web site|landing page|e.?commerce|portfolio site|wordpress/i,
+      r:"Great choice! TechMunda builds everything from **landing pages to full e-commerce platforms**.\n\n**Rough pricing:**\n• Landing page: ₹25K–₹60K\n• Corporate website: ₹50K–₹1.5L\n• E-commerce: ₹1L–₹3L+\n• Custom web app: ₹2L–₹5L+\n\nTimeline: 2–8 weeks depending on scope.\n\nShare your requirements at **Techmunda21@gmail.com** or call **+91 79767 01222** for a free consultation." },
+    { k:/\bapp\b|mobile|android|ios|flutter|react native|play store|app store/i,
+      r:"We build native and cross-platform apps that are fast, beautiful and scalable.\n\n• Android & iOS apps\n• Flutter / React Native\n• SaaS & enterprise apps\n• On-demand & marketplace apps\n\n**Starting from ₹75,000** depending on features.\n\nEmail **Techmunda21@gmail.com** with your app idea for a free discovery call." },
+    { k:/social media|instagram|facebook|linkedin|twitter|youtube|tiktok|reels|marketing|ads/i,
+      r:"We manage your entire social media presence so you can focus on your business.\n\n• Content calendar & creatives\n• Scheduling & engagement\n• Paid ad campaigns\n• Monthly analytics report\n\n**Plans from ₹15,000/month.**\n\nWant a free audit? Message us at **Techmunda21@gmail.com**." },
+    { k:/r&d|research|data|analytics|\bml\b|machine learning|ai model|llm|artificial intelligence|automation|agent/i,
+      r:"TechMunda specialises in AI agents, ML and data engineering.\n\n• AI agent development\n• ML model training & deployment\n• LLM fine-tuning\n• Data pipelines & analytics\n\nPricing is scoped to project complexity — let's talk.\n\n**+91 79767 01222** · **Techmunda21@gmail.com**" },
+    { k:/content|blog|seo|article|copywriting|email campaign|newsletter|script/i,
+      r:"Great content means more leads.\n\n• Blog & SEO articles\n• Email campaigns\n• Video scripts\n• White papers & case studies\n\n**Retainers from ₹10,000/month.**\n\nEmail **Techmunda21@gmail.com** for a free content strategy session." },
+    { k:/price|pricing|cost|how much|budget|charges|rate|quote|package|plan/i,
+      r:"Here's a quick pricing overview:\n\n• **Website**: ₹25K–₹3L+\n• **App development**: ₹75K–₹5L+\n• **Social media**: ₹15K–₹80K/month\n• **Content**: ₹10K–₹50K/month\n• **UI/UX**: ₹20K–₹1.5L\n• **Cloud / DevOps**: custom\n• **AI / R&D**: custom scoping\n\nEvery project starts with a **free consultation**, and we send a detailed quote within 24 hours." },
+    { k:/contact|talk|call|speak|team|human|person|meet|schedule|appointment|demo/i,
+      r:"Our team would love to connect.\n\n• **+91 79767 01222** (call / WhatsApp)\n• **Techmunda21@gmail.com**\n• Instagram: **@techmunda21**\n\nOr use the **contact form** on this page — we reply within 24 hours." },
+    { k:/cloud|devops|server|aws|kubernetes|docker|ci.?cd|hosting|infrastructure/i,
+      r:"We manage your entire cloud & DevOps stack.\n\n• Server setup & monitoring\n• Docker & Kubernetes\n• CI/CD pipelines\n• Architecture consulting\n• Zero-downtime cloud migration\n\nTell us your current setup and we'll suggest the best path. **Techmunda21@gmail.com**" },
+    { k:/design|\bui\b|\bux\b|figma|wireframe|prototype|branding|logo/i,
+      r:"Beautiful design that converts.\n\n• UI/UX design & prototyping\n• User research & wireframing\n• High-fidelity Figma designs\n• Design systems\n\n**Starting ₹20,000** · 1–4 weeks.\n\nShare your brief at **Techmunda21@gmail.com**." },
+    { k:/\b(hi|hello|hey|namaste|hii|helo|good morning|good evening)\b/i,
+      r:"Hey there, welcome to **TechMunda**!\n\nI can help with services, pricing, timelines, or connecting you with the team. What are you working on?" },
+    { k:/thank|thanks|thx|great|awesome|perfect|nice/i,
+      r:"You're welcome! We'd love to build something with you.\n\n**+91 79767 01222** · **Techmunda21@gmail.com**" },
+  ];
+  const FALLBACK = "Thanks for reaching out! I'm not sure I caught that.\n\n• Email: **Techmunda21@gmail.com**\n• Call: **+91 79767 01222**\n• Or use the **contact form** on this page\n\nWe typically respond within **24 hours**.";
+
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ts = () => new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+
+  function appendMsg(role, text) {
+    const html = esc(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+    const div = document.createElement('div');
+    div.className = 'tm-msg ' + role;
+    div.innerHTML = '<div><div class="tm-bubble">' + html + '</div><span class="tm-time">' + ts() + '</span></div>';
+    $('tm-messages').appendChild(div);
+    $('tm-messages').scrollTop = $('tm-messages').scrollHeight;
+  }
+  function welcome(text) { setTimeout(() => appendMsg('bot', text), 300); }
+
+  async function send(text) {
+    text = (text || '').trim();
+    if (!text || isTyping) return;
+    isTyping = true;
+    $('tm-send').disabled = true;
+    $('tm-input').value = ''; $('tm-input').style.height = 'auto';
+    $('tm-chips').style.display = 'none';
+    appendMsg('user', text);
+    const t = document.createElement('div');
+    t.className = 'tm-msg bot'; t.id = 'tm-typing-indicator';
+    t.innerHTML = '<div class="tm-bubble tm-typing"><span></span><span></span><span></span></div>';
+    $('tm-messages').appendChild(t);
+    $('tm-messages').scrollTop = $('tm-messages').scrollHeight;
+    await new Promise(r => setTimeout(r, 600 + Math.random() * 500));
+    t.remove();
+    const rule = RULES.find(r => r.k.test(text));
+    appendMsg('bot', rule ? rule.r : FALLBACK);
+    isTyping = false;
+    $('tm-send').disabled = false;
+  }
+
+  return {
+    toggle() {
+      isOpen = !isOpen;
+      $('tm-launcher').classList.toggle('open', isOpen);
+      $('tm-launcher').setAttribute('aria-expanded', isOpen);
+      $('tm-panel').classList.toggle('open', isOpen);
+      $('tm-notif').style.display = 'none';
+      if (isOpen && !welcomed) {
+        welcomed = true;
+        welcome("Hi! I'm **TechMunda's assistant**.\n\nI can help with:\n• **Pricing & timelines** for any service\n• **Project scoping** questions\n• Connecting you with our team\n\nWhat can I help you with today?");
+      }
+      if (isOpen) setTimeout(() => $('tm-input').focus(), 250);
+    },
+    send,
+    clear() {
+      $('tm-messages').innerHTML = '';
+      $('tm-chips').style.display = 'flex';
+      welcome("Chat cleared. How can I help?");
+    }
+  };
+})();
+function toggleChat(){ TM_AGENT.toggle(); }
+function clearChat(){ TM_AGENT.clear(); }
+function sendMessage(){ TM_AGENT.send(document.getElementById('tm-input').value); }
+function sendChip(el){ TM_AGENT.send(el.textContent); }
+document.getElementById('tm-launcher').addEventListener('click', toggleChat);
+document.getElementById('tm-input').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+document.getElementById('tm-input').addEventListener('input', function(){
+  this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+});
+setTimeout(() => {
+  if (!document.getElementById('tm-panel').classList.contains('open')) document.getElementById('tm-notif').style.display = 'flex';
+}, 6000);
+</script>
+
+<script>
+(() => {
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Nav background on scroll + active link */
+  const nav = document.getElementById('nav');
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 140) cur = '#' + s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === cur));
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Mobile menu */
+  const btn = document.getElementById('menuBtn');
+  const menu = document.getElementById('mobileMenu');
+  const setMenu = open => {
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 920) setMenu(false); });
+
+  /* Reveal on scroll */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (el.parentElement.classList.contains('work') ? (i % 3) * 80 : 0) + 'ms';
+    io.observe(el);
+  });
+
+  /* Contact form → /api/inquiries */
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+  const submit = document.getElementById('formSubmit');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    status.className = 'form-status';
+    if (!form.checkValidity()) {
+      status.textContent = 'Please add your name, a valid email and a message.';
+      status.classList.add('err');
+      form.querySelector(':invalid')?.focus();
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form).entries());
+    submit.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || 'Request failed');
+      status.textContent = "Thanks! Your message is in — we'll reply within 24 hours.";
+      status.classList.add('ok');
+      form.reset();
+    } catch (err) {
+      status.innerHTML = 'Something went wrong sending your message. Please email <a href="mailto:Techmunda21@gmail.com" style="text-decoration:underline">Techmunda21@gmail.com</a> instead.';
+      status.classList.add('err');
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
+</script>
+</body>
 </html>
-
-

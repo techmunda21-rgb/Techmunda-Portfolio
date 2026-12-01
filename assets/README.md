@@ -2,7 +2,7 @@
 
 Please add your TechMunda logo image file here.
 
-**File name:** `techmunda-logo.png`
+**File name:** `logo.jpeg`
 
 **Recommended specifications:**
 - Format: PNG (with transparent background preferred)

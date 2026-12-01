@@ -1,17 +1,26 @@
 {
   "name": "techmunda-portfolio",
   "version": "1.0.0",
-  "description": "TechMunda portfolio site with contact inquiry storage.",
+  "description": "TechMunda portfolio site with contact inquiry storage and careers hiring.",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test tests/**/*.test.js",
+    "lint": "node --check app.js server.js db.js api/index.js lib/*.js routes/*.js scripts/*.js tests/**/*.test.js"
   },
   "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
     "express": "^4.19.0",
-    "sqlite3": "^5.1.7"
+    "multer": "^2.0.2",
+    "nodemailer": "^7.0.6",
+    "serverless-http": "^3.2.0",
+    "sqlite3": "^5.1.7",
+    "uuid": "^11.1.0"
+  },
+  "devDependencies": {
+    "supertest": "^7.1.4"
   }
 }
-
-
-

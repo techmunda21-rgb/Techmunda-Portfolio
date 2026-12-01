@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hiring Admin — TechMunda</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem;flex-wrap:wrap">
+      <div class="brand" style="margin:0">Tech<span>Munda</span> Hiring Admin</div>
+      <div style="display:flex;gap:.5rem;align-items:center">
+        <span class="muted" id="who"></span>
+        <button class="btn btn-secondary" id="logout" type="button">Sign out</button>
+      </div>
+    </div>
+    <div id="email-banner" class="banner warn hidden" role="status"></div>
+    <div class="layout">
+      <aside class="side" aria-label="Admin sections">
+        <button type="button" data-view="jobs" class="active">Jobs</button>
+        <button type="button" data-view="applications">Applications</button>
+        <button type="button" data-view="audit">Audit log</button>
+        <a class="muted" href="/careers" style="display:block;margin-top:1rem;padding:.5rem">← Public careers</a>
+      </aside>
+      <section class="card" id="panel" aria-live="polite"></section>
+    </div>
+  </div>
+  <script>
+    const state = {
+      admin: null,
+      meta: null,
+      jobs: [],
+      applications: [],
+      selectedJobId: null,
+      selectedAppId: null,
+      view: "jobs"
+    };
+
+    async function api(path, opts = {}) {
+      const res = await fetch(path, {
+        credentials: "include",
+        headers: opts.body && !(opts.body instanceof FormData)
+          ? { "Content-Type": "application/json", ...(opts.headers || {}) }
+          : opts.headers,
+        ...opts,
+        body: opts.body && !(opts.body instanceof FormData) && typeof opts.body !== "string"
+          ? JSON.stringify(opts.body)
+          : opts.body
+      });
+      if (res.status === 401) {
+        location.href = "/admin/login";
+        throw new Error("unauthorized");
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Request failed");
+      return data;
+    }
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;" }[c]));
+    }
+
+    function setBanner() {
+      const el = document.getElementById("email-banner");
+      if (!state.meta?.emailConfigured) {
+        el.classList.remove("hidden");
+        el.textContent = "Email delivery is pending setup. Applications still save. Configure SMTP_* and HIRING_NOTIFY_EMAIL environment variables.";
+      } else {
+        el.classList.add("hidden");
+      }
+    }
+
+    document.querySelectorAll(".side [data-view]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".side [data-view]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.view = btn.dataset.view;
+        render();
+      });
+    });
+
+    document.getElementById("logout").addEventListener("click", async () => {
+      await api("/api/auth/logout", { method: "POST", body: {} });
+      location.href = "/admin/login";
+    });
+
+    function jobForm(job = {}) {
+      return `
+        <div class="grid-2">
+          <label>Title<input name="title" value="${esc(job.title || "")}" required /></label>
+          <label>Slug<input name="slug" value="${esc(job.slug || "")}" placeholder="auto-from-title" /></label>
+          <label>Department<input name="department" value="${esc(job.department || "")}" /></label>
+          <label>Location<input name="location" value="${esc(job.location || "")}" /></label>
+          <label>Work mode
+            <select name="work_mode">
+              ${["onsite","remote","hybrid"].map(v => `<option value="${v}" ${job.work_mode===v?"selected":""}>${v}</option>`).join("")}
+            </select>
+          </label>
+          <label>Employment type
+            <select name="employment_type">
+              ${["full_time","part_time","contract","internship"].map(v => `<option value="${v}" ${job.employment_type===v?"selected":""}>${v}</option>`).join("")}
+            </select>
+          </label>
+          <label>Salary display<input name="salary_display" value="${esc(job.salary_display || "")}" /></label>
+          <label>Show salary
+            <select name="show_salary">
+              <option value="0" ${!job.show_salary?"selected":""}>No</option>
+              <option value="1" ${job.show_salary?"selected":""}>Yes</option>
+            </select>
+          </label>
+          <label>Application deadline<input name="application_deadline" type="datetime-local" value="${job.application_deadline ? esc(job.application_deadline.slice(0,16)) : ""}" /></label>
+        </div>
+        <label>Short description<textarea name="short_description" rows="2">${esc(job.short_description || "")}</textarea></label>
+        <label>Description<textarea name="description" rows="6">${esc(job.description || "")}</textarea></label>
+        <label>Requirements<textarea name="requirements" rows="5">${esc(job.requirements || "")}</textarea></label>
+        <label>Benefits<textarea name="benefits" rows="4">${esc(job.benefits || "")}</textarea></label>
+      `;
+    }
+
+    function readJobForm(form) {
+      const fd = new FormData(form);
+      const deadline = fd.get("application_deadline");
+      return {
+        title: fd.get("title"),
+        slug: fd.get("slug"),
+        department: fd.get("department"),
+        location: fd.get("location"),
+        work_mode: fd.get("work_mode"),
+        employment_type: fd.get("employment_type"),
+        salary_display: fd.get("salary_display"),
+        show_salary: fd.get("show_salary") === "1",
+        application_deadline: deadline ? new Date(deadline).toISOString() : null,
+        short_description: fd.get("short_description"),
+        description: fd.get("description"),
+        requirements: fd.get("requirements"),
+        benefits: fd.get("benefits")
+      };
+    }
+
+    async function renderJobs() {
+      const data = await api("/api/admin/jobs");
+      state.jobs = data.jobs || [];
+      const panel = document.getElementById("panel");
+      if (state.selectedJobId) {
+        const job = state.jobs.find((j) => j.id === state.selectedJobId) || await api(`/api/admin/jobs/${state.selectedJobId}`).then(r => r.job);
+        panel.innerHTML = `
+          <div class="toolbar">
+            <button class="btn btn-secondary" type="button" id="back-jobs">← Jobs</button>
+            <span class="chip">${esc(job.status)}</span>
+            <button class="btn btn-secondary" type="button" data-status="draft">Save draft</button>
+            <button class="btn btn-secondary" type="button" data-status="published">Publish / Reopen</button>
+            <button class="btn btn-secondary" type="button" data-status="paused">Pause</button>
+            <button class="btn btn-secondary" type="button" data-status="closed">Close</button>
+            <button class="btn btn-secondary" type="button" data-status="archived">Archive</button>
+            <a class="btn btn-secondary" href="/admin/hiring/preview/${esc(job.id)}" target="_blank" rel="noopener">Preview</a>
+            ${job.status === "published" ? `<a class="btn btn-secondary" href="/careers/${esc(job.slug)}" target="_blank" rel="noopener">Public page</a>` : ""}
+          </div>
+          <h2>Edit job</h2>
+          <form id="job-edit">${jobForm(job)}
+            <button class="btn btn-primary" type="submit">Save changes</button>
+            <p class="status" id="job-status"></p>
+          </form>
+        `;
+        document.getElementById("back-jobs").onclick = () => { state.selectedJobId = null; render(); };
+        document.getElementById("job-edit").onsubmit = async (e) => {
+          e.preventDefault();
+          const status = document.getElementById("job-status");
+          try {
+            await api(`/api/admin/jobs/${job.id}`, { method: "PATCH", body: readJobForm(e.target) });
+            status.className = "status ok";
+            status.textContent = "Saved.";
+            render();
+          } catch (err) {
+            status.className = "status error";
+            status.textContent = err.message;
+          }
+        };
+        panel.querySelectorAll("[data-status]").forEach((btn) => {
+          btn.onclick = async () => {
+            try {
+              const payload = readJobForm(document.getElementById("job-edit"));
+              await api(`/api/admin/jobs/${job.id}`, { method: "PATCH", body: payload });
+              await api(`/api/admin/jobs/${job.id}/status`, { method: "POST", body: { status: btn.dataset.status } });
+              render();
+            } catch (err) {
+              alert(err.message);
+            }
+          };
+        });
+        return;
+      }
+
+      panel.innerHTML = `
+        <div class="toolbar">
+          <h2 style="margin:0;flex:1">Jobs</h2>
+          <button class="btn btn-primary" type="button" id="new-job">Create job</button>
+        </div>
+        <div id="new-job-form" class="hidden">
+          <form id="create-job">${jobForm({ work_mode: "remote", employment_type: "full_time" })}
+            <button class="btn btn-primary" type="submit">Create draft</button>
+            <p class="status" id="create-status"></p>
+          </form>
+          <hr style="border:0;border-top:1px solid var(--border);margin:1.2rem 0" />
+        </div>
+        <table class="table">
+          <thead><tr><th>Title</th><th>Status</th><th>Dept</th><th>Updated</th><th></th></tr></thead>
+          <tbody>
+            ${state.jobs.map(j => `
+              <tr>
+                <td>${esc(j.title)}<div class="muted">/${esc(j.slug)}</div></td>
+                <td><span class="chip">${esc(j.status)}</span></td>
+                <td>${esc(j.department || "—")}</td>
+                <td class="muted">${esc(new Date(j.updated_at).toLocaleString())}</td>
+                <td><button class="btn btn-secondary" data-edit="${esc(j.id)}" type="button">Edit</button></td>
+              </tr>
+            `).join("") || `<tr><td colspan="5" class="muted">No jobs yet.</td></tr>`}
+          </tbody>
+        </table>
+      `;
+      document.getElementById("new-job").onclick = () => {
+        document.getElementById("new-job-form").classList.toggle("hidden");
+      };
+      const createForm = document.getElementById("create-job");
+      createForm.onsubmit = async (e) => {
+        e.preventDefault();
+        const status = document.getElementById("create-status");
+        try {
+          const body = { ...readJobForm(e.target), status: "draft" };
+          const created = await api("/api/admin/jobs", { method: "POST", body });
+          status.className = "status ok";
+          status.textContent = "Draft created.";
+          state.selectedJobId = created.job.id;
+          render();
+        } catch (err) {
+          status.className = "status error";
+          status.textContent = err.message;
+        }
+      };
+      panel.querySelectorAll("[data-edit]").forEach((btn) => {
+        btn.onclick = () => { state.selectedJobId = btn.dataset.edit; render(); };
+      });
+    }
+
+    async function renderApplications() {
+      const q = new URLSearchParams();
+      if (state.appFilters?.q) q.set("q", state.appFilters.q);
+      if (state.appFilters?.status) q.set("status", state.appFilters.status);
+      if (state.appFilters?.jobId) q.set("jobId", state.appFilters.jobId);
+      const data = await api(`/api/admin/applications?${q}`);
+      state.applications = data.applications || [];
+      if (!state.meta?.emailConfigured && state.applications.some(a => String(a.email_candidate_status || "").includes("pending"))) {
+        // banner already shows pending setup
+      }
+      const panel = document.getElementById("panel");
+
+      if (state.selectedAppId) {
+        const detail = await api(`/api/admin/applications/${state.selectedAppId}`);
+        const app = detail.application;
+        panel.innerHTML = `
+          <div class="toolbar">
+            <button class="btn btn-secondary" type="button" id="back-apps">← Applications</button>
+            <a class="btn btn-secondary" href="${esc(app.cv_download_url)}">Download CV</a>
+            <button class="btn btn-danger" type="button" id="delete-app">Delete application + CV</button>
+          </div>
+          <h2>${esc(app.full_name)}</h2>
+          <p class="muted">${esc(app.job_title)} · ${esc(app.status)}</p>
+          <div class="grid-2" style="margin:1rem 0">
+            <div class="note"><strong>Email</strong><br>${esc(app.email)}</div>
+            <div class="note"><strong>Phone</strong><br>${esc(app.phone_country_code)} ${esc(app.phone)}</div>
+            <div class="note"><strong>Location</strong><br>${esc(app.current_location)}</div>
+            <div class="note"><strong>Experience</strong><br>${esc(app.years_experience)} years</div>
+          </div>
+          ${app.portfolio_url ? `<p><a href="${esc(app.portfolio_url)}" target="_blank" rel="noopener">Portfolio / LinkedIn</a></p>` : ""}
+          ${app.cover_note ? `<div class="note" style="margin:1rem 0"><strong>Cover note</strong><br>${esc(app.cover_note)}</div>` : ""}
+          <div class="banner ${detail.emailConfigured ? "info" : "warn"}">
+            Candidate email: ${esc(app.email_candidate_status)} · Hiring notify: ${esc(app.email_hiring_status)}
+            ${detail.emailConfigured ? "" : " · Email pending setup — application was saved."}
+          </div>
+          <form id="status-form" class="toolbar">
+            <label style="margin:0">Status
+              <select name="status">
+                ${(state.meta.candidateStatuses || []).map(s => `<option value="${esc(s)}" ${app.status===s?"selected":""}>${esc(s)}</option>`).join("")}
+              </select>
+            </label>
+            <button class="btn btn-primary" type="submit">Update status</button>
+          </form>
+          <h2>Status history</h2>
+          <div class="stack">${(detail.history || []).map(h => `
+            <div class="note">${esc(h.from_status || "—")} → <strong>${esc(h.to_status)}</strong>
+              <div class="muted">${esc(h.changed_by || "system")} · ${esc(new Date(h.created_at).toLocaleString())}</div>
+              ${h.note ? `<div>${esc(h.note)}</div>` : ""}
+            </div>`).join("") || "<p class='muted'>No history.</p>"}</div>
+          <h2 style="margin-top:1.2rem">Internal notes</h2>
+          <form id="note-form">
+            <label>Add note<textarea name="body" rows="3" required></textarea></label>
+            <button class="btn btn-secondary" type="submit">Save note</button>
+          </form>
+          <div class="stack" style="margin-top:.8rem">${(detail.notes || []).map(n => `
+            <div class="note"><div class="muted">${esc(n.author_username)} · ${esc(new Date(n.created_at).toLocaleString())}</div>${esc(n.body)}</div>
+          `).join("") || "<p class='muted'>No internal notes.</p>"}</div>
+        `;
+        document.getElementById("back-apps").onclick = () => { state.selectedAppId = null; render(); };
+        document.getElementById("status-form").onsubmit = async (e) => {
+          e.preventDefault();
+          const status = new FormData(e.target).get("status");
+          await api(`/api/admin/applications/${app.id}/status`, { method: "POST", body: { status } });
+          render();
+        };
+        document.getElementById("note-form").onsubmit = async (e) => {
+          e.preventDefault();
+          const body = new FormData(e.target).get("body");
+          await api(`/api/admin/applications/${app.id}/notes`, { method: "POST", body: { body } });
+          render();
+        };
+        document.getElementById("delete-app").onclick = async () => {
+          if (!confirm("Permanently remove this application and its private CV? This cannot be undone.")) return;
+          await fetch(`/api/admin/applications/${app.id}`, { method: "DELETE", credentials: "include" }).then(async (r) => {
+            if (r.status === 401) location.href = "/admin/login";
+            if (!r.ok) throw new Error((await r.json()).error || "Delete failed");
+          });
+          state.selectedAppId = null;
+          render();
+        };
+        return;
+      }
+
+      const jobs = state.jobs.length ? state.jobs : (await api("/api/admin/jobs")).jobs;
+      state.jobs = jobs;
+      panel.innerHTML = `
+        <div class="toolbar">
+          <h2 style="margin:0;flex:1">Applications</h2>
+          <a class="btn btn-secondary" href="/api/admin/applications/export">Export CSV</a>
+        </div>
+        <form class="toolbar" id="app-filters">
+          <input name="q" placeholder="Search name, email, role" value="${esc(state.appFilters?.q || "")}" />
+          <select name="status">
+            <option value="">All statuses</option>
+            ${(state.meta.candidateStatuses || []).map(s => `<option value="${esc(s)}" ${state.appFilters?.status===s?"selected":""}>${esc(s)}</option>`).join("")}
+          </select>
+          <select name="jobId">
+            <option value="">All jobs</option>
+            ${jobs.map(j => `<option value="${esc(j.id)}" ${state.appFilters?.jobId===j.id?"selected":""}>${esc(j.title)}</option>`).join("")}
+          </select>
+          <button class="btn btn-secondary" type="submit">Filter</button>
+        </form>
+        <table class="table">
+          <thead><tr><th>Candidate</th><th>Role</th><th>Status</th><th>Email status</th><th>Applied</th><th></th></tr></thead>
+          <tbody>
+            ${state.applications.map(a => `
+              <tr>
+                <td>${esc(a.full_name)}<div class="muted">${esc(a.email)}</div></td>
+                <td>${esc(a.job_title)}</td>
+                <td><span class="chip">${esc(a.status)}</span></td>
+                <td class="muted">${esc(a.email_candidate_status)}${!data.emailConfigured && a.email_candidate_status?.includes("pending") ? " (setup pending)" : ""}</td>
+                <td class="muted">${esc(new Date(a.created_at).toLocaleString())}</td>
+                <td><button class="btn btn-secondary" type="button" data-app="${esc(a.id)}">Open</button></td>
+              </tr>
+            `).join("") || `<tr><td colspan="6" class="muted">No applications yet.</td></tr>`}
+          </tbody>
+        </table>
+      `;
+      document.getElementById("app-filters").onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.appFilters = {
+          q: fd.get("q"),
+          status: fd.get("status"),
+          jobId: fd.get("jobId")
+        };
+        render();
+      };
+      panel.querySelectorAll("[data-app]").forEach((btn) => {
+        btn.onclick = () => { state.selectedAppId = btn.dataset.app; render(); };
+      });
+    }
+
+    async function renderAudit() {
+      const data = await api("/api/admin/audit?limit=150");
+      document.getElementById("panel").innerHTML = `
+        <h2>Audit log</h2>
+        <p class="muted" style="margin-bottom:1rem">Publishing and candidate-status changes are recorded here.</p>
+        <table class="table">
+          <thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Entity</th></tr></thead>
+          <tbody>
+            ${(data.events || []).map(e => `
+              <tr>
+                <td class="muted">${esc(new Date(e.created_at).toLocaleString())}</td>
+                <td>${esc(e.actor_username || "—")}</td>
+                <td>${esc(e.action)}</td>
+                <td class="muted">${esc(e.entity_type)} ${esc(e.entity_id || "")}</td>
+              </tr>
+            `).join("") || `<tr><td colspan="4" class="muted">No events yet.</td></tr>`}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function render() {
+      setBanner();
+      if (state.view === "jobs") await renderJobs();
+      else if (state.view === "applications") await renderApplications();
+      else await renderAudit();
+    }
+
+    (async function init() {
+      try {
+        const me = await api("/api/auth/me");
+        state.admin = me.admin;
+        document.getElementById("who").textContent = me.admin.username;
+        state.meta = await api("/api/admin/meta");
+        await render();
+      } catch {
+        location.href = "/admin/login";
+      }
+    })();
+  </script>
+</body>
+</html>
