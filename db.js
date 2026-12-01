@@ -46,7 +46,7 @@ function newId() {
   return crypto.randomUUID();
 }
 
-const ready = new Promise((resolve, reject) => {
+const schemaReady = new Promise((resolve, reject) => {
   db.serialize(() => {
     db.run(
       `CREATE TABLE IF NOT EXISTS inquiries (
@@ -218,6 +218,26 @@ const ready = new Promise((resolve, reject) => {
     });
   });
 });
+
+/**
+ * Publish any default role (lib/jobsCatalog.js) that doesn't exist yet.
+ * Existing rows are left alone, so admin edits/closures are preserved.
+ */
+async function seedDefaultJobs() {
+  const { DEFAULT_JOBS } = require("./lib/jobsCatalog");
+  // The careers page lists newest first, so insert in reverse to keep the
+  // catalog's order on screen.
+  for (const job of [...DEFAULT_JOBS].reverse()) {
+    try {
+      const existing = await get(`SELECT id FROM jobs WHERE slug = ?`, [job.slug]);
+      if (!existing) await createJob(job, null);
+    } catch (err) {
+      console.error(`Could not seed job ${job.slug}:`, err.message);
+    }
+  }
+}
+
+const ready = schemaReady.then(seedDefaultJobs);
 
 function addInquiry(payload, callback) {
   const {
@@ -522,7 +542,7 @@ async function listPublishedJobs({ department, location, work_mode, employment_t
   return all(
     `SELECT id, slug, title, department, location, work_mode, employment_type,
             short_description, application_deadline, salary_display, show_salary,
-            published_at, created_at, updated_at
+            status, published_at, created_at, updated_at
      FROM jobs
      WHERE ${clauses.join(" AND ")}
      ORDER BY published_at DESC, created_at DESC`,

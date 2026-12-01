@@ -3,7 +3,12 @@ const express = require("express");
 const config = require("../lib/config");
 const { rateLimit, getClientIp } = require("../lib/rateLimit");
 const { validateApplicationPayload } = require("../lib/validate");
-const { uploadCv, sanitizeFilename, deleteCvFile } = require("../lib/storage");
+const {
+  uploadCv,
+  sanitizeFilename,
+  deleteCvFile,
+  absoluteCvPath,
+} = require("../lib/storage");
 const {
   isEmailConfigured,
   notifyHiringTeam,
@@ -162,13 +167,21 @@ router.post("/jobs/:slug/apply", applyLimiter, (req, res) => {
       let candidateEmail = { ok: false, pending: !isEmailConfigured() };
       let hiringEmail = { ok: false, pending: !isEmailConfigured() };
       if (isEmailConfigured()) {
-        candidateEmail = await confirmCandidateApplication({
-          job,
-          application: { ...application, email: data.email, full_name: data.full_name },
-        });
+        const fullApplication = { ...application, ...data };
         hiringEmail = await notifyHiringTeam({
           job,
-          application: { ...application, email: data.email, full_name: data.full_name },
+          application: fullApplication,
+          cv: {
+            path: absoluteCvPath(storedName),
+            filename: sanitizeFilename(req.file.originalname),
+          },
+        });
+        if (!hiringEmail.ok) {
+          console.error("Hiring notification email failed:", hiringEmail.reason);
+        }
+        candidateEmail = await confirmCandidateApplication({
+          job,
+          application: fullApplication,
         });
         await db.updateApplicationEmailStatus(application.id, {
           email_candidate_status: candidateEmail.ok
