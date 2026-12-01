@@ -17,6 +17,17 @@ const { hashPassword } = require("../lib/auth");
 
 const app = createApp({ serveStatic: false });
 
+test("the web server never serves the database, source or data files", async () => {
+  const site = createApp({ serveStatic: true });
+  assert.equal((await request(site).get("/")).status, 200);
+  assert.equal((await request(site).get("/careers/careers.css")).status, 200);
+  assert.equal((await request(site).get("/assets/logo.jpeg")).status, 200);
+  for (const p of ["/techmunda.db", "/db.js", "/lib/config.js", "/package.json",
+    "/TechMunda_Leads_1000.xlsx", "/.env.example", "/uploads/cvs/.gitkeep"]) {
+    assert.notEqual((await request(site).get(p)).status, 200, `${p} must not be served`);
+  }
+});
+
 test("anyone can submit an inquiry, but only admins can list them", async () => {
   await db.ready;
 

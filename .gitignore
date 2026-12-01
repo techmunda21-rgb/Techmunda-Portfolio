@@ -34,3 +34,7 @@ dist/
 build/
 
 
+
+# Private business data (never commit or deploy)
+*.xlsx
+*.csv
