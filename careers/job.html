@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Role — TechMunda Careers</title>
+  <meta name="description" content="TechMunda open role details and application." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/careers/careers.css" />
+</head>
+<body>
+  <div id="shell-nav"></div>
+  <main id="main" class="page">
+    <div class="container">
+      <div id="status" class="state-box" role="status" aria-live="polite">Loading role…</div>
+      <div id="content" hidden>
+        <div id="closed" class="closed-banner" hidden role="status"></div>
+        <div class="job-hero">
+          <p class="section-label"><a href="/careers">Careers</a> / Role</p>
+          <h1 class="page-title" id="title"></h1>
+          <div class="job-meta" id="meta"></div>
+          <p id="short" style="color:var(--gray);max-width:700px"></p>
+        </div>
+        <div class="job-body">
+          <article class="prose" id="body"></article>
+          <aside class="apply-panel" aria-labelledby="apply-heading">
+            <h2 id="apply-heading">Apply</h2>
+            <div id="apply-closed" hidden>
+              <p style="color:var(--gray);font-size:.88rem">Applications are closed for this role.</p>
+              <a class="btn-secondary" href="/careers" style="margin-top:1rem">View other roles</a>
+            </div>
+            <form id="apply-form" novalidate>
+              <label class="field"><span>Full name *</span>
+                <input name="full_name" required autocomplete="name" aria-required="true" />
+              </label>
+              <label class="field"><span>Email *</span>
+                <input name="email" type="email" required autocomplete="email" aria-required="true" />
+              </label>
+              <div style="display:grid;grid-template-columns:.7fr 1.3fr;gap:.6rem">
+                <label class="field"><span>Country code *</span>
+                  <input name="phone_country_code" value="+91" required aria-required="true" />
+                </label>
+                <label class="field"><span>Phone *</span>
+                  <input name="phone" type="tel" required autocomplete="tel-national" aria-required="true" />
+                </label>
+              </div>
+              <label class="field"><span>Current location *</span>
+                <input name="current_location" required aria-required="true" />
+              </label>
+              <label class="field"><span>Years of experience *</span>
+                <input name="years_experience" type="number" min="0" max="60" step="0.5" required aria-required="true" />
+              </label>
+              <label class="field"><span>Portfolio / LinkedIn (optional)</span>
+                <input name="portfolio_url" type="url" placeholder="https://" />
+              </label>
+              <label class="field"><span>Short note (optional)</span>
+                <textarea name="cover_note" rows="4" maxlength="4000"></textarea>
+              </label>
+              <label class="field"><span>CV (PDF or DOCX, max 5MB) *</span>
+                <input name="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-required="true" />
+              </label>
+              <div class="honeypot" aria-hidden="true">
+                <label>Company website<input name="company_website" tabindex="-1" autocomplete="off" /></label>
+              </div>
+              <label class="checkbox-field">
+                <input type="checkbox" name="consent" value="true" required />
+                <span>I consent to TechMunda processing my application data as described in the <a href="/privacy" style="color:var(--lime);text-decoration:underline">privacy information</a>.</span>
+              </label>
+              <button class="btn-primary" type="submit" id="submit-btn">Submit application</button>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="shell-footer"></div>
+  <script src="/careers/shared.js"></script>
+  <script>
+    document.getElementById("shell-nav").innerHTML = TMCareers.navHtml("careers");
+    document.getElementById("shell-footer").innerHTML = TMCareers.footerHtml();
+    TMCareers.bindNav();
+
+    const slug = decodeURIComponent(location.pathname.replace(/^\/careers\/?/, "").replace(/\/$/, ""));
+    const statusEl = document.getElementById("status");
+    const content = document.getElementById("content");
+    let submitting = false;
+
+    function setJobPostingJsonLd(job) {
+      if (!job || !job.is_open) return;
+      const data = {
+        "@context": "https://schema.org",
+        "@type": "JobPosting",
+        title: job.title,
+        description: job.description || job.short_description || job.title,
+        datePosted: job.published_at || undefined,
+        validThrough: job.application_deadline || undefined,
+        employmentType: String(job.employment_type || "").toUpperCase(),
+        hiringOrganization: {
+          "@type": "Organization",
+          name: "TechMunda",
+          sameAs: location.origin
+        },
+        jobLocation: {
+          "@type": "Place",
+          address: job.location || "Remote"
+        },
+        url: location.href
+      };
+      if (job.work_mode === "remote") {
+        data.jobLocationType = "TELECOMMUTE";
+      }
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.textContent = JSON.stringify(data);
+      document.head.appendChild(script);
+    }
+
+    async function load() {
+      if (!slug) {
+        statusEl.className = "error-box";
+        statusEl.textContent = "Invalid job URL.";
+        return;
+      }
+      try {
+        const res = await fetch(`/api/careers/jobs/${encodeURIComponent(slug)}`);
+        const data = await res.json();
+        if (res.status === 404) {
+          statusEl.className = "error-box";
+          statusEl.textContent = "This role could not be found.";
+          return;
+        }
+        if (!res.ok) throw new Error("fail");
+        const job = data.job;
+        document.title = `${job.title} — TechMunda Careers`;
+        document.querySelector('meta[name="description"]').setAttribute("content", job.short_description || job.title);
+        const link = document.createElement("link");
+        link.rel = "canonical";
+        link.href = `/careers/${job.slug}`;
+        document.head.appendChild(link);
+
+        document.getElementById("title").textContent = job.title;
+        document.getElementById("short").textContent = job.short_description || "";
+        document.getElementById("meta").innerHTML = [
+          job.location && `<span class="meta-chip">${TMCareers.escapeHtml(job.location)}</span>`,
+          `<span class="meta-chip">${TMCareers.escapeHtml(TMCareers.formatLabel(job.work_mode))}</span>`,
+          `<span class="meta-chip">${TMCareers.escapeHtml(TMCareers.formatLabel(job.employment_type))}</span>`,
+          job.department && `<span class="meta-chip">${TMCareers.escapeHtml(job.department)}</span>`,
+          job.show_salary && job.salary_display && `<span class="meta-chip">${TMCareers.escapeHtml(job.salary_display)}</span>`,
+          job.application_deadline && `<span class="meta-chip">Closes ${TMCareers.escapeHtml(new Date(job.application_deadline).toLocaleDateString())}</span>`
+        ].filter(Boolean).join("");
+
+        const sections = [];
+        if (job.description) sections.push(`<h3>About the role</h3>${TMCareers.escapeHtml(job.description)}`);
+        if (job.requirements) sections.push(`<h3>Requirements</h3>${TMCareers.escapeHtml(job.requirements)}`);
+        if (job.benefits) sections.push(`<h3>Benefits</h3>${TMCareers.escapeHtml(job.benefits)}`);
+        document.getElementById("body").innerHTML = sections.join("") || "<p>Details coming soon.</p>";
+
+        if (data.closed || !job.is_open) {
+          document.getElementById("closed").hidden = false;
+          document.getElementById("closed").textContent = data.message || "This position is closed and is no longer accepting applications.";
+          document.getElementById("apply-form").hidden = true;
+          document.getElementById("apply-closed").hidden = false;
+        } else {
+          setJobPostingJsonLd(job);
+        }
+
+        statusEl.hidden = true;
+        content.hidden = false;
+      } catch {
+        statusEl.className = "error-box";
+        statusEl.textContent = "Could not load this role. Please try again.";
+      }
+    }
+
+    document.getElementById("apply-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (submitting) return;
+      const form = e.target;
+      const status = document.getElementById("form-status");
+      const btn = document.getElementById("submit-btn");
+      status.className = "form-status";
+      status.textContent = "";
+
+      if (!form.consent.checked) {
+        status.className = "form-status error";
+        status.textContent = "Please accept the privacy consent to continue.";
+        return;
+      }
+      if (!form.cv.files?.[0]) {
+        status.className = "form-status error";
+        status.textContent = "Please attach your CV as PDF or DOCX.";
+        return;
+      }
+
+      submitting = true;
+      btn.disabled = true;
+      status.textContent = "Submitting your application…";
+
+      const fd = new FormData(form);
+      fd.set("consent", "true");
+
+      try {
+        const res = await fetch(`/api/careers/jobs/${encodeURIComponent(slug)}/apply`, {
+          method: "POST",
+          body: fd
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          status.className = "form-status error";
+          status.textContent = data.error || "Submission failed.";
+          submitting = false;
+          btn.disabled = false;
+          return;
+        }
+        status.className = "form-status success";
+        let msg = "Application received. Thank you.";
+        if (data.email?.candidateConfirmation === "pending_setup") {
+          msg += " Email confirmation is pending setup — your application was still saved.";
+        } else if (data.email?.candidateConfirmation === "sent") {
+          msg += " A confirmation email is on its way.";
+        }
+        status.textContent = msg;
+        form.reset();
+        form.phone_country_code.value = "+91";
+        btn.disabled = true;
+        btn.textContent = "Submitted";
+      } catch {
+        status.className = "form-status error";
+        status.textContent = "Network error. Please try again.";
+        submitting = false;
+        btn.disabled = false;
+      }
+    });
+
+    load();
+  </script>
+</body>
+</html>

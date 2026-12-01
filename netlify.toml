@@ -1,10 +1,46 @@
 [build]
   command = "npm install"
   publish = "."
+  functions = ".netlify/functions"
 
 [[redirects]]
   from = "/api/*"
   to = "/.netlify/functions/api/:splat"
+  status = 200
+
+[[redirects]]
+  from = "/careers"
+  to = "/careers/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/careers/"
+  to = "/careers/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/careers/*"
+  to = "/careers/job.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/login"
+  to = "/admin/login.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/hiring"
+  to = "/admin/hiring.html"
+  status = 200
+
+[[redirects]]
+  from = "/admin/hiring/preview/*"
+  to = "/admin/preview.html"
   status = 200
 
 [[redirects]]
@@ -14,4 +50,3 @@
 
 [build.environment]
   NODE_VERSION = "18"
-

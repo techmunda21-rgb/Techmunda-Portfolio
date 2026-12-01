@@ -3,728 +3,634 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TechMunda — Building Future-Ready Solutions</title>
+<title>TechMunda — AI-First Technology Partner</title>
+<meta name="description" content="TechMunda builds AI agents, data platforms, web and mobile products, cloud infrastructure and growth marketing for startups and enterprises worldwide." />
+<meta property="og:title" content="TechMunda — AI-First Technology Partner" />
+<meta property="og:description" content="AI agents, data, web, mobile, DevOps, design and marketing — under one roof." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="/assets/logo.jpeg" />
+<meta name="theme-color" content="#07080a" />
+<link rel="icon" href="/assets/logo.jpeg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-  /* ── RESET & TOKENS ─────────────────────────────────────── */
+  /* ── TOKENS ─────────────────────────────────────────────── */
   :root{
-    --bg:#060606;--bg2:#0a0a0a;--bg3:#0f0f0f;
-    --lime:#a3e635;--lime2:#84cc16;
-    --lime-dim:rgba(163,230,53,.12);--lime-glow:rgba(163,230,53,.25);
-    --white:#f5f5f5;--gray:#888;--gray2:#555;
-    --border:rgba(255,255,255,.08);--border2:rgba(163,230,53,.2);
-    --mono:'Space Mono',monospace;--sans:'DM Sans',sans-serif;
-    --r:12px;--r2:20px;
-    --nav-h:56px;     /* height of sticky nav (below topbar) */
-    --top-h:30px;     /* topbar height */
+    --bg:#07080a; --surface:#0d0f12; --surface-2:#13161a; --surface-3:#1a1e23;
+    --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.13);
+    --text:#f1f3ee; --muted:#9ba19a; --dim:#646a64;
+    --lime:#9be81f; --lime-2:#b6f45a; --lime-ink:#0b1200;
+    --lime-soft:rgba(155,232,31,.09); --lime-line:rgba(155,232,31,.28);
+    --display:'Sora',system-ui,sans-serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+    --r-sm:8px; --r:14px; --r-lg:22px;
+    --wrap:1180px; --nav-h:68px;
+    --ease:cubic-bezier(.2,.7,.2,1);
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--sans);background:var(--bg);color:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.5}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
+  body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;font-size:16px}
   a{color:inherit;text-decoration:none}
-  img{display:block;max-width:100%}
-  ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--lime2);border-radius:99px}
+  img,svg{display:block;max-width:100%}
+  button,input,select,textarea{font:inherit;color:inherit}
+  ::selection{background:var(--lime);color:var(--lime-ink)}
+  :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip{position:absolute;left:16px;top:-60px;z-index:300;background:var(--lime);color:var(--lime-ink);padding:.6rem 1rem;border-radius:var(--r-sm);font-weight:600}
+  .skip:focus{top:12px}
 
-  /* ── CONTAINER ──────────────────────────────────────────── */
-  .container{max-width:1140px;margin:0 auto;padding:0 1.5rem}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  .accent{color:var(--lime)}
 
-  /* ── TOPBAR ─────────────────────────────────────────────── */
-  .topbar{
-    position:fixed;top:0;left:0;right:0;z-index:200;
-    background:var(--lime);padding:.38rem 1rem;
-    display:flex;align-items:center;justify-content:center;gap:.6rem;
-    min-height:var(--top-h);
-  }
-  .topbar-dot{width:5px;height:5px;border-radius:50%;background:rgba(0,0,0,.4);flex-shrink:0;animation:pulse 2s ease-in-out infinite}
-  .topbar p{font-family:var(--mono);font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#000;text-align:center;line-height:1.4}
-  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.7)}}
+  /* ── BUTTONS ────────────────────────────────────────────── */
+  .btn{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--sans);font-weight:600;font-size:.95rem;padding:.85rem 1.35rem;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .2s var(--ease),background .2s,border-color .2s,color .2s;white-space:nowrap}
+  .btn svg{width:16px;height:16px;transition:transform .2s var(--ease)}
+  .btn:hover svg{transform:translateX(3px)}
+  .btn-primary{background:var(--lime);color:var(--lime-ink)}
+  .btn-primary:hover{background:var(--lime-2)}
+  .btn-ghost{border-color:var(--line-2);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--text)}
+  .btn-sm{padding:.6rem 1.05rem;font-size:.88rem}
 
   /* ── NAV ────────────────────────────────────────────────── */
-  nav{
-    position:fixed;top:var(--top-h);left:0;right:0;z-index:100;
-    padding:.85rem 1.5rem;
-    display:flex;align-items:center;justify-content:space-between;
-    background:rgba(6,6,6,.95);backdrop-filter:blur(20px);
-    border-bottom:1px solid var(--border);
-    min-height:var(--nav-h);
-  }
-  .nav-logo{display:flex;align-items:center;gap:.55rem;font-family:var(--mono);font-weight:700;font-size:1rem;flex-shrink:0}
-  .icon-mark{width:28px;height:28px;display:grid;place-items:center;position:relative;flex-shrink:0}
-  .icon-mark::before,.icon-mark::after{content:'';position:absolute;border-radius:3px;transform-origin:center}
-  .icon-mark::before{width:12px;height:18px;background:var(--lime);left:2px;top:4px;transform:skewX(-12deg)}
-  .icon-mark::after{width:10px;height:16px;background:#fff;right:2px;top:4px;transform:skewX(-12deg)}
-  .tm{color:var(--white)}.tm span{color:var(--lime)}
-
-  /* Desktop nav links */
-  .nav-links{display:flex;gap:2rem;list-style:none;font-size:.8rem;font-weight:500;letter-spacing:.03em}
-  .nav-links a{color:var(--gray);transition:color .2s;position:relative;cursor:pointer}
-  .nav-links a:hover{color:var(--white)}
-  .nav-links a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:1px;background:var(--lime);transition:width .25s}
-  .nav-links a:hover::after,.nav-links a.active::after{width:100%}
-  .nav-links a.active{color:var(--white)}
-
-  /* Hamburger button (hidden on desktop) */
-  .hamburger{
-    display:none;flex-direction:column;justify-content:space-between;
-    width:24px;height:17px;background:none;border:none;cursor:pointer;padding:0;
-    flex-shrink:0;
-  }
-  .hamburger span{display:block;width:100%;height:2px;background:var(--white);border-radius:2px;transition:all .3s ease}
-  .hamburger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
-  .hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
-  .hamburger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
-
-  /* Mobile drawer */
-  .mobile-menu{
-    display:none;
-    position:fixed;top:calc(var(--top-h) + var(--nav-h));left:0;right:0;
-    background:rgba(6,6,6,.98);backdrop-filter:blur(24px);
-    border-bottom:1px solid var(--border);
-    z-index:99;padding:1.2rem 1.5rem;
-    flex-direction:column;gap:.2rem;
-    transform:translateY(-10px);opacity:0;
-    transition:transform .25s ease,opacity .25s ease;
-    pointer-events:none;
-  }
-  .mobile-menu.open{transform:translateY(0);opacity:1;pointer-events:all}
-  .mobile-menu a{
-    display:block;padding:.85rem 0;
-    font-family:var(--mono);font-size:.82rem;font-weight:700;
-    letter-spacing:.06em;text-transform:uppercase;
-    color:var(--gray);border-bottom:1px solid var(--border);
-    transition:color .2s;
-  }
-  .mobile-menu a:last-child{border-bottom:none}
-  .mobile-menu a:hover{color:var(--lime)}
-
-  /* ── SECTIONS ────────────────────────────────────────────── */
-  .section{padding:5rem 0;position:relative}
-  .section-alt{background:var(--bg2)}
-  .section-label{font-family:var(--mono);font-size:.65rem;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
-  .section-label::before{content:'';width:20px;height:1px;background:var(--lime);flex-shrink:0}
-  .section-title{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:700;letter-spacing:-.03em;line-height:1.1;margin-bottom:1rem}
-  .section-sub{color:var(--gray);font-size:.92rem;max-width:520px;line-height:1.72}
+  .nav{position:fixed;inset:0 0 auto 0;z-index:100;height:var(--nav-h);transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+  .nav.scrolled{background:rgba(7,8,10,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom-color:var(--line)}
+  .nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+  .brand{display:flex;align-items:center;gap:.6rem;font-family:var(--display);font-weight:600;font-size:1.12rem;letter-spacing:-.02em}
+  .brand svg{width:30px;height:30px;flex-shrink:0}
+  .brand b{font-weight:600;color:var(--lime)}
+  .nav-links{display:flex;gap:.25rem;list-style:none}
+  .nav-links a{display:block;padding:.5rem .8rem;border-radius:999px;font-size:.9rem;color:var(--muted);transition:color .2s,background .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-links a.active{color:var(--text);background:var(--surface-2)}
+  .nav-cta{display:flex;align-items:center;gap:.75rem}
+  .menu-btn{display:none;width:42px;height:42px;border-radius:999px;border:1px solid var(--line-2);background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center}
+  .menu-btn span{display:block;width:16px;height:1.5px;background:var(--text);transition:transform .25s var(--ease),opacity .2s}
+  .menu-btn span+span{margin-top:4px}
+  .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+  .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+  .mobile-menu{position:fixed;inset:var(--nav-h) 0 0 0;z-index:99;background:rgba(7,8,10,.97);backdrop-filter:blur(18px);padding:1.5rem 24px 2rem;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+  .mobile-menu.open{opacity:1;visibility:visible;transform:none}
+  .mobile-menu a{font-family:var(--display);font-size:1.6rem;font-weight:500;letter-spacing:-.02em;padding:.7rem 0;border-bottom:1px solid var(--line);color:var(--muted)}
+  .mobile-menu a:hover{color:var(--text)}
+  .mobile-menu a.btn{margin-top:1.75rem;justify-content:center;font-family:var(--sans);font-size:1rem;letter-spacing:0;padding:.95rem 1.35rem;border-bottom:none;color:var(--lime-ink)}
 
   /* ── HERO ───────────────────────────────────────────────── */
-  #home{
-    min-height:100vh;
-    padding-top:calc(var(--top-h) + var(--nav-h) + 3rem);
-    padding-bottom:4rem;
-  }
-  .hero{
-    max-width:1140px;margin:0 auto;padding:0 1.5rem;
-    display:grid;grid-template-columns:1fr 1fr;
-    align-items:center;gap:4rem;position:relative;
-  }
-  .hero-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(163,230,53,.07) 0%,transparent 70%);top:-60px;right:-60px;pointer-events:none}
-  .hero h1{font-size:clamp(2.2rem,4vw,3.8rem);font-weight:700;line-height:1.06;letter-spacing:-.04em;margin-bottom:1.3rem}
-  .hero h1 em{font-style:normal;color:var(--lime)}
-  .hero-desc{font-size:.96rem;color:#aaa;line-height:1.78;max-width:460px;margin-bottom:2.2rem}
-  .hero-actions{display:flex;gap:.85rem;flex-wrap:wrap}
-  .hero-stats{display:flex;flex-wrap:wrap;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid var(--border)}
-  .stat-num{font-family:var(--mono);font-size:1.5rem;font-weight:700}
+  .hero{position:relative;padding:calc(var(--nav-h) + 5.5rem) 0 4.5rem;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 30%,#000 30%,transparent 75%);opacity:.6;pointer-events:none}
+  .hero::after{content:'';position:absolute;width:720px;height:720px;right:-220px;top:-260px;background:radial-gradient(circle,rgba(155,232,31,.16),transparent 62%);pointer-events:none}
+  .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:4rem;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:.6rem;padding:.38rem .85rem .38rem .45rem;border:1px solid var(--line-2);border-radius:999px;font-size:.82rem;color:var(--muted);background:rgba(13,15,18,.6)}
+  .eyebrow .dot{display:inline-grid;place-items:center;padding:.15rem .5rem;border-radius:999px;background:var(--lime-soft);color:var(--lime);font-family:var(--mono);font-size:.7rem;letter-spacing:.04em;white-space:nowrap;flex-shrink:0}
+  .hero h1{font-family:var(--display);font-weight:600;font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.045em;margin:1.4rem 0 1.4rem;text-wrap:balance}
+  .hero h1 .accent{display:inline-block}
+  .hero-lead{font-size:1.14rem;color:var(--muted);max-width:540px;line-height:1.65}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2.2rem}
+
+  .console{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line-2);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.7),0 0 0 1px rgba(155,232,31,.04)}
+  .console-bar{display:flex;align-items:center;gap:.45rem;padding:.85rem 1rem;border-bottom:1px solid var(--line)}
+  .console-bar i{width:10px;height:10px;border-radius:50%;background:var(--surface-3);border:1px solid var(--line-2)}
+  .console-bar span{margin-left:.6rem;font-family:var(--mono);font-size:.74rem;color:var(--dim)}
+  .console-body{padding:1.2rem 1.25rem 1.35rem;font-family:var(--mono);font-size:.82rem;line-height:1.9}
+  .cl{display:flex;justify-content:space-between;gap:1rem;opacity:0;transform:translateY(4px);animation:line .5s var(--ease) forwards}
+  .cl .cmd{color:var(--text)} .cl .cmd em{font-style:normal;color:var(--dim)}
+  .cl .ok{color:var(--lime)} .cl .run{color:#f5c84b}
+  .cl:nth-child(1){animation-delay:.35s}.cl:nth-child(2){animation-delay:.75s}.cl:nth-child(3){animation-delay:1.15s}.cl:nth-child(4){animation-delay:1.55s}
+  .run::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:.45rem;vertical-align:1px;animation:blink 1.2s ease-in-out infinite}
+  @keyframes line{to{opacity:1;transform:none}}
+  @keyframes blink{50%{opacity:.25}}
+  .console-focus{border-top:1px solid var(--line);display:grid}
+  .focus-row{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;padding:1rem 1.25rem;border-bottom:1px solid var(--line)}
+  .focus-row:last-child{border-bottom:none}
+  .focus-row .ico{width:34px;height:34px;border-radius:10px;background:var(--lime-soft);border:1px solid var(--lime-line);display:grid;place-items:center;color:var(--lime)}
+  .focus-row .ico svg{width:17px;height:17px}
+  .focus-row h3{font-family:var(--display);font-size:.95rem;font-weight:600;letter-spacing:-.01em}
+  .focus-row p{font-size:.84rem;color:var(--muted);line-height:1.5;margin-top:.1rem}
+
+  .stats{position:relative;z-index:1;margin-top:4.5rem;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:1.6rem 1.5rem}
+  .stat+.stat{border-left:1px solid var(--line)}
+  .stat-num{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.4rem);font-weight:600;letter-spacing:-.04em;line-height:1}
   .stat-num span{color:var(--lime)}
-  .stat-label{font-size:.72rem;color:var(--gray);margin-top:.1rem}
-  .hero-right{display:flex;flex-direction:column;gap:.9rem}
-  .hero-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:1.3rem 1.4rem;transition:border-color .2s,transform .2s;position:relative;overflow:hidden}
-  .hero-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--lime-dim),transparent);opacity:0;transition:opacity .3s}
-  .hero-card:hover{border-color:var(--border2);transform:translateX(4px)}
-  .hero-card:hover::before{opacity:1}
-  .card-icon{font-size:1.3rem;margin-bottom:.5rem}
-  .card-title{font-family:var(--mono);font-size:.78rem;font-weight:700;color:var(--lime);margin-bottom:.3rem;letter-spacing:.03em}
-  .card-desc{font-size:.82rem;color:var(--gray);line-height:1.6}
-  .card-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.7rem}
-  .tag{font-family:var(--mono);font-size:.62rem;padding:.18rem .5rem;border-radius:4px;background:rgba(255,255,255,.05);color:var(--gray);border:1px solid var(--border);letter-spacing:.04em}
+  .stat-label{font-size:.88rem;color:var(--muted);margin-top:.45rem}
 
-  /* ── BUTTONS ─────────────────────────────────────────────── */
-  .btn-primary{font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.05em;padding:.82rem 1.8rem;background:var(--lime);color:#000;border:none;border-radius:var(--r);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.45rem}
-  .btn-primary:hover{background:#bef264;transform:translateY(-2px);box-shadow:0 12px 28px rgba(163,230,53,.3)}
-  .btn-secondary{font-family:var(--mono);font-size:.75rem;font-weight:400;letter-spacing:.05em;padding:.82rem 1.8rem;background:transparent;color:var(--gray);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.45rem}
-  .btn-secondary:hover{color:var(--white);border-color:rgba(255,255,255,.25)}
+  /* ── MARQUEE ────────────────────────────────────────────── */
+  .marquee{overflow:hidden;padding:1.35rem 0;border-bottom:1px solid var(--line);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .marquee-track{display:flex;width:max-content;animation:marquee 45s linear infinite}
+  .marquee-track span{font-family:var(--display);font-size:1.05rem;color:var(--dim);padding:0 1.4rem;white-space:nowrap;display:flex;align-items:center;gap:2.8rem}
+  .marquee-track span::after{content:'';width:6px;height:6px;border-radius:2px;background:var(--lime);transform:skewX(-14deg);opacity:.75}
+  @keyframes marquee{to{transform:translateX(-50%)}}
 
-  /* ── TICKER ──────────────────────────────────────────────── */
-  .ticker{background:var(--lime);padding:.65rem 0;overflow:hidden;white-space:nowrap}
-  .ticker-inner{display:inline-flex;animation:ticker 28s linear infinite;gap:2.5rem}
-  .ticker span{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#000}
-  .ticker-dot{color:rgba(0,0,0,.35)}
-  @keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  /* ── SECTIONS ───────────────────────────────────────────── */
+  .section{padding:7rem 0}
+  .section-head{display:grid;grid-template-columns:1fr 1fr;gap:2rem 4rem;align-items:end;margin-bottom:3.5rem}
+  .kicker{font-family:var(--mono);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--lime);display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+  .kicker::before{content:'';width:18px;height:1px;background:currentColor}
+  .h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,4vw,3.1rem);line-height:1.06;letter-spacing:-.04em;text-wrap:balance}
+  .section-lead{color:var(--muted);font-size:1.04rem;max-width:480px;line-height:1.7}
 
-  /* ── ABOUT ───────────────────────────────────────────────── */
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
-  .about-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:1.8rem;position:relative;overflow:hidden}
-  .about-box::after{content:'';position:absolute;top:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--lime-glow),transparent 60%)}
-  .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
-  .astat{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);padding:.9rem;text-align:center}
-  .astat-val{font-family:var(--mono);font-size:1.3rem;font-weight:700;color:var(--lime)}
-  .astat-key{font-size:.68rem;color:var(--gray);text-transform:uppercase;letter-spacing:.06em;font-family:var(--mono);margin-top:.15rem}
-  .about-text h2{font-size:clamp(1.7rem,2.5vw,2.4rem);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin-bottom:1.3rem}
-  .about-text p{color:#aaa;font-size:.9rem;line-height:1.82;margin-bottom:1rem}
-  .about-pills{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.2rem}
-  .pill{font-family:var(--mono);font-size:.67rem;padding:.35rem .8rem;border-radius:99px;background:var(--lime-dim);border:1px solid var(--border2);color:var(--lime);letter-spacing:.04em}
+  /* ── SERVICES ───────────────────────────────────────────── */
+  .services{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+  .svc{background:var(--bg);padding:1.75rem 1.6rem 1.9rem;display:flex;flex-direction:column;gap:.85rem;transition:background .25s;min-height:290px}
+  .svc:hover{background:var(--surface)}
+  .svc-top{display:flex;justify-content:space-between;align-items:center}
+  .svc-num{font-family:var(--mono);font-size:.76rem;color:var(--dim)}
+  .svc-ico{width:40px;height:40px;border-radius:12px;border:1px solid var(--line-2);display:grid;place-items:center;color:var(--text);transition:color .25s,border-color .25s,background .25s}
+  .svc-ico svg{width:19px;height:19px}
+  .svc:hover .svc-ico{color:var(--lime);border-color:var(--lime-line);background:var(--lime-soft)}
+  .svc h3{font-family:var(--display);font-size:1.15rem;font-weight:600;letter-spacing:-.02em;margin-top:.6rem}
+  .svc p{font-size:.92rem;color:var(--muted);line-height:1.6}
+  .svc ul{list-style:none;margin-top:auto;padding-top:.6rem;display:flex;flex-wrap:wrap;gap:.35rem}
+  .svc li{font-size:.76rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .svc.feature{grid-column:span 2;background:linear-gradient(140deg,rgba(155,232,31,.1),transparent 55%),var(--bg)}
+  .svc.feature:hover{background:linear-gradient(140deg,rgba(155,232,31,.14),transparent 55%),var(--surface)}
+  .svc.feature h3{font-size:1.5rem}
+  .svc.feature p{font-size:1rem;max-width:440px}
+  .svc.feature .svc-ico{color:var(--lime);border-color:var(--lime-line);background:var(--lime-soft)}
 
-  /* ── SERVICES ────────────────────────────────────────────── */
-  .services-intro{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3.5rem;gap:2rem;flex-wrap:wrap}
-  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
-  .service-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:1.6rem 1.4rem;transition:all .25s;position:relative;overflow:hidden;cursor:default}
-  .service-item::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--lime),transparent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
-  .service-item:hover{border-color:var(--border2);background:linear-gradient(135deg,rgba(163,230,53,.04),var(--bg3));transform:translateY(-4px);box-shadow:0 18px 36px rgba(0,0,0,.4)}
-  .service-item:hover::before{transform:scaleX(1)}
-  .service-num{font-family:var(--mono);font-size:.62rem;color:var(--lime);letter-spacing:.1em;opacity:.55;margin-bottom:.85rem}
-  .service-icon{font-size:1.8rem;margin-bottom:.7rem;display:block}
-  .service-name{font-weight:700;font-size:.92rem;margin-bottom:.4rem;letter-spacing:-.02em}
-  .service-desc{font-size:.8rem;color:var(--gray);line-height:1.65;margin-bottom:.85rem}
-  .service-list{list-style:none;display:flex;flex-direction:column;gap:.28rem}
-  .service-list li{font-size:.74rem;color:var(--gray2);padding-left:.85rem;position:relative}
-  .service-list li::before{content:'→';position:absolute;left:0;color:var(--lime);font-size:.62rem;top:.05rem}
+  /* ── PROCESS ────────────────────────────────────────────── */
+  .process{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;counter-reset:step}
+  .step{position:relative;padding-top:2rem}
+  .step::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:var(--line-2)}
+  .step::after{content:'';position:absolute;top:-4px;left:0;width:9px;height:9px;border-radius:2px;background:var(--lime);transform:skewX(-14deg)}
+  .step-num{font-family:var(--mono);font-size:.76rem;color:var(--lime)}
+  .step h3{font-family:var(--display);font-size:1.25rem;font-weight:600;letter-spacing:-.02em;margin:.55rem 0 .5rem}
+  .step p{font-size:.93rem;color:var(--muted);line-height:1.6}
 
-  /* ── PORTFOLIO ───────────────────────────────────────────── */
-  .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:3rem}
-  .project-card{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;transition:all .25s}
-  .project-card:hover{border-color:var(--border2);transform:translateY(-5px);box-shadow:0 22px 48px rgba(0,0,0,.5)}
-  .project-thumb{height:145px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-  .thumb-icon{font-size:2.8rem;position:relative;z-index:1}
-  .project-info{padding:1.3rem}
-  .project-cat{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-bottom:.45rem;opacity:.8}
-  .project-title{font-weight:700;font-size:.92rem;margin-bottom:.45rem;letter-spacing:-.02em}
-  .project-desc{font-size:.78rem;color:var(--gray);line-height:1.6;margin-bottom:.85rem}
-  .project-tech{display:flex;flex-wrap:wrap;gap:.35rem}
-  .tech-badge{font-family:var(--mono);font-size:.6rem;padding:.18rem .48rem;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:4px;color:var(--gray2)}
-  .outcome-bar{margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.68rem;color:var(--lime)}
-  .outcome-bar::before{content:'↑';font-size:.78rem}
-  .thumb-blue{background:linear-gradient(135deg,#0f172a,#1e3a5f)}
-  .thumb-purple{background:linear-gradient(135deg,#1a0a2e,#3d1a6e)}
-  .thumb-green{background:linear-gradient(135deg,#071a0a,#0d4d1e)}
-  .thumb-orange{background:linear-gradient(135deg,#1a0e00,#4d2a00)}
-  .thumb-teal{background:linear-gradient(135deg,#011a1a,#014d4d)}
-  .thumb-red{background:linear-gradient(135deg,#1a0404,#4d0e0e)}
+  /* ── WORK ───────────────────────────────────────────────── */
+  .work{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+  .case{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;transition:transform .3s var(--ease),border-color .3s}
+  .case:hover{transform:translateY(-4px);border-color:var(--line-2)}
+  .case-head{position:relative;padding:1.5rem 1.5rem 1.35rem;border-bottom:1px solid var(--line);overflow:hidden;background:radial-gradient(120% 140% at 100% 0%,var(--tint),transparent 60%)}
+  .case-cat{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .case-metric{font-family:var(--display);font-size:2.9rem;font-weight:600;letter-spacing:-.05em;line-height:1;margin-top:1.4rem}
+  .case-metric-label{font-size:.88rem;color:var(--muted);margin-top:.4rem}
+  .case-body{padding:1.4rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+  .case h3{font-family:var(--display);font-size:1.12rem;font-weight:600;letter-spacing:-.02em;line-height:1.3}
+  .case p{font-size:.9rem;color:var(--muted);line-height:1.6}
+  .case-also{font-size:.84rem;color:var(--text);display:flex;gap:.45rem;align-items:center}
+  .case-also::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--lime);flex-shrink:0}
+  .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:auto;padding-top:.5rem}
+  .chips span{font-family:var(--mono);font-size:.7rem;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:.2rem .5rem}
+  .t-lime{--tint:rgba(155,232,31,.16)} .t-sky{--tint:rgba(80,170,255,.15)} .t-violet{--tint:rgba(160,120,255,.15)}
+  .t-teal{--tint:rgba(45,212,191,.14)} .t-amber{--tint:rgba(245,170,60,.15)} .t-rose{--tint:rgba(244,100,120,.14)}
 
-  /* ── STACK ───────────────────────────────────────────────── */
-  .stack-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:.9rem;margin-top:2.8rem}
-  .stack-item{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem .7rem;text-align:center;transition:all .2s}
-  .stack-item:hover{border-color:var(--border2);background:var(--lime-dim)}
-  .stack-icon{font-size:1.5rem;margin-bottom:.35rem}
-  .stack-name{font-family:var(--mono);font-size:.62rem;color:var(--gray);letter-spacing:.04em}
+  /* ── STACK ──────────────────────────────────────────────── */
+  .stack{border-top:1px solid var(--line)}
+  .stack-row{display:grid;grid-template-columns:220px 1fr;gap:2rem;padding:1.5rem 0;border-bottom:1px solid var(--line);align-items:center}
+  .stack-row h3{font-family:var(--display);font-size:1rem;font-weight:500;color:var(--muted)}
+  .stack-items{display:flex;flex-wrap:wrap;gap:.5rem}
+  .stack-items span{font-size:.95rem;padding:.5rem .95rem;border:1px solid var(--line-2);border-radius:999px;transition:border-color .2s,color .2s,background .2s}
+  .stack-items span:hover{border-color:var(--lime-line);color:var(--lime);background:var(--lime-soft)}
 
-  /* ── CONTACT ─────────────────────────────────────────────── */
-  .contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:4.5rem;align-items:flex-start}
-  .contact-info h2{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;letter-spacing:-.04em;line-height:1.06;margin-bottom:1.3rem}
-  .contact-info h2 em{font-style:normal;color:var(--lime)}
-  .contact-info p{color:var(--gray);font-size:.88rem;line-height:1.8;margin-bottom:1.8rem}
-  .contact-detail{display:flex;flex-direction:column;gap:.8rem}
-  .detail-row{display:flex;align-items:center;gap:.9rem;padding:.75rem .9rem;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);font-size:.82rem;transition:border-color .2s}
-  .detail-row:hover{border-color:var(--border2)}
-  .detail-icon{font-size:.95rem;width:22px;text-align:center;flex-shrink:0}
-  .detail-label{font-family:var(--mono);font-size:.62rem;color:var(--gray);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.08rem}
-  .detail-val{font-size:.82rem;font-weight:500;color:var(--white)}
-  .contact-form-box{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);padding:2rem}
-  .form-title{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--lime);margin-bottom:1.6rem}
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-  .form-field{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.9rem}
-  .form-field label{font-family:var(--mono);font-size:.63rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gray)}
-  .form-field input,.form-field select,.form-field textarea{background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;padding:.72rem .85rem;font-family:var(--sans);font-size:.84rem;color:var(--white);outline:none;transition:border-color .2s;width:100%}
-  .form-field input::placeholder,.form-field textarea::placeholder{color:var(--gray2)}
-  .form-field input:focus,.form-field select:focus,.form-field textarea:focus{border-color:var(--lime)}
-  .form-field textarea{resize:vertical;min-height:105px}
-  .form-field select option{background:#111}
-  .form-submit{width:100%;font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.9rem;background:var(--lime);color:#000;border:none;border-radius:var(--r);cursor:pointer;transition:all .2s;margin-top:.4rem}
-  .form-submit:hover{background:#bef264;transform:translateY(-2px);box-shadow:0 12px 28px rgba(163,230,53,.35)}
+  /* ── ABOUT ──────────────────────────────────────────────── */
+  .about{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:start}
+  .about-copy p{color:var(--muted);font-size:1.05rem;line-height:1.75;margin-top:1.2rem;max-width:560px}
+  .about-copy strong{color:var(--text);font-weight:600}
+  .founder{display:flex;align-items:center;gap:1rem;margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--line);max-width:560px}
+  .founder-mark{width:48px;height:48px;border-radius:50%;background:var(--lime);color:var(--lime-ink);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1rem;flex-shrink:0}
+  .founder b{display:block;font-family:var(--display);font-weight:600}
+  .founder span{font-size:.88rem;color:var(--muted)}
+  .values{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+  .value{background:var(--bg);padding:1.35rem 1.5rem;display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:start}
+  .value svg{width:20px;height:20px;color:var(--lime);margin-top:.15rem}
+  .value h3{font-family:var(--display);font-size:1rem;font-weight:600;letter-spacing:-.01em}
+  .value p{font-size:.9rem;color:var(--muted);margin-top:.15rem;line-height:1.55}
 
-  /* ── AI TICKER STRIP ─────────────────────────────────────── */
-  .ai-ticker-wrap{background:var(--lime);padding:.75rem 0;overflow:hidden;position:relative;text-align:center}
-  .ai-ticker{position:relative;overflow:hidden;width:100%}
-  .ai-ticker::before,.ai-ticker::after{content:"";position:absolute;top:0;width:80px;height:100%;z-index:2;pointer-events:none}
-  .ai-ticker::before{left:0;background:linear-gradient(to right,var(--lime),transparent)}
-  .ai-ticker::after{right:0;background:linear-gradient(to left,var(--lime),transparent)}
-  .ai-ticker-inner{display:inline-flex;align-items:center;white-space:nowrap;gap:2.5rem;animation:scrollTicker 20s linear infinite;min-width:200%}
-  .ai-ticker-wrap:hover .ai-ticker-inner{animation-play-state:paused}
-  .ai-ticker-inner span{font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#000;opacity:.9;transition:all .3s ease}
-  .ai-ticker-inner span:hover{transform:scale(1.05);opacity:1}
-  @keyframes scrollTicker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  /* ── CONTACT ────────────────────────────────────────────── */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:4.5rem;align-items:start}
+  .contact-copy .section-lead{margin-top:1.2rem}
+  .contact-list{margin-top:2.25rem;display:grid;gap:.6rem}
+  .contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.1rem;border:1px solid var(--line);border-radius:var(--r);transition:border-color .2s,background .2s}
+  a.contact-item:hover{border-color:var(--lime-line);background:var(--lime-soft)}
+  .contact-item .ico{width:38px;height:38px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;color:var(--lime);flex-shrink:0}
+  .contact-item .ico svg{width:18px;height:18px}
+  .contact-item small{display:block;font-size:.78rem;color:var(--dim)}
+  .contact-item span{font-size:.97rem;word-break:break-word}
+  .form-card{background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:2rem}
+  .form-card h3{font-family:var(--display);font-size:1.3rem;font-weight:600;letter-spacing:-.02em}
+  .form-card > p{color:var(--muted);font-size:.92rem;margin:.3rem 0 1.6rem}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+  .field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem}
+  .field label{font-size:.84rem;color:var(--muted);font-weight:500}
+  .field input,.field select,.field textarea{background:var(--bg);border:1px solid var(--line-2);border-radius:var(--r-sm);padding:.8rem .9rem;font-size:.95rem;transition:border-color .2s,box-shadow .2s;width:100%}
+  .field input::placeholder,.field textarea::placeholder{color:var(--dim)}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--lime);box-shadow:0 0 0 3px var(--lime-soft)}
+  .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%239ba19a' stroke-width='1.6' viewBox='0 0 12 12'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.2rem}
+  .field select option{background:var(--surface)}
+  .field textarea{min-height:130px;resize:vertical}
+  .form-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-top:.4rem}
+  .form-foot small{color:var(--dim);font-size:.8rem}
+  .form-foot small a{text-decoration:underline;text-underline-offset:2px}
+  .form-status{min-height:1.4rem;margin-top:.9rem;font-size:.9rem}
+  .form-status.ok{color:var(--lime)} .form-status.err{color:#ff8a8a}
+  .btn[disabled]{opacity:.6;cursor:wait}
 
-  /* ── FOOTER ──────────────────────────────────────────────── */
-  footer{background:var(--bg2);border-top:1px solid var(--border);padding:3rem 1.5rem 1.8rem}
-  .footer-inner{max-width:1140px;margin:0 auto}
-  .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
-  .footer-brand-logo{display:flex;align-items:center;gap:.55rem;margin-bottom:.85rem}
-  .footer-mark{width:26px;height:26px;position:relative;flex-shrink:0}
-  .footer-mark::before,.footer-mark::after{content:'';position:absolute;border-radius:3px}
-  .footer-mark::before{width:11px;height:17px;background:var(--lime);left:1px;top:3px;transform:skewX(-12deg)}
-  .footer-mark::after{width:10px;height:15px;background:#fff;right:1px;top:3px;transform:skewX(-12deg)}
-  .footer-brand-name{font-family:var(--mono);font-size:.95rem;font-weight:700;color:var(--white)}
-  .footer-brand-name span{color:var(--lime)}
-  .footer-brand-desc{color:var(--gray);font-size:.8rem;line-height:1.7;max-width:240px;margin-bottom:1.3rem}
-  .footer-msg-btn{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.06em;padding:.65rem 1.25rem;background:var(--lime);color:#000;border:none;border-radius:var(--r);cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:.4rem;text-transform:uppercase}
-  .footer-msg-btn:hover{background:#bef264;transform:translateY(-2px);box-shadow:0 10px 24px rgba(163,230,53,.28)}
-  .footer-col h4{font-family:var(--mono);font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:.85rem}
-  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.48rem}
-  .footer-col li a{font-size:.8rem;color:#777;transition:color .2s}
-  .footer-col li a:hover{color:var(--lime)}
-  .footer-bottom{padding-top:1.6rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:var(--mono);font-size:.67rem;color:var(--gray2);flex-wrap:wrap}
-  .footer-social{display:flex;gap:.5rem}
-  .social-btn{width:30px;height:30px;border-radius:7px;border:1px solid var(--border);background:transparent;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-family:var(--mono);font-weight:700;color:var(--gray);cursor:pointer;transition:all .2s;text-decoration:none}
-  .social-btn:hover{border-color:var(--lime);color:var(--lime);background:var(--lime-dim)}
+  /* ── FOOTER ─────────────────────────────────────────────── */
+  .footer{border-top:1px solid var(--line);padding:4.5rem 0 2rem}
+  .footer-cta{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;padding-bottom:3.5rem;border-bottom:1px solid var(--line)}
+  .footer-cta h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.045em;line-height:1.02;max-width:720px}
+  .footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem;padding:3rem 0}
+  .footer-grid p{color:var(--muted);font-size:.92rem;max-width:300px;margin-top:1rem;line-height:1.65}
+  .footer-col h4{font-size:.8rem;font-family:var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:500;margin-bottom:1rem}
+  .footer-col ul{list-style:none;display:grid;gap:.6rem}
+  .footer-col a{color:var(--muted);font-size:.93rem;transition:color .2s}
+  .footer-col a:hover{color:var(--lime)}
+  .footer-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.75rem;border-top:1px solid var(--line);color:var(--dim);font-size:.85rem}
 
-  /* ── ANIMATIONS ──────────────────────────────────────────── */
-  .fade-up{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
-  .fade-up.visible{opacity:1;transform:none}
+  /* ── REVEAL ─────────────────────────────────────────────── */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .no-js .reveal{opacity:1;transform:none}
 
-  /* ══════════════════════════════════════════════════════════
-     RESPONSIVE BREAKPOINTS
-  ══════════════════════════════════════════════════════════ */
-
-  /* ── TABLET (≤ 960px) ────────────────────────────────────── */
-  @media(max-width:960px){
-    /* Topbar smaller text on tablet */
-    .topbar p{font-size:.55rem;letter-spacing:.08em}
-    .topbar-dot{display:none}
-
-    /* Show hamburger, hide desktop links */
-    .hamburger{display:flex}
-    .nav-links{display:none}
-    .mobile-menu{display:flex}
-
-    /* Hero: single column */
-    .hero{grid-template-columns:1fr;gap:2.5rem;padding:0 1.5rem}
-    #home{padding-top:calc(var(--top-h) + var(--nav-h) + 2rem);padding-bottom:3rem}
-    .hero-right{order:-1}
-    .hero-glow{width:350px;height:350px;top:-30px;right:-40px}
-    .hero h1{font-size:clamp(2rem,5vw,3rem)}
-    .hero-desc{max-width:100%}
-    .hero-stats{gap:1.5rem}
-
-    /* About: single column */
-    .about-grid{grid-template-columns:1fr;gap:2.5rem}
-
-    /* Services: 2 columns */
-    .services-grid{grid-template-columns:1fr 1fr}
-    .services-intro{flex-direction:column;align-items:flex-start;margin-bottom:2.5rem}
-    .section-sub{max-width:100%}
-
-    /* Portfolio: 2 columns */
-    .portfolio-grid{grid-template-columns:1fr 1fr;gap:1rem}
-
-    /* Stack: 4 columns */
-    .stack-grid{grid-template-columns:repeat(4,1fr)}
-
-    /* Contact: single column */
-    .contact-grid{grid-template-columns:1fr;gap:2.5rem}
-
-    /* Footer: 2 columns */
-    .footer-top{grid-template-columns:1fr 1fr;gap:2rem}
-    .footer-brand-desc{max-width:100%}
+  /* ── RESPONSIVE ─────────────────────────────────────────── */
+  @media (max-width:1060px){
+    .services{grid-template-columns:repeat(2,1fr)}
+    .work{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr);row-gap:2.5rem}
   }
-
-  /* ── MOBILE (≤ 600px) ─────────────────────────────────────── */
-  @media(max-width:600px){
-    :root{--top-h:36px;--nav-h:52px}
-
-    /* Topbar: wrap text, no dots */
-    .topbar{padding:.3rem .75rem}
-    .topbar p{font-size:.52rem;letter-spacing:.06em}
-
-    /* Nav */
-    nav{padding:.7rem 1rem}
-    .nav-logo{font-size:.9rem}
-    .icon-mark{width:24px;height:24px}
-
-    /* Hero */
-    #home{padding-top:calc(var(--top-h) + var(--nav-h) + 1.5rem);padding-bottom:2.5rem}
-    .hero{gap:2rem}
-    .hero h1{font-size:clamp(1.75rem,6vw,2.5rem);letter-spacing:-.03em}
-    .hero-desc{font-size:.88rem}
-    .hero-actions{flex-direction:column;gap:.65rem}
-    .btn-primary,.btn-secondary{width:100%;justify-content:center}
-    .hero-stats{gap:1.2rem;margin-top:2rem;padding-top:1.5rem}
-    .stat-num{font-size:1.25rem}
-    .hero-card{padding:1.1rem 1.2rem}
-
-    /* Section spacing */
-    .section,.section-alt{padding:3.5rem 0}
-
-    /* About box */
-    .about-stats{grid-template-columns:1fr 1fr;gap:.7rem}
-    .astat{padding:.75rem}
-    .astat-val{font-size:1.1rem}
-
-    /* Services: 1 column */
-    .services-grid{grid-template-columns:1fr}
-
-    /* Portfolio: 1 column */
-    .portfolio-grid{grid-template-columns:1fr}
-    .project-thumb{height:130px}
-
-    /* Stack: 3 columns */
-    .stack-grid{grid-template-columns:repeat(3,1fr);gap:.7rem}
-    .stack-item{padding:.9rem .5rem}
-    .stack-icon{font-size:1.3rem}
-
-    /* Contact form: single column */
-    .form-row{grid-template-columns:1fr}
-    .contact-form-box{padding:1.4rem}
-
-    /* Footer: single column */
-    .footer-top{grid-template-columns:1fr;gap:1.8rem}
-    .footer-bottom{flex-direction:column;align-items:center;text-align:center;gap:.75rem}
-    .footer-brand-desc{max-width:100%}
-
-    /* Ticker smaller */
-    .ticker span{font-size:.65rem}
-    .ai-ticker-inner span{font-size:.7rem}
+  @media (max-width:920px){
+    .nav-links,.nav-cta .btn{display:none}
+    .menu-btn{display:flex}
+    .hero{padding-top:calc(var(--nav-h) + 3.5rem)}
+    .hero-grid,.about-grid,.contact-grid,.section-head{grid-template-columns:1fr;gap:2.5rem}
+    .section-head{gap:1.25rem}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(3){border-left:none}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .footer-grid > div:first-child{grid-column:1 / -1}
+    .stack-row{grid-template-columns:1fr;gap:.9rem}
   }
-
-  /* ── SMALL MOBILE (≤ 380px) ──────────────────────────────── */
-  @media(max-width:380px){
-    .hero h1{font-size:1.6rem}
-    .stack-grid{grid-template-columns:repeat(2,1fr)}
-    .about-stats{grid-template-columns:1fr 1fr}
-    .services-grid{grid-template-columns:1fr}
-    .portfolio-grid{grid-template-columns:1fr}
-    .topbar p{font-size:.48rem}
-    .container{padding:0 1rem}
-    .hero{padding:0 1rem}
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .section{padding:4.75rem 0}
+    .services,.work,.steps{grid-template-columns:1fr}
+    .svc.feature{grid-column:auto}
+    .svc{min-height:0}
+    .form-row{grid-template-columns:1fr;gap:0}
+    .form-card{padding:1.4rem}
+    .stat{padding:1.25rem 1rem}
+    .hero-lead{font-size:1.04rem}
+    .console-body{font-size:.74rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .cl{opacity:1;transform:none}
   }
 </style>
 </head>
-<body>
+<body class="no-js">
+<script>document.body.classList.remove('no-js');</script>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- TOPBAR -->
-<div class="topbar">
-  <div class="topbar-dot"></div>
-  <p>AI-First Technology Partner <span>✦</span> Building Smart, Scalable &amp; Future-Ready Solutions</p>
-  <div class="topbar-dot"></div>
-</div>
+<!-- Logo mark, reused by nav + footer -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tm-mark" viewBox="-1 -1 42 42">
+    <g stroke-linejoin="round" stroke-width="1.6">
+      <polygon points="9.2,5.6 20,5.6 11,27.6 0,27.6" fill="#9be81f" stroke="#9be81f"/>
+      <polygon points="28,0 39,0 32,14.6 21,14.6" fill="#ffffff" stroke="#ffffff"/>
+      <polygon points="20,18 31,18 21,39.6 10,39.6" fill="#9be81f" stroke="#9be81f"/>
+    </g>
+  </symbol>
+</svg>
 
 <!-- NAV -->
-<nav>
-  <a href="#home" class="nav-logo">
-    <div class="icon-mark"></div>
-    <div class="tm">Tech<span>Munda</span></div>
-  </a>
-  <!-- Desktop links -->
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#stack">Stack</a></li>
-    <li><a href="#contact">Contact</a></li>
-  </ul>
-  <!-- Hamburger -->
-  <button class="hamburger" id="hamburger" aria-label="Toggle menu">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="TechMunda home">
+      <svg aria-hidden="true"><use href="#tm-mark"/></svg>
+      <span>Tech<b>Munda</b></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="/careers">Careers</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-primary btn-sm">Start a project</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
 
-<!-- Mobile drawer -->
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#about"     onclick="closeMenu()">About</a>
-  <a href="#services"  onclick="closeMenu()">Services</a>
-  <a href="#portfolio" onclick="closeMenu()">Portfolio</a>
-  <a href="#stack"     onclick="closeMenu()">Stack</a>
-  <a href="#contact"   onclick="closeMenu()">Contact</a>
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#work">Work</a>
+  <a href="#stack">Stack</a>
+  <a href="#about">About</a>
+  <a href="/careers">Careers</a>
+  <a href="#contact" class="btn btn-primary">Start a project</a>
 </div>
+
+<main id="main">
 
 <!-- HERO -->
-<section id="home">
-  <div class="hero">
-    <div class="hero-glow"></div>
-    <div class="hero-left fade-up">
-      <h1>Building <em>Future-Ready</em> Tech Solutions.</h1>
-      <p class="hero-desc">TechMunda delivers end-to-end technology solutions — Web, mobile, and digital transformation for startups and enterprises worldwide.</p>
-      <div class="hero-actions">
-        <a href="#services" class="btn-primary">Explore Services →</a>
-        <a href="#portfolio" class="btn-secondary">View Portfolio</a>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="reveal">
+        <span class="eyebrow"><span class="dot">AI-FIRST</span> Technology partner for startups &amp; enterprises</span>
+        <h1>Building <span class="accent">future-ready</span> products, end to end.</h1>
+        <p class="hero-lead">TechMunda designs, builds and scales software — AI agents, data platforms, web and mobile apps, cloud infrastructure and growth marketing — for teams worldwide.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Start a project
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+          <a href="#work" class="btn btn-ghost">See our work</a>
+        </div>
       </div>
-      <div class="hero-stats">
-        <div><div class="stat-num">30<span>+</span></div><div class="stat-label">Projects Delivered</div></div>
-        <div><div class="stat-num">10<span>+</span></div><div class="stat-label">Domains Served</div></div>
-        <div><div class="stat-num">AI<span>-1st</span></div><div class="stat-label">Every Service</div></div>
+
+      <div class="console reveal" aria-label="How TechMunda delivers">
+        <div class="console-bar"><i></i><i></i><i></i><span>techmunda ~ delivery</span></div>
+        <div class="console-body" aria-hidden="true">
+          <div class="cl"><span class="cmd">discover <em>--goals</em></span><span class="ok">✓ scoped</span></div>
+          <div class="cl"><span class="cmd">design <em>--ux</em></span><span class="ok">✓ prototyped</span></div>
+          <div class="cl"><span class="cmd">build <em>--ai-first</em></span><span class="ok">✓ shipped</span></div>
+          <div class="cl"><span class="cmd">scale <em>--cloud</em></span><span class="run">running</span></div>
+        </div>
+        <div class="console-focus">
+          <div class="focus-row">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></div>
+            <div><h3>Autonomous AI agents</h3><p>Agents and copilots that automate operations and decisions.</p></div>
+          </div>
+          <div class="focus-row">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+            <div><h3>Data engineering &amp; analytics</h3><p>Pipelines, warehouses and dashboards that drive decisions.</p></div>
+          </div>
+          <div class="focus-row">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg></div>
+            <div><h3>End-to-end product delivery</h3><p>Web, mobile, DevOps, design and marketing under one roof.</p></div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="hero-right fade-up" style="transition-delay:.15s">
-      <div class="hero-card">
-        <div class="card-icon">🤖</div>
-        <div class="card-title">Autonomous AI Agents</div>
-        <div class="card-desc">Custom AI agents that automate business operations, decision-making, and workflows across enterprise systems.</div>
-        <div class="card-tags">
-          <span class="tag">AI Automation</span><span class="tag">Enterprise Copilot</span>
-          <span class="tag">Multi-Agent Systems</span><span class="tag">Workflow AI</span>
-        </div>
-      </div>
-      <div class="hero-card">
-        <div class="card-icon">📊</div>
-        <div class="card-title">Data Engineering &amp; Analytics</div>
-        <div class="card-desc">End-to-end data pipelines, cloud data architecture, and real-time analytics to power intelligent business decisions.</div>
-        <div class="card-tags">
-          <span class="tag">ETL Pipelines</span><span class="tag">Big Data</span>
-          <span class="tag">Data Warehousing</span><span class="tag">BI Dashboards</span>
-        </div>
-      </div>
-      <div class="hero-card">
-        <div class="card-icon">⚡</div>
-        <div class="card-title">End-to-End Product Delivery</div>
-        <div class="card-desc">From discovery to deployment — web, mobile, DevOps, design, and digital marketing under one roof.</div>
-        <div class="card-tags">
-          <span class="tag">Web</span><span class="tag">Mobile</span>
-          <span class="tag">DevOps</span><span class="tag">UI/UX</span>
-        </div>
-      </div>
+
+    <div class="stats reveal">
+      <div class="stat"><div class="stat-num">30<span>+</span></div><div class="stat-label">Projects delivered</div></div>
+      <div class="stat"><div class="stat-num">10<span>+</span></div><div class="stat-label">Domains served</div></div>
+      <div class="stat"><div class="stat-num">24<span>h</span></div><div class="stat-label">Response time</div></div>
+      <div class="stat"><div class="stat-num">AI<span>-1st</span></div><div class="stat-label">In every service</div></div>
     </div>
   </div>
 </section>
 
-<!-- TICKER -->
-<div class="ticker">
-  <div class="ticker-inner">
-    <span>Managed DevOps</span><span class="ticker-dot"> ✦ </span>
-    <span>Web Development</span><span class="ticker-dot"> ✦ </span>
-    <span>Mobile Apps</span><span class="ticker-dot"> ✦ </span>
-    <span>UI/UX Design</span><span class="ticker-dot"> ✦ </span>
-    <span>Digital Marketing</span><span class="ticker-dot"> ✦ </span>
-    <span>Social Media Marketing</span><span class="ticker-dot"> ✦ </span>
-    <span>AI Agents</span><span class="ticker-dot"> ✦ </span>
-    <span>Data Engineering</span><span class="ticker-dot"> ✦ </span>
-    <span>Managed DevOps</span><span class="ticker-dot"> ✦ </span>
-    <span>Web Development</span><span class="ticker-dot"> ✦ </span>
-    <span>Mobile Apps</span><span class="ticker-dot"> ✦ </span>
-    <span>UI/UX Design</span><span class="ticker-dot"> ✦ </span>
-    <span>Digital Marketing</span><span class="ticker-dot"> ✦ </span>
-    <span>Social Media Marketing</span><span class="ticker-dot"> ✦ </span>
-    <span>AI Agents</span><span class="ticker-dot"> ✦ </span>
-    <span>Data Engineering</span><span class="ticker-dot"> ✦ </span>
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>AI Agents</span><span>Data Engineering</span><span>Managed DevOps</span><span>Web Development</span><span>Mobile Apps</span><span>UI/UX Design</span><span>Content Marketing</span><span>Social Media</span>
+    <span>AI Agents</span><span>Data Engineering</span><span>Managed DevOps</span><span>Web Development</span><span>Mobile Apps</span><span>UI/UX Design</span><span>Content Marketing</span><span>Social Media</span>
   </div>
 </div>
 
-<!-- ABOUT -->
-<section id="about" class="section section-alt">
-  <div class="container">
-    <div class="about-grid">
-      <div class="fade-up">
-        <div class="about-box">
-          <div class="about-stats">
-            <div class="astat"><div class="astat-val">30+</div><div class="astat-key">Projects</div></div>
-            <div class="astat"><div class="astat-val">10+</div><div class="astat-key">Domains</div></div>
-            <div class="astat"><div class="astat-val">🌏</div><div class="astat-key">Global</div></div>
-            <div class="astat"><div class="astat-val">24h</div><div class="astat-key">Response</div></div>
-          </div>
-          <div style="margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid var(--border)">
-            <p style="font-family:var(--mono);font-size:.62rem;color:var(--lime);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem">Our Strengths</p>
-            <div class="about-pills">
-              <span class="pill">Global Reach</span>
-              <span class="pill">Startup-Friendly</span>
-              <span class="pill">Dedicated Support</span>
-              <span class="pill">AI-First Approach</span>
-              <span class="pill">Scalable Solutions</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="about-text fade-up" style="transition-delay:.15s">
-        <div class="section-label">About TechMunda</div>
-        <h2>A global, <span style="color:var(--lime)">AI-first</span> technology partner.</h2>
-        <p>TechMunda is a startup dedicated to providing top-notch technology solutions to clients worldwide. Founded by <strong style="color:var(--white)">Keshav Purohit</strong>, we specialize in sovereign cloud infrastructure, AI/ML, and complete digital transformation for businesses of all sizes.</p>
-        <p>We serve businesses, startups, and enterprises globally — combining innovation, efficiency, and long-term value. From infrastructure to marketing, TechMunda is your end-to-end technology partner with no vendor lock-in.</p>
-        <a href="#contact" class="btn-primary" style="margin-top:1rem;display:inline-flex">Work With Us →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- SERVICES -->
-<section id="services" class="section">
-  <div class="container">
-    <div class="services-intro fade-up">
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
       <div>
-        <div class="section-label">Services</div>
-        <h2 class="section-title">Everything you need to <span style="color:var(--lime)">scale</span>.</h2>
+        <div class="kicker">Services</div>
+        <h2 class="h2">Everything you need to <span class="accent">ship and scale</span>.</h2>
       </div>
-      <p class="section-sub">From cloud infrastructure and AI to web, mobile, design and marketing — all AI-enhanced, all under one roof.</p>
+      <p class="section-lead">From AI and data to web, mobile, cloud, design and marketing — one team, AI-enhanced at every step, with no vendor lock-in.</p>
     </div>
-    <div class="services-grid">
-      <div class="service-item fade-up" style="transition-delay:.1s">
-        <div class="service-num">03</div><span class="service-icon">⚙️</span>
-        <div class="service-name">Managed Cloud &amp; DevOps</div>
-        <p class="service-desc">Full-stack DevOps management — from server setup to CI/CD, Kubernetes and consulting.</p>
-        <ul class="service-list"><li>Server setup &amp; monitoring</li><li>Docker, Kubernetes, CI/CD</li><li>Architecture consulting</li><li>Data migration support</li></ul>
-      </div>
-      <div class="service-item fade-up" style="transition-delay:.15s">
-        <div class="service-num">04</div><span class="service-icon">🌐</span>
-        <div class="service-name">Web Development</div>
-        <p class="service-desc">Modern, responsive websites and platforms built to convert, scale, and perform.</p>
-        <ul class="service-list"><li>Business websites &amp; web apps</li><li>Custom platforms &amp; dashboards</li><li>E-commerce development</li><li>API integration &amp; backend</li></ul>
-      </div>
-      <div class="service-item fade-up" style="transition-delay:.2s">
-        <div class="service-num">05</div><span class="service-icon">📱</span>
-        <div class="service-name">Mobile App Development</div>
-        <p class="service-desc">Native and cross-platform apps with seamless experience across Android and iOS.</p>
-        <ul class="service-list"><li>Android &amp; iOS development</li><li>Flutter / React Native</li><li>App deployment &amp; maintenance</li></ul>
-      </div>
-      <div class="service-item fade-up" style="transition-delay:.25s">
-        <div class="service-num">06</div><span class="service-icon">🎨</span>
-        <div class="service-name">UI/UX Design</div>
-        <p class="service-desc">Human-centered design that is intuitive, beautiful, and conversion-focused.</p>
-        <ul class="service-list"><li>User research &amp; wireframing</li><li>Modern interface design</li><li>Conversion-focused UX</li></ul>
-      </div>
-      <div class="service-item fade-up" style="transition-delay:.3s">
-        <div class="service-num">07</div><span class="service-icon">✍️</span>
-        <div class="service-name">Digital &amp; Content Marketing</div>
-        <p class="service-desc">Strategy-led content creation, SEO optimization, and blog management to drive organic growth.</p>
-        <ul class="service-list"><li>Content strategy &amp; creation</li><li>SEO optimization</li><li>Blog &amp; website content</li></ul>
-      </div>
-      <div class="service-item fade-up" style="transition-delay:.35s">
-        <div class="service-num">08</div><span class="service-icon">📣</span>
-        <div class="service-name">Social Media Marketing</div>
-        <p class="service-desc">Social media management, performance campaigns, and brand positioning to grow your audience.</p>
-        <ul class="service-list"><li>Social media management</li><li>Performance marketing campaigns</li><li>Brand positioning &amp; engagement</li></ul>
-      </div>
+
+    <div class="services reveal">
+      <article class="svc feature">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9 16h6"/></svg></div><span class="svc-num">01</span></div>
+        <h3>Autonomous AI Agents</h3>
+        <p>Custom AI agents that automate business operations, decision-making and workflows across your enterprise systems.</p>
+        <ul><li>AI automation</li><li>Enterprise copilots</li><li>Multi-agent systems</li><li>Workflow AI</li></ul>
+      </article>
+      <article class="svc feature">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div><span class="svc-num">02</span></div>
+        <h3>Data Engineering &amp; Analytics</h3>
+        <p>End-to-end data pipelines, cloud data architecture and real-time analytics that power intelligent business decisions.</p>
+        <ul><li>ETL pipelines</li><li>Big data</li><li>Data warehousing</li><li>BI dashboards</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19.5 11 3.5 3.5 0 0 1 18 18H7z"/></svg></div><span class="svc-num">03</span></div>
+        <h3>Managed Cloud &amp; DevOps</h3>
+        <p>Server setup to CI/CD, Kubernetes and architecture consulting.</p>
+        <ul><li>Monitoring</li><li>Docker &amp; K8s</li><li>CI/CD</li><li>Migration</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 14l-2 1.5L8 17M16 14l2 1.5-2 1.5"/></svg></div><span class="svc-num">04</span></div>
+        <h3>Web Development</h3>
+        <p>Fast, responsive websites and platforms built to convert, scale and perform.</p>
+        <ul><li>Web apps</li><li>Dashboards</li><li>E-commerce</li><li>APIs</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><span class="svc-num">05</span></div>
+        <h3>Mobile Apps</h3>
+        <p>Native and cross-platform apps with a seamless experience on Android and iOS.</p>
+        <ul><li>Android &amp; iOS</li><li>Flutter</li><li>React Native</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.7 1.5-1.5 0-1.2-1-1.5-1-2.5s.8-1.5 2-1.5H17a4 4 0 0 0 4-4c0-4.4-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></div><span class="svc-num">06</span></div>
+        <h3>UI/UX Design</h3>
+        <p>Human-centred design that is intuitive, beautiful and conversion-focused.</p>
+        <ul><li>Research</li><li>Wireframes</li><li>Interface design</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></div><span class="svc-num">07</span></div>
+        <h3>Digital &amp; Content Marketing</h3>
+        <p>Strategy-led content, SEO and blog management for organic growth.</p>
+        <ul><li>Content strategy</li><li>SEO</li><li>Blogs</li></ul>
+      </article>
+      <article class="svc">
+        <div class="svc-top"><div class="svc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h3l6 4V6L7 10H4zM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></div><span class="svc-num">08</span></div>
+        <h3>Social Media Marketing</h3>
+        <p>Management, performance campaigns and brand positioning to grow your audience.</p>
+        <ul><li>Management</li><li>Paid campaigns</li><li>Brand</li></ul>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- PORTFOLIO -->
-<section id="portfolio" class="section section-alt">
-  <div class="container">
-    <div class="fade-up">
-      <div class="section-label">Portfolio</div>
-      <h2 class="section-title">Selected <span style="color:var(--lime)">projects</span> &amp; case studies.</h2>
-      <p class="section-sub">Real solutions built for real businesses. Here's a snapshot of what TechMunda designs, builds, and scales.</p>
+<!-- PROCESS -->
+<section class="section process" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">How we work</div>
+        <h2 class="h2">A clear path from <span class="accent">idea to impact</span>.</h2>
+      </div>
+      <p class="section-lead">Small, senior teams. Short feedback loops. You always know what's shipping next and why.</p>
     </div>
-    <div class="portfolio-grid">
-      <div class="project-card fade-up">
-        <div class="project-thumb thumb-green"><div class="thumb-icon">🤖</div></div>
-        <div class="project-info">
-          <div class="project-cat">AI &amp; Automation</div>
-          <div class="project-title">Intelligent Support Automation for SaaS</div>
-          <p class="project-desc">AI-driven support assistant that categorizes tickets, suggests responses, and automates workflows for a fast-growing SaaS product.</p>
-          <div class="project-tech"><span class="tech-badge">Python</span><span class="tech-badge">FastAPI</span><span class="tech-badge">React</span><span class="tech-badge">OpenAI</span><span class="tech-badge">RPA</span></div>
-          <div class="outcome-bar">40% faster resolution · 25% fewer manual tickets</div>
-        </div>
+    <div class="steps reveal">
+      <div class="step"><span class="step-num">01</span><h3>Discover</h3><p>We map your goals, users and constraints, then scope the smallest version worth building.</p></div>
+      <div class="step"><span class="step-num">02</span><h3>Design</h3><p>Flows, wireframes and high-fidelity prototypes you can click through before a line of code.</p></div>
+      <div class="step"><span class="step-num">03</span><h3>Build</h3><p>AI-assisted engineering in weekly increments, with demos, tests and CI/CD from day one.</p></div>
+      <div class="step"><span class="step-num">04</span><h3>Scale</h3><p>Launch, monitor and grow — cloud, analytics and marketing that keep compounding.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Selected work</div>
+        <h2 class="h2">Real problems, <span class="accent">measurable results</span>.</h2>
       </div>
-      <div class="project-card fade-up" style="transition-delay:.1s">
-        <div class="project-thumb thumb-blue"><div class="thumb-icon">🛒</div></div>
-        <div class="project-info">
-          <div class="project-cat">Web &amp; Mobile</div>
-          <div class="project-title">Omnichannel Commerce Platform</div>
-          <p class="project-desc">Responsive e-commerce platform with unified inventory, analytics and customer personalization across all channels.</p>
-          <div class="project-tech"><span class="tech-badge">Next.js</span><span class="tech-badge">Node.js</span><span class="tech-badge">PostgreSQL</span><span class="tech-badge">Stripe</span></div>
-          <div class="outcome-bar">3x faster checkout · +18% conversion rate</div>
+      <p class="section-lead">A snapshot of what TechMunda designs, builds and scales for businesses across industries.</p>
+    </div>
+    <div class="work">
+      <article class="case reveal">
+        <div class="case-head t-lime"><div class="case-cat">AI &amp; Automation</div><div class="case-metric">40%</div><div class="case-metric-label">faster ticket resolution</div></div>
+        <div class="case-body">
+          <h3>Intelligent support automation for SaaS</h3>
+          <p>An AI support assistant that categorises tickets, suggests responses and automates workflows for a fast-growing SaaS product.</p>
+          <div class="case-also">25% fewer manual tickets</div>
+          <div class="chips"><span>Python</span><span>FastAPI</span><span>React</span><span>OpenAI</span><span>RPA</span></div>
         </div>
-      </div>
-      <div class="project-card fade-up" style="transition-delay:.2s">
-        <div class="project-thumb thumb-purple"><div class="thumb-icon">☁️</div></div>
-        <div class="project-info">
-          <div class="project-cat">Cloud &amp; Data</div>
-          <div class="project-title">Analytics Platform for Operations</div>
-          <p class="project-desc">Data pipeline and dashboard layer consolidating operational data into actionable, AI-assisted insights for business leaders.</p>
-          <div class="project-tech"><span class="tech-badge">AWS</span><span class="tech-badge">Docker</span><span class="tech-badge">dbt</span><span class="tech-badge">Power BI</span></div>
-          <div class="outcome-bar">60% faster reporting · improved forecasting</div>
+      </article>
+      <article class="case reveal">
+        <div class="case-head t-sky"><div class="case-cat">Web &amp; Mobile</div><div class="case-metric">+18%</div><div class="case-metric-label">conversion rate</div></div>
+        <div class="case-body">
+          <h3>Omnichannel commerce platform</h3>
+          <p>Responsive e-commerce with unified inventory, analytics and customer personalisation across every channel.</p>
+          <div class="case-also">3× faster checkout</div>
+          <div class="chips"><span>Next.js</span><span>Node.js</span><span>PostgreSQL</span><span>Stripe</span></div>
         </div>
-      </div>
-      <div class="project-card fade-up" style="transition-delay:.05s">
-        <div class="project-thumb thumb-teal"><div class="thumb-icon">📱</div></div>
-        <div class="project-info">
-          <div class="project-cat">Mobile App</div>
-          <div class="project-title">Cross-Platform Logistics App</div>
-          <p class="project-desc">Flutter-based logistics tracking app with real-time GPS, driver management, and automated delivery notifications.</p>
-          <div class="project-tech"><span class="tech-badge">Flutter</span><span class="tech-badge">Firebase</span><span class="tech-badge">Google Maps</span></div>
-          <div class="outcome-bar">50% reduction in missed deliveries</div>
+      </article>
+      <article class="case reveal">
+        <div class="case-head t-violet"><div class="case-cat">Cloud &amp; Data</div><div class="case-metric">60%</div><div class="case-metric-label">faster reporting</div></div>
+        <div class="case-body">
+          <h3>Analytics platform for operations</h3>
+          <p>A data pipeline and dashboard layer that turns operational data into actionable, AI-assisted insights for leadership.</p>
+          <div class="case-also">Improved forecasting accuracy</div>
+          <div class="chips"><span>AWS</span><span>Docker</span><span>dbt</span><span>Power BI</span></div>
         </div>
-      </div>
-      <div class="project-card fade-up" style="transition-delay:.15s">
-        <div class="project-thumb thumb-orange"><div class="thumb-icon">🎨</div></div>
-        <div class="project-info">
-          <div class="project-cat">UI/UX Design</div>
-          <div class="project-title">FinTech Dashboard Redesign</div>
-          <p class="project-desc">Complete UX overhaul — user research, wireframing, and high-fidelity design for a FinTech serving 10k+ users.</p>
-          <div class="project-tech"><span class="tech-badge">Figma</span><span class="tech-badge">User Research</span><span class="tech-badge">Prototyping</span></div>
-          <div class="outcome-bar">+35% user retention · NPS score up 22pts</div>
+      </article>
+      <article class="case reveal">
+        <div class="case-head t-teal"><div class="case-cat">Mobile App</div><div class="case-metric">−50%</div><div class="case-metric-label">missed deliveries</div></div>
+        <div class="case-body">
+          <h3>Cross-platform logistics app</h3>
+          <p>A Flutter logistics app with real-time GPS tracking, driver management and automated delivery notifications.</p>
+          <div class="case-also">Real-time fleet visibility</div>
+          <div class="chips"><span>Flutter</span><span>Firebase</span><span>Google Maps</span></div>
         </div>
-      </div>
-      <div class="project-card fade-up" style="transition-delay:.25s">
-        <div class="project-thumb thumb-red"><div class="thumb-icon">⚙️</div></div>
-        <div class="project-info">
-          <div class="project-cat">DevOps &amp; Cloud Migration</div>
-          <div class="project-title">Cloud Migration for Enterprise</div>
-          <p class="project-desc">Migrated a legacy on-premise stack to sovereign cloud with zero downtime, Kubernetes orchestration, and full CI/CD pipelines.</p>
-          <div class="project-tech"><span class="tech-badge">Kubernetes</span><span class="tech-badge">Docker</span><span class="tech-badge">Terraform</span><span class="tech-badge">CI/CD</span></div>
-          <div class="outcome-bar">0 downtime migration · 40% cost savings</div>
+      </article>
+      <article class="case reveal">
+        <div class="case-head t-amber"><div class="case-cat">UI/UX Design</div><div class="case-metric">+35%</div><div class="case-metric-label">user retention</div></div>
+        <div class="case-body">
+          <h3>FinTech dashboard redesign</h3>
+          <p>A complete UX overhaul — research, wireframing and high-fidelity design — for a FinTech serving 10k+ users.</p>
+          <div class="case-also">NPS up 22 points</div>
+          <div class="chips"><span>Figma</span><span>User research</span><span>Prototyping</span></div>
         </div>
-      </div>
+      </article>
+      <article class="case reveal">
+        <div class="case-head t-rose"><div class="case-cat">DevOps &amp; Migration</div><div class="case-metric">0</div><div class="case-metric-label">downtime during migration</div></div>
+        <div class="case-body">
+          <h3>Enterprise cloud migration</h3>
+          <p>A legacy on-premise stack moved to sovereign cloud with Kubernetes orchestration and full CI/CD pipelines.</p>
+          <div class="case-also">40% infrastructure cost savings</div>
+          <div class="chips"><span>Kubernetes</span><span>Docker</span><span>Terraform</span><span>CI/CD</span></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- STACK -->
-<section id="stack" class="section">
-  <div class="container">
-    <div class="fade-up">
-      <div class="section-label">Technology Stack</div>
-      <h2 class="section-title">Built with the <span style="color:var(--lime)">best tools</span>.</h2>
-      <p class="section-sub">We work with modern, battle-tested technologies to deliver reliable, scalable solutions.</p>
+<section class="section" id="stack" style="padding-top:2rem">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Technology</div>
+        <h2 class="h2">Built with <span class="accent">battle-tested</span> tools.</h2>
+      </div>
+      <p class="section-lead">We pick the right tool for the job — modern, reliable and easy for your team to own after handover.</p>
     </div>
-    <div class="stack-grid fade-up" style="transition-delay:.1s">
-      <div class="stack-item"><div class="stack-icon">⚛️</div><div class="stack-name">React</div></div>
-      <div class="stack-item"><div class="stack-icon">🔺</div><div class="stack-name">Next.js</div></div>
-      <div class="stack-item"><div class="stack-icon">📱</div><div class="stack-name">Flutter</div></div>
-      <div class="stack-item"><div class="stack-icon">🐍</div><div class="stack-name">Python</div></div>
-      <div class="stack-item"><div class="stack-icon">🟩</div><div class="stack-name">Node.js</div></div>
-      <div class="stack-item"><div class="stack-icon">🐘</div><div class="stack-name">PostgreSQL</div></div>
-      <div class="stack-item"><div class="stack-icon">🔥</div><div class="stack-name">Firebase</div></div>
-      <div class="stack-item"><div class="stack-icon">🐳</div><div class="stack-name">Docker</div></div>
-      <div class="stack-item"><div class="stack-icon">☸️</div><div class="stack-name">Kubernetes</div></div>
-      <div class="stack-item"><div class="stack-icon">🌩️</div><div class="stack-name">AWS</div></div>
-      <div class="stack-item"><div class="stack-icon">🤖</div><div class="stack-name">OpenAI</div></div>
-      <div class="stack-item"><div class="stack-icon">📊</div><div class="stack-name">Power BI</div></div>
+    <div class="stack reveal">
+      <div class="stack-row"><h3>Frontend &amp; mobile</h3><div class="stack-items"><span>React</span><span>Next.js</span><span>Flutter</span><span>React Native</span></div></div>
+      <div class="stack-row"><h3>Backend &amp; data</h3><div class="stack-items"><span>Python</span><span>Node.js</span><span>FastAPI</span><span>PostgreSQL</span><span>Firebase</span><span>dbt</span><span>Power BI</span></div></div>
+      <div class="stack-row"><h3>Cloud &amp; DevOps</h3><div class="stack-items"><span>AWS</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span><span>CI/CD</span></div></div>
+      <div class="stack-row"><h3>AI &amp; LLMs</h3><div class="stack-items"><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>LLaMA</span><span>Mistral</span><span>LangChain</span><span>AutoGen</span><span>Hugging Face</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-copy reveal">
+        <div class="kicker">About TechMunda</div>
+        <h2 class="h2">A global, <span class="accent">AI-first</span> technology partner.</h2>
+        <p>TechMunda is a startup dedicated to delivering top-notch technology solutions to clients worldwide. We specialise in cloud infrastructure, AI/ML and complete digital transformation for businesses of every size.</p>
+        <p>We combine innovation, efficiency and long-term value. From infrastructure to marketing, we're your <strong>end-to-end technology partner — with no vendor lock-in</strong>.</p>
+        <div class="founder">
+          <div class="founder-mark" aria-hidden="true">KP</div>
+          <div><b>Keshav Purohit</b><span>Founder &amp; CEO</span></div>
+        </div>
+      </div>
+      <div class="values reveal">
+        <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><div><h3>Global reach</h3><p>Clients across India and worldwide, working in your timezone.</p></div></div>
+        <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 2 5 5.5 5 9l-2.5 3h-5L7 12c0-3.5 2-7 5-9zM9.5 15l-2 4 3-1M14.5 15l2 4-3-1"/><circle cx="12" cy="9.5" r="1.5"/></svg><div><h3>Startup-friendly</h3><p>Lean scoping and pricing that grows with you.</p></div></div>
+        <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><div><h3>AI-first approach</h3><p>AI built into every service, from code to campaigns.</p></div></div>
+        <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg><div><h3>Scalable solutions</h3><p>Architecture that's ready for your next 10× of growth.</p></div></div>
+        <div class="value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0v4a2 2 0 0 1-2 2h-1v-6h3M4 13v4a2 2 0 0 0 2 2h1v-6H4"/></svg><div><h3>Dedicated support</h3><p>A real team that replies within 24 hours.</p></div></div>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="section section-alt">
-  <div class="container">
+<section class="section" id="contact">
+  <div class="wrap">
     <div class="contact-grid">
-      <div class="contact-info fade-up">
-        <div class="section-label">Contact</div>
-        <h2>Let's build something <em>great</em> together.</h2>
-        <p>Ready to transform your business with cutting-edge technology? Reach out for service enquiries, project discussions, or partnership opportunities. We typically respond within 24 hours.</p>
-        <div class="contact-detail">
-          <div class="detail-row">
-            <span class="detail-icon">👤</span>
-            <div><span class="detail-label">Founder &amp; CEO</span><span class="detail-val">Keshav Purohit</span></div>
-          </div>
-          <a href="/cdn-cgi/l/email-protection#90fbf5e3f8f1e6fdf1f8f1f4f5e6a2a2d0f7fdf1f9fcbef3fffd" class="detail-row">
-            <span class="detail-icon">✉️</span>
-            <div><span class="detail-label">Email</span><span class="detail-val"><span class="__cf_email__" data-cfemail="8ce7e9ffe4edfae1ede4ede8e9fabebeccebe1ede5e0a2efe3e1">[email&#160;protected]</span></span></div>
+      <div class="contact-copy reveal">
+        <div class="kicker">Contact</div>
+        <h2 class="h2">Let's build something <span class="accent">great</span> together.</h2>
+        <p class="section-lead">Tell us about your project, a challenge you're facing, or a partnership idea. We typically respond within 24 hours.</p>
+        <div class="contact-list">
+          <a class="contact-item" href="mailto:Techmunda21@gmail.com">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></div>
+            <div><small>Company email</small><span>Techmunda21@gmail.com</span></div>
           </a>
-          <a href="/cdn-cgi/l/email-protection#ce9aabada6a3bba0aaaffcff8ea9a3afa7a2e0ada1a3" class="detail-row">
-            <span class="detail-icon">📧</span>
-            <div><span class="detail-label">Company Email</span><span class="detail-val"><span class="__cf_email__" data-cfemail="99cdfcfaf1f4ecf7fdf8aba8d9fef4f8f0f5b7faf6f4">[email&#160;protected]</span></span></div>
+          <a class="contact-item" href="mailto:keshavmahadev22@gmail.com">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+            <div><small>Founder — Keshav Purohit</small><span>keshavmahadev22@gmail.com</span></div>
           </a>
-          <a href="tel:+917976701222" class="detail-row">
-            <span class="detail-icon">📞</span>
-            <div><span class="detail-label">Phone</span><span class="detail-val">+91 79767 01222</span></div>
+          <a class="contact-item" href="tel:+917976701222">
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
+            <div><small>Phone &amp; WhatsApp</small><span>+91 79767 01222</span></div>
           </a>
         </div>
       </div>
-      <div class="contact-form-box fade-up" style="transition-delay:.15s">
-        <div class="form-title">// Send us a message</div>
-        <form id="contactForm">
+
+      <div class="form-card reveal">
+        <h3>Send us a message</h3>
+        <p>Share a few details and we'll come back with next steps.</p>
+        <form id="contactForm" novalidate>
           <div class="form-row">
-            <div class="form-field"><label for="fname">Name *</label><input type="text" id="fname" placeholder="Your full name" required /></div>
-            <div class="form-field"><label for="femail">Email *</label><input type="email" id="femail" placeholder="you@company.com" required /></div>
+            <div class="field"><label for="fname">Name *</label><input type="text" id="fname" name="name" autocomplete="name" placeholder="Your full name" required /></div>
+            <div class="field"><label for="femail">Email *</label><input type="email" id="femail" name="email" autocomplete="email" placeholder="you@company.com" required /></div>
           </div>
           <div class="form-row">
-            <div class="form-field"><label for="fphone">Phone</label><input type="tel" id="fphone" placeholder="+91-XXXXXXXXXX" /></div>
-            <div class="form-field"><label for="fcompany">Company</label><input type="text" id="fcompany" placeholder="Your company name" /></div>
+            <div class="field"><label for="fphone">Phone</label><input type="tel" id="fphone" name="phone" autocomplete="tel" placeholder="+91 XXXXX XXXXX" /></div>
+            <div class="field"><label for="fcompany">Company</label><input type="text" id="fcompany" name="company" autocomplete="organization" placeholder="Company name" /></div>
           </div>
-          <div class="form-field">
-            <label for="fservice">Service Interested In</label>
-            <select id="fservice">
+          <div class="field">
+            <label for="fservice">Service you're interested in</label>
+            <select id="fservice" name="service">
               <option value="">Select a service</option>
-              <option>Sovereign Cloud &amp; Infrastructure</option>
-              <option>AI &amp; GPU Cloud</option>
+              <option>Autonomous AI Agents</option>
+              <option>Data Engineering &amp; Analytics</option>
               <option>Managed Cloud &amp; DevOps</option>
               <option>Web Development</option>
               <option>Mobile App Development</option>
@@ -734,613 +640,342 @@
               <option>Other / Not sure</option>
             </select>
           </div>
-          <div class="form-field"><label for="fmsg">Message *</label><textarea id="fmsg" placeholder="Tell us about your project, challenges, or goals..." required></textarea></div>
-          <button type="submit" class="form-submit">Send Message →</button>
-          <p id="formStatus" style="margin-top:.7rem;font-family:var(--mono);font-size:.7rem;text-align:center;color:var(--lime);min-height:1rem"></p>
+          <div class="field"><label for="fmsg">Message *</label><textarea id="fmsg" name="message" placeholder="Tell us about your project, challenges or goals…" required></textarea></div>
+          <div class="form-foot">
+            <button type="submit" class="btn btn-primary" id="formSubmit">Send message
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+            <small>By sending, you agree to our <a href="/privacy">privacy policy</a>.</small>
+          </div>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
   </div>
 </section>
 
-<!-- AI TOOLS TICKER -->
-<div class="ai-ticker-wrap">
-  <div class="ai-ticker">
-    <div class="ai-ticker-inner">
-      <span>🤖 ChatGPT</span><span>·</span>
-      <span>🧠 Claude</span><span>·</span>
-      <span>✨ Gemini</span><span>·</span>
-      <span>🖼️ Midjourney</span><span>·</span>
-      <span>🎨 DALL·E 3</span><span>·</span>
-      <span>🔊 ElevenLabs</span><span>·</span>
-      <span>⚡ Groq</span><span>·</span>
-      <span>🦙 LLaMA</span><span>·</span>
-      <span>🔍 Perplexity AI</span><span>·</span>
-      <span>🛠️ LangChain</span><span>·</span>
-      <span>📦 Hugging Face</span><span>·</span>
-      <span>🌐 Mistral AI</span><span>·</span>
-      <span>🎬 RunwayML</span><span>·</span>
-      <span>📊 Tableau AI</span><span>·</span>
-      <span>🔗 AutoGen</span><span>·</span>
-      <span>📝 Notion AI</span><span>·</span>
-      <span>💻 GitHub Copilot</span><span>·</span>
-      <span>🤖 ChatGPT</span><span>·</span>
-      <span>🧠 Claude</span><span>·</span>
-      <span>✨ Gemini</span><span>·</span>
-      <span>🖼️ Midjourney</span><span>·</span>
-      <span>🎨 DALL·E 3</span><span>·</span>
-      <span>🔊 ElevenLabs</span><span>·</span>
-      <span>⚡ Groq</span><span>·</span>
-      <span>🦙 LLaMA</span><span>·</span>
-      <span>🔍 Perplexity AI</span><span>·</span>
-      <span>🛠️ LangChain</span><span>·</span>
-      <span>📦 Hugging Face</span><span>·</span>
-      <span>🌐 Mistral AI</span><span>·</span>
-      <span>🎬 RunwayML</span><span>·</span>
-      <span>📊 Tableau AI</span><span>·</span>
-      <span>🔗 AutoGen</span><span>·</span>
-      <span>📝 Notion AI</span><span>·</span>
-      <span>💻 GitHub Copilot</span><span>·</span>
-    </div>
-  </div>
-</div>
+</main>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <div class="footer-brand-logo">
-          <div class="footer-mark"></div>
-          <div class="footer-brand-name">Tech<span>Munda</span></div>
-        </div>
-        <p class="footer-brand-desc">Smart, scalable &amp; AI-first technology solutions for startups and enterprises worldwide. From cloud to code to campaigns.</p>
-        <a href="#contact" class="footer-msg-btn">Send a Message →</a>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-cta">
+      <h2>Have an idea? Let's make it <span class="accent">real</span>.</h2>
+      <a href="#contact" class="btn btn-primary">Start a project
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+    </div>
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="brand" aria-label="TechMunda home"><svg aria-hidden="true"><use href="#tm-mark"/></svg><span>Tech<b>Munda</b></span></a>
+        <p>Smart, scalable, AI-first technology for startups and enterprises worldwide. From cloud to code to campaigns.</p>
       </div>
       <div class="footer-col">
         <h4>Services</h4>
         <ul>
-          <li><a href="#services">Managed DevOps</a></li>
-          <li><a href="#services">Web Dev</a></li>
-          <li><a href="#services">Mobile Apps</a></li>
-          <li><a href="#services">UI/UX Design</a></li>
+          <li><a href="#services">AI Agents</a></li>
+          <li><a href="#services">Data &amp; Analytics</a></li>
+          <li><a href="#services">Cloud &amp; DevOps</a></li>
+          <li><a href="#services">Web &amp; Mobile</a></li>
+          <li><a href="#services">Design &amp; Marketing</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h4>More Services</h4>
+        <h4>Company</h4>
         <ul>
-          <li><a href="#services">Content Marketing</a></li>
-          <li><a href="#services">Social Media</a></li>
-          <li><a href="#services">AI Agents</a></li>
-          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="/careers">Careers</a></li>
+          <li><a href="/privacy">Privacy</a></li>
         </ul>
       </div>
       <div class="footer-col">
         <h4>Connect</h4>
         <ul>
-          <li><a href="/cdn-cgi/l/email-protection#346051575c59415a50550605745359555d581a575b59">Email Us</a></li>
-          <li><a href="tel:+917976701222">Call Us</a></li>
+          <li><a href="mailto:Techmunda21@gmail.com">Email</a></li>
+          <li><a href="tel:+917976701222">Call us</a></li>
           <li><a href="https://www.instagram.com/techmunda21/" target="_blank" rel="noreferrer">Instagram</a></li>
           <li><a href="https://www.linkedin.com/in/techmunda21/" target="_blank" rel="noreferrer">LinkedIn</a></li>
         </ul>
       </div>
     </div>
-   <!-- <div class="footer-bottom">
+    <div class="footer-bottom">
       <span>© <span id="year"></span> TechMunda. All rights reserved.</span>
-      <div class="footer-social">
-        <a href="https://www.instagram.com/techmunda21/" target="_blank" rel="noreferrer" class="social-btn">IG</a>
-        <a href="https://www.linkedin.com/in/techmunda21/" target="_blank" rel="noreferrer" class="social-btn">in</a>
-        <a href="https://github.com" target="_blank" rel="noreferrer" class="social-btn">GH</a>
-        <a href="/cdn-cgi/l/email-protection#feaa9b9d96938b909a9fcccfbe99939f9792d09d9193" class="social-btn">✉</a>-->
-      </div>
+      <span>Made in India, for the world.</span>
     </div>
   </div>
 </footer>
 
 
-<!-- ═══════════════════════════════════════════════════════
-     AI AGENT WIDGET — TechMunda Assistant
-════════════════════════════════════════════════════════ -->
+<!-- ═══════════════════════ AI ASSISTANT WIDGET ═══════════════════════ -->
 <style>
-/* ── CHAT WIDGET STYLES ─────────────────────────────────── */
-#tm-agent{
-  position:fixed;bottom:1.5rem;right:1.5rem;z-index:10000;
-  font-family:'DM Sans',sans-serif;
-}
-
-/* Bubble launcher */
-#tm-launcher{
-  width:60px;height:60px;border-radius:50%;
-  background:linear-gradient(135deg,#a3e635,#65a30d);
-  border:none;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 8px 32px rgba(163,230,53,.45);
-  transition:transform .2s,box-shadow .2s;
-  position:relative;
-}
-#tm-launcher:hover{transform:scale(1.1);box-shadow:0 12px 40px rgba(163,230,53,.6)}
-#tm-launcher svg{width:28px;height:28px;fill:#000;transition:opacity .2s}
-#tm-launcher .close-icon{position:absolute;opacity:0;transition:opacity .2s}
-#tm-launcher.open .chat-icon{opacity:0}
-#tm-launcher.open .close-icon{opacity:1}
-
-/* Notification dot */
-#tm-notif{
-  position:absolute;top:-3px;right:-3px;
-  width:16px;height:16px;border-radius:50%;
-  background:#ef4444;border:2px solid #060606;
-  font-size:.6rem;font-weight:700;color:#fff;
-  display:flex;align-items:center;justify-content:center;
-  font-family:'Space Mono',monospace;
-}
-
-/* Pulse ring */
-#tm-launcher::after{
-  content:'';position:absolute;inset:-4px;border-radius:50%;
-  border:2px solid rgba(163,230,53,.4);
-  animation:ring 2.5s ease-out infinite;
-}
-@keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.5);opacity:0}}
-
-/* Chat panel */
-#tm-panel{
-  position:absolute;bottom:74px;right:0;
-  width:380px;max-height:580px;
-  background:#0a0a0a;border:1px solid rgba(163,230,53,.25);
-  border-radius:20px;overflow:hidden;
-  box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 0 1px rgba(163,230,53,.1);
-  display:flex;flex-direction:column;
-  transform-origin:bottom right;
-  transform:scale(.85) translateY(12px);
-  opacity:0;pointer-events:none;
-  transition:transform .28s cubic-bezier(.34,1.56,.64,1),opacity .22s ease;
-}
-#tm-panel.open{transform:scale(1) translateY(0);opacity:1;pointer-events:all}
-
-/* Panel header */
-.tm-header{
-  padding:1rem 1.1rem .85rem;
-  background:linear-gradient(135deg,rgba(163,230,53,.15),rgba(163,230,53,.05));
-  border-bottom:1px solid rgba(163,230,53,.12);
-  display:flex;align-items:center;gap:.75rem;flex-shrink:0;
-}
-.tm-avatar{
-  width:38px;height:38px;border-radius:50%;
-  background:linear-gradient(135deg,#a3e635,#65a30d);
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.1rem;flex-shrink:0;position:relative;
-}
-.tm-avatar::after{
-  content:'';position:absolute;bottom:1px;right:1px;
-  width:9px;height:9px;border-radius:50%;
-  background:#22c55e;border:2px solid #0a0a0a;
-}
-.tm-header-info h4{font-size:.88rem;font-weight:700;color:#f5f5f5;margin:0;line-height:1.2}
-.tm-header-info p{font-size:.72rem;color:#a3e635;margin:0;opacity:.85}
-.tm-header-actions{margin-left:auto;display:flex;gap:.4rem}
-.tm-hbtn{
-  width:28px;height:28px;border-radius:7px;
-  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;color:#888;font-size:.8rem;
-  transition:all .15s;
-}
-.tm-hbtn:hover{background:rgba(163,230,53,.15);color:#a3e635;border-color:rgba(163,230,53,.3)}
-
-/* Suggestions chips */
-.tm-chips{
-  padding:.6rem .85rem;display:flex;flex-wrap:wrap;gap:.4rem;
-  border-bottom:1px solid rgba(255,255,255,.05);flex-shrink:0;
-  background:#080808;
-}
-.tm-chip{
-  font-family:'Space Mono',monospace;font-size:.6rem;
-  padding:.28rem .65rem;border-radius:99px;
-  background:rgba(163,230,53,.08);border:1px solid rgba(163,230,53,.2);
-  color:#a3e635;cursor:pointer;transition:all .15s;white-space:nowrap;
-}
-.tm-chip:hover{background:rgba(163,230,53,.18);border-color:rgba(163,230,53,.5)}
-
-/* Messages area */
-#tm-messages{
-  flex:1;overflow-y:auto;padding:.85rem;
-  display:flex;flex-direction:column;gap:.65rem;
-  scroll-behavior:smooth;
-}
-#tm-messages::-webkit-scrollbar{width:3px}
-#tm-messages::-webkit-scrollbar-thumb{background:#a3e635;border-radius:99px}
-
-/* Message bubbles */
-.tm-msg{display:flex;gap:.5rem;align-items:flex-end;max-width:100%}
-.tm-msg.user{flex-direction:row-reverse}
-.tm-msg-avatar{
-  width:26px;height:26px;border-radius:50%;flex-shrink:0;
-  background:linear-gradient(135deg,#a3e635,#65a30d);
-  display:flex;align-items:center;justify-content:center;font-size:.75rem;
-}
-.tm-msg.user .tm-msg-avatar{background:rgba(255,255,255,.1);font-size:.72rem}
-.tm-bubble{
-  max-width:82%;padding:.6rem .85rem;border-radius:14px;
-  font-size:.82rem;line-height:1.55;position:relative;
-}
-.tm-msg.bot .tm-bubble{
-  background:#161616;border:1px solid rgba(255,255,255,.08);
-  color:#e5e5e5;border-bottom-left-radius:4px;
-}
-.tm-msg.user .tm-bubble{
-  background:linear-gradient(135deg,#a3e635,#84cc16);
-  color:#000;font-weight:500;border-bottom-right-radius:4px;
-}
-.tm-bubble a{color:#a3e635;text-decoration:underline}
-.tm-time{font-size:.6rem;color:#555;margin-top:.3rem;display:block;font-family:'Space Mono',monospace}
-
-/* Typing indicator */
-.tm-typing{display:flex;gap:4px;align-items:center;padding:.5rem .85rem}
-.tm-typing span{
-  width:7px;height:7px;border-radius:50%;background:#a3e635;opacity:.4;
-  animation:bounce 1.2s ease-in-out infinite;
-}
-.tm-typing span:nth-child(2){animation-delay:.15s}
-.tm-typing span:nth-child(3){animation-delay:.3s}
-@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-6px);opacity:1}}
-
-/* Input bar */
-.tm-input-bar{
-  padding:.75rem .85rem;
-  border-top:1px solid rgba(255,255,255,.07);
-  background:#080808;flex-shrink:0;
-}
-.tm-input-row{display:flex;gap:.5rem;align-items:flex-end}
-#tm-input{
-  flex:1;background:rgba(255,255,255,.05);
-  border:1px solid rgba(255,255,255,.1);border-radius:12px;
-  padding:.6rem .85rem;color:#f5f5f5;font-family:'DM Sans',sans-serif;
-  font-size:.82rem;outline:none;resize:none;max-height:100px;
-  overflow-y:auto;transition:border-color .2s;line-height:1.45;
-}
-#tm-input:focus{border-color:rgba(163,230,53,.4)}
-#tm-input::placeholder{color:#555}
-#tm-send{
-  width:38px;height:38px;border-radius:10px;flex-shrink:0;
-  background:#a3e635;border:none;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:all .2s;
-}
-#tm-send:hover{background:#bef264;transform:scale(1.05)}
-#tm-send:disabled{background:#333;cursor:not-allowed;transform:none}
-#tm-send svg{width:16px;height:16px;fill:#000}
-.tm-footer-note{
-  text-align:center;font-size:.6rem;color:#444;margin-top:.45rem;
-  font-family:'Space Mono',monospace;letter-spacing:.04em;
-}
-
-/* Mobile adjustments */
-@media(max-width:440px){
-  #tm-panel{width:calc(100vw - 2rem);right:-0.5rem;bottom:72px;max-height:520px}
-  #tm-agent{right:1rem;bottom:1rem}
-}
+  #tm-agent{position:fixed;right:22px;bottom:22px;z-index:150;font-family:var(--sans)}
+  #tm-launcher{width:56px;height:56px;border-radius:50%;border:none;background:var(--lime);color:var(--lime-ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(155,232,31,.55);transition:transform .2s var(--ease);position:relative}
+  #tm-launcher:hover{transform:scale(1.06)}
+  #tm-launcher svg{width:24px;height:24px;fill:currentColor;grid-area:1/1;transition:opacity .2s,transform .25s var(--ease)}
+  #tm-launcher .close-icon{opacity:0;transform:rotate(-90deg)}
+  #tm-launcher.open .chat-icon{opacity:0;transform:rotate(90deg)}
+  #tm-launcher.open .close-icon{opacity:1;transform:none}
+  #tm-notif{position:absolute;top:-2px;right:-2px;width:20px;height:20px;border-radius:50%;background:#fff;color:#000;font-size:.7rem;font-weight:700;display:none;align-items:center;justify-content:center;border:2px solid var(--bg)}
+  #tm-panel{position:absolute;right:0;bottom:72px;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));background:var(--surface);border:1px solid var(--line-2);border-radius:var(--r-lg);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);opacity:0;visibility:hidden;transform:translateY(12px) scale(.98);transform-origin:bottom right;transition:opacity .25s,transform .25s var(--ease),visibility .25s}
+  #tm-panel.open{opacity:1;visibility:visible;transform:none}
+  .tm-header{display:flex;align-items:center;gap:.75rem;padding:1rem 1.1rem;border-bottom:1px solid var(--line)}
+  .tm-avatar{width:38px;height:38px;border-radius:12px;background:var(--bg);border:1px solid var(--line-2);display:grid;place-items:center}
+  .tm-avatar svg{width:22px;height:22px}
+  .tm-header-info{flex:1}
+  .tm-header-info h4{font-family:var(--display);font-size:.95rem;font-weight:600}
+  .tm-header-info p{font-size:.76rem;color:var(--lime)}
+  .tm-header-actions{display:flex;gap:.3rem}
+  .tm-hbtn{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center;font-size:.85rem;transition:color .2s,border-color .2s}
+  .tm-hbtn:hover{color:var(--text);border-color:var(--line-2)}
+  .tm-chips{display:flex;flex-wrap:wrap;gap:.4rem;padding:.85rem 1.1rem;border-bottom:1px solid var(--line)}
+  .tm-chip{font-size:.78rem;padding:.35rem .7rem;border-radius:999px;border:1px solid var(--line-2);background:none;color:var(--muted);cursor:pointer;transition:all .2s}
+  .tm-chip:hover{border-color:var(--lime-line);color:var(--lime);background:var(--lime-soft)}
+  #tm-messages{flex:1;overflow-y:auto;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.85rem}
+  .tm-msg{display:flex;gap:.55rem;max-width:90%}
+  .tm-msg.user{align-self:flex-end;flex-direction:row-reverse}
+  .tm-msg-avatar{display:none}
+  .tm-bubble{font-size:.87rem;line-height:1.55;padding:.7rem .9rem;border-radius:14px;background:var(--surface-2);border:1px solid var(--line)}
+  .tm-msg.bot .tm-bubble{border-bottom-left-radius:4px}
+  .tm-msg.user .tm-bubble{background:var(--lime);color:var(--lime-ink);border-color:transparent;border-bottom-right-radius:4px}
+  .tm-bubble strong{font-weight:600}
+  .tm-time{display:block;font-size:.68rem;color:var(--dim);margin-top:.25rem}
+  .tm-msg.user .tm-time{text-align:right}
+  .tm-typing{display:flex;gap:4px;padding:.85rem .9rem}
+  .tm-typing span{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:tmdot 1.2s infinite}
+  .tm-typing span:nth-child(2){animation-delay:.15s}.tm-typing span:nth-child(3){animation-delay:.3s}
+  @keyframes tmdot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+  .tm-input-bar{border-top:1px solid var(--line);padding:.75rem .9rem .6rem}
+  .tm-input-row{display:flex;gap:.5rem;align-items:flex-end;background:var(--bg);border:1px solid var(--line-2);border-radius:14px;padding:.4rem .4rem .4rem .8rem}
+  .tm-input-row:focus-within{border-color:var(--lime)}
+  #tm-input{flex:1;background:none;border:none;outline:none;resize:none;font-size:.88rem;padding:.4rem 0;max-height:100px}
+  #tm-input::placeholder{color:var(--dim)}
+  #tm-send{width:36px;height:36px;border-radius:10px;border:none;background:var(--lime);color:var(--lime-ink);cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+  #tm-send:disabled{opacity:.5;cursor:wait}
+  #tm-send svg{width:16px;height:16px;fill:currentColor}
+  .tm-footer-note{font-size:.68rem;color:var(--dim);text-align:center;margin-top:.45rem}
+  @media (max-width:640px){#tm-agent{right:16px;bottom:16px}}
 </style>
 
-<!-- AI AGENT HTML -->
 <div id="tm-agent">
-  <!-- Notification badge -->
-  <button id="tm-launcher" aria-label="Chat with TechMunda AI">
-    <div id="tm-notif">1</div>
-    <!-- Chat icon -->
-    <svg class="chat-icon" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 10H6v-2h12v2zm0-3H6V7h12v2z"/></svg>
-    <!-- Close icon -->
-    <svg class="close-icon" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+  <button id="tm-launcher" aria-label="Chat with the TechMunda assistant" aria-expanded="false" aria-controls="tm-panel">
+    <span id="tm-notif">1</span>
+    <svg class="chat-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 10H6v-2h12v2zm0-3H6V7h12v2z"/></svg>
+    <svg class="close-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
   </button>
 
-  <div id="tm-panel" role="dialog" aria-label="TechMunda AI Assistant">
-    <!-- Header -->
+  <div id="tm-panel" role="dialog" aria-label="TechMunda assistant">
     <div class="tm-header">
-      <div class="tm-avatar">🤖</div>
+      <div class="tm-avatar"><svg aria-hidden="true"><use href="#tm-mark"/></svg></div>
       <div class="tm-header-info">
-        <h4>TechMunda AI</h4>
-        <p>● Online · Usually replies instantly</p>
+        <h4>TechMunda Assistant</h4>
+        <p>● Online · replies instantly</p>
       </div>
       <div class="tm-header-actions">
-        <div class="tm-hbtn" title="Clear chat" onclick="clearChat()">🗑</div>
-        <div class="tm-hbtn" title="Close" onclick="toggleChat()">✕</div>
+        <button class="tm-hbtn" type="button" title="Clear chat" aria-label="Clear chat" onclick="clearChat()">↺</button>
+        <button class="tm-hbtn" type="button" title="Close" aria-label="Close chat" onclick="toggleChat()">✕</button>
       </div>
     </div>
-
-    <!-- Quick chips -->
     <div class="tm-chips" id="tm-chips">
-      <span class="tm-chip" onclick="sendChip(this)">💻 Website Cost?</span>
-      <span class="tm-chip" onclick="sendChip(this)">📱 Build an App</span>
-      <span class="tm-chip" onclick="sendChip(this)">📣 Social Media</span>
-      <span class="tm-chip" onclick="sendChip(this)">🤖 AI Agents</span>
-      <span class="tm-chip" onclick="sendChip(this)">📊 Data & R&D</span>
-      <span class="tm-chip" onclick="sendChip(this)">✍️ Content Plan</span>
-      <span class="tm-chip" onclick="sendChip(this)">💰 Pricing</span>
-      <span class="tm-chip" onclick="sendChip(this)">📞 Talk to Team</span>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Website cost?</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Build an app</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">AI agents</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Data &amp; R&amp;D</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Social media</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Pricing</button>
+      <button type="button" class="tm-chip" onclick="sendChip(this)">Talk to the team</button>
     </div>
-
-    <!-- Messages -->
-    <div id="tm-messages"></div>
-
-    <!-- Input -->
+    <div id="tm-messages" aria-live="polite"></div>
     <div class="tm-input-bar">
       <div class="tm-input-row">
+        <label for="tm-input" class="sr-only">Message</label>
         <textarea id="tm-input" placeholder="Ask about services, pricing, timelines…" rows="1" maxlength="500"></textarea>
-        <button id="tm-send" onclick="sendMessage()" aria-label="Send">
-          <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        <button id="tm-send" type="button" onclick="sendMessage()" aria-label="Send">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
         </button>
       </div>
-      <p class="tm-footer-note">Powered by TechMunda © 2026</p>
+      <p class="tm-footer-note">Automated answers · our team follows up personally</p>
     </div>
   </div>
 </div>
 
 <script>
-/* ══════════════════════════════════════════════════════════
-   TECHMUNDA AI AGENT
-   Uses Anthropic API directly (add your API key below)
-   OR falls back to smart rule-based responses offline
-══════════════════════════════════════════════════════════ */
-
+/* ── TechMunda assistant (rule-based, runs entirely in the browser) ── */
 const TM_AGENT = (() => {
-  // ── CONFIG ── Replace with your actual API key
-  const API_KEY = "AIzaSyBNnGVdyhgHTie8QrjknRN4wXiDcFbDpxU"; // sk-ant-...
-  const USE_API = API_KEY !== "AIzaSyBNnGVdyhgHTie8QrjknRN4wXiDcFbDpxU";
+  let isOpen = false, isTyping = false, welcomed = false;
 
-  const SYSTEM_PROMPT = `You are TechMunda's intelligent AI assistant — a sharp, friendly, and knowledgeable sales and support agent for TechMunda, a B2B AI-first technology company.
-
-COMPANY OVERVIEW:
-TechMunda delivers end-to-end technology solutions for startups and enterprises worldwide.
-Founder & CEO: Keshav Purohit
-Emails: keshavmahadev22@gmail.com | Techmunda21@gmail.com
-Phone: +91 79767 01222
-Instagram: @techmunda21
-
-SERVICES & ROUGH PRICING:
-1. Website Development — ₹25,000–₹2,00,000+ depending on complexity
-   - Landing pages, corporate sites, e-commerce, custom web apps, PWA
-2. Application Development — ₹75,000–₹5,00,000+
-   - Android, iOS, Flutter, React Native, SaaS platforms, enterprise apps
-3. Social Media Marketing — ₹15,000–₹80,000/month retainer
-   - Instagram, LinkedIn, YouTube, Facebook, Twitter/X, paid ads
-4. Research & Development — Custom scoping, AI/ML projects, data analytics, LLM fine-tuning
-5. Content Creation & Marketing — ₹10,000–₹50,000/month
-   - Blog writing, SEO, video scripts, email campaigns, white papers
-6. Managed Cloud & DevOps — Custom pricing
-7. UI/UX Design — ₹20,000–₹1,50,000
-8. Autonomous AI Agents — Custom pricing based on complexity
-
-RESPONSE STYLE:
-- Be warm, concise, and professional
-- Use bullet points for lists, bold for key info
-- Always end with a clear next step (book a call, share requirements, email us)
-- If asked for exact pricing, give ranges and explain scoping is needed
-- Gently guide leads toward contacting the team for a free consultation
-- Respond in the same language the user writes in (Hindi, English, etc.)
-- Keep responses under 180 words unless detailed technical info is needed
-- Use occasional emojis to keep it friendly but professional`;
-
-  // ── STATE ──
-  let isOpen = false;
-  let isTyping = false;
-  let history = [];
-  let welcomed = false;
-
-  // ── RULE-BASED FALLBACK ──
   const RULES = [
     { k:/website|web site|landing page|e.?commerce|portfolio site|wordpress/i,
-      r:"Great choice! 🌐 TechMunda builds everything from **landing pages to full e-commerce platforms**.\n\n**Rough pricing:**\n• Landing page: ₹25K–₹60K\n• Corporate website: ₹50K–₹1.5L\n• E-commerce: ₹1L–₹3L+\n• Custom web app: ₹2L–₹5L+\n\nTimeline: 2–8 weeks depending on scope.\n\n📩 Share your requirements at **Techmunda21@gmail.com** or call **+91 79767 01222** for a free consultation!" },
-    { k:/app|mobile|android|ios|flutter|react native|play store|app store/i,
-      r:"Awesome! 📱 We build native and cross-platform apps that are fast, beautiful, and scalable.\n\n**What we build:**\n• Android & iOS apps\n• Flutter / React Native\n• SaaS & enterprise apps\n• On-demand & marketplace apps\n\n**Starting from ₹75,000** depending on features.\n\n📅 Let's schedule a free discovery call — email **Techmunda21@gmail.com** with your app idea!" },
+      r:"Great choice! TechMunda builds everything from **landing pages to full e-commerce platforms**.\n\n**Rough pricing:**\n• Landing page: ₹25K–₹60K\n• Corporate website: ₹50K–₹1.5L\n• E-commerce: ₹1L–₹3L+\n• Custom web app: ₹2L–₹5L+\n\nTimeline: 2–8 weeks depending on scope.\n\nShare your requirements at **Techmunda21@gmail.com** or call **+91 79767 01222** for a free consultation." },
+    { k:/\bapp\b|mobile|android|ios|flutter|react native|play store|app store/i,
+      r:"We build native and cross-platform apps that are fast, beautiful and scalable.\n\n• Android & iOS apps\n• Flutter / React Native\n• SaaS & enterprise apps\n• On-demand & marketplace apps\n\n**Starting from ₹75,000** depending on features.\n\nEmail **Techmunda21@gmail.com** with your app idea for a free discovery call." },
     { k:/social media|instagram|facebook|linkedin|twitter|youtube|tiktok|reels|marketing|ads/i,
-      r:"📣 We manage your entire social media presence so you can focus on your business!\n\n**What's included:**\n• Content calendar & creatives\n• Post scheduling & engagement\n• Paid ad campaigns\n• Monthly analytics report\n\n**Plans from ₹15,000/month**\n\nWant a free audit of your current social media? Drop us a message at **Techmunda21@gmail.com**!" },
-    { k:/r&d|research|data|analytics|ml|machine learning|ai model|llm|artificial intelligence|automation/i,
-      r:"🧠 TechMunda specializes in AI/ML R&D and data engineering!\n\n**We handle:**\n• AI agent development\n• ML model training & deployment\n• LLM fine-tuning\n• Data pipelines & analytics\n• Market & competitive research\n\nPricing is custom-scoped based on project complexity. Let's talk!\n\n📞 **+91 79767 01222** | ✉️ **keshavmahadev22@gmail.com**" },
-    { k:/content|blog|seo|article|copywriting|email campaign|newsletter|script|video content/i,
-      r:"✍️ Great content = more leads. We've got you covered!\n\n**Content services:**\n• Blog & SEO articles\n• Email campaigns\n• Video scripts\n• Social media captions\n• White papers & case studies\n\n**Starting ₹10,000/month** for a content retainer.\n\n📩 Email us at **Techmunda21@gmail.com** for a free content strategy session!" },
-    { k:/price|cost|how much|budget|charges|rate|quote|package|plan/i,
-      r:"💰 Here's a quick pricing overview:\n\n• **Website**: ₹25K–₹3L+\n• **App Dev**: ₹75K–₹5L+\n• **Social Media**: ₹15K–₹80K/month\n• **Content**: ₹10K–₹50K/month\n• **UI/UX**: ₹20K–₹1.5L\n• **DevOps/Cloud**: Custom\n• **AI/R&D**: Custom scoping\n\nAll projects get a **free initial consultation**. Share your requirements and we'll send a detailed quote within 24 hours.\n\n📧 **Techmunda21@gmail.com**" },
+      r:"We manage your entire social media presence so you can focus on your business.\n\n• Content calendar & creatives\n• Scheduling & engagement\n• Paid ad campaigns\n• Monthly analytics report\n\n**Plans from ₹15,000/month.**\n\nWant a free audit? Message us at **Techmunda21@gmail.com**." },
+    { k:/r&d|research|data|analytics|\bml\b|machine learning|ai model|llm|artificial intelligence|automation|agent/i,
+      r:"TechMunda specialises in AI agents, ML and data engineering.\n\n• AI agent development\n• ML model training & deployment\n• LLM fine-tuning\n• Data pipelines & analytics\n\nPricing is scoped to project complexity — let's talk.\n\n**+91 79767 01222** · **keshavmahadev22@gmail.com**" },
+    { k:/content|blog|seo|article|copywriting|email campaign|newsletter|script/i,
+      r:"Great content means more leads.\n\n• Blog & SEO articles\n• Email campaigns\n• Video scripts\n• White papers & case studies\n\n**Retainers from ₹10,000/month.**\n\nEmail **Techmunda21@gmail.com** for a free content strategy session." },
+    { k:/price|pricing|cost|how much|budget|charges|rate|quote|package|plan/i,
+      r:"Here's a quick pricing overview:\n\n• **Website**: ₹25K–₹3L+\n• **App development**: ₹75K–₹5L+\n• **Social media**: ₹15K–₹80K/month\n• **Content**: ₹10K–₹50K/month\n• **UI/UX**: ₹20K–₹1.5L\n• **Cloud / DevOps**: custom\n• **AI / R&D**: custom scoping\n\nEvery project starts with a **free consultation**, and we send a detailed quote within 24 hours." },
     { k:/contact|talk|call|speak|team|human|person|meet|schedule|appointment|demo/i,
-      r:"Of course! Our team would love to connect. 🤝\n\n**Reach us via:**\n• 📞 **+91 79767 01222** (Call/WhatsApp)\n• ✉️ **keshavmahadev22@gmail.com**\n• 📧 **Techmunda21@gmail.com**\n• 📷 Instagram: **@techmunda21**\n\nOr scroll down to fill out our **contact form** on this page and we'll respond within 24 hours!\n\n_Mention this chat for priority response_ ⚡" },
+      r:"Our team would love to connect.\n\n• **+91 79767 01222** (call / WhatsApp)\n• **Techmunda21@gmail.com**\n• **keshavmahadev22@gmail.com**\n• Instagram: **@techmunda21**\n\nOr use the **contact form** on this page — we reply within 24 hours." },
     { k:/cloud|devops|server|aws|kubernetes|docker|ci.?cd|hosting|infrastructure/i,
-      r:"☁️ We manage your entire cloud & DevOps stack!\n\n**Services:**\n• Server setup & monitoring\n• Docker & Kubernetes\n• CI/CD pipelines\n• Architecture consulting\n• Cloud migration (zero downtime)\n\nAll cloud projects are custom-scoped. Tell us your current setup and we'll suggest the best solution.\n\n📧 **Techmunda21@gmail.com**" },
-    { k:/design|ui|ux|figma|wireframe|prototype|branding|logo/i,
-      r:"🎨 Beautiful design that converts — that's our promise!\n\n**Design services:**\n• UI/UX design & prototyping\n• User research & wireframing\n• High-fidelity Figma designs\n• Brand identity\n• Design systems\n\n**Starting ₹20,000** · Timeline: 1–4 weeks\n\n📩 Share your project brief at **Techmunda21@gmail.com**!" },
-    { k:/hi|hello|hey|namaste|hii|helo|good morning|good evening|sup/i,
-      r:"Hey there! 👋 Welcome to **TechMunda**!\n\nI'm your AI assistant — here to help you explore our services, get pricing info, or connect you with our team.\n\n**How can I help you today?**\n• 💻 Build a website\n• 📱 Develop an app\n• 📣 Grow on social media\n• 🤖 AI & R&D projects\n• ✍️ Content marketing\n• ☁️ Cloud & DevOps\n\nJust type your question or pick a topic above!" },
-    { k:/thank|thanks|thx|great|awesome|perfect|wow|nice/i,
-      r:"You're very welcome! 😊 We're excited about the possibility of working together.\n\nDon't hesitate to reach out anytime — our team is always here to help.\n\n📞 **+91 79767 01222** · ✉️ **Techmunda21@gmail.com**\n\n_Looking forward to building something great with you!_ 🚀" },
+      r:"We manage your entire cloud & DevOps stack.\n\n• Server setup & monitoring\n• Docker & Kubernetes\n• CI/CD pipelines\n• Architecture consulting\n• Zero-downtime cloud migration\n\nTell us your current setup and we'll suggest the best path. **Techmunda21@gmail.com**" },
+    { k:/design|\bui\b|\bux\b|figma|wireframe|prototype|branding|logo/i,
+      r:"Beautiful design that converts.\n\n• UI/UX design & prototyping\n• User research & wireframing\n• High-fidelity Figma designs\n• Design systems\n\n**Starting ₹20,000** · 1–4 weeks.\n\nShare your brief at **Techmunda21@gmail.com**." },
+    { k:/\b(hi|hello|hey|namaste|hii|helo|good morning|good evening)\b/i,
+      r:"Hey there, welcome to **TechMunda**!\n\nI can help with services, pricing, timelines, or connecting you with the team. What are you working on?" },
+    { k:/thank|thanks|thx|great|awesome|perfect|nice/i,
+      r:"You're welcome! We'd love to build something with you.\n\n**+91 79767 01222** · **Techmunda21@gmail.com**" },
   ];
+  const FALLBACK = "Thanks for reaching out! I'm not sure I caught that.\n\n• Email: **Techmunda21@gmail.com**\n• Call: **+91 79767 01222**\n• Or use the **contact form** on this page\n\nWe typically respond within **24 hours**.";
 
-  function matchRule(text) {
-    for (const rule of RULES) {
-      if (rule.k.test(text)) return rule.r;
-    }
-    return "Thanks for reaching out! 🙏 I'm not sure I caught that correctly.\n\nHere's how you can get the best help:\n• 📧 Email: **Techmunda21@gmail.com**\n• 📞 Call: **+91 79767 01222**\n• Or use the **contact form** below!\n\nOur team typically responds within **24 hours**. What else can I help you with?";
-  }
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ts = () => new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
 
-  // ── DOM HELPERS ──
-  function ts() {
-    return new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
-  }
-
-  function appendMsg(role, text, skipHistory = false) {
-    const msgs = document.getElementById('tm-messages');
+  function appendMsg(role, text) {
+    const html = esc(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
     const div = document.createElement('div');
-    div.className = `tm-msg ${role}`;
-    const formatted = text
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      .replace(/\n/g, '<br>');
-    div.innerHTML = `
-      <div class="tm-msg-avatar">${role === 'bot' ? '🤖' : '👤'}</div>
-      <div>
-        <div class="tm-bubble">${formatted}</div>
-        <span class="tm-time">${ts()}</span>
-      </div>`;
-    msgs.appendChild(div);
-    msgs.scrollTop = msgs.scrollHeight;
-    if (!skipHistory) history.push({ role: role === 'bot' ? 'assistant' : 'user', content: text });
+    div.className = 'tm-msg ' + role;
+    div.innerHTML = '<div><div class="tm-bubble">' + html + '</div><span class="tm-time">' + ts() + '</span></div>';
+    $('tm-messages').appendChild(div);
+    $('tm-messages').scrollTop = $('tm-messages').scrollHeight;
   }
+  function welcome(text) { setTimeout(() => appendMsg('bot', text), 300); }
 
-  function showTyping() {
-    const msgs = document.getElementById('tm-messages');
-    const d = document.createElement('div');
-    d.className = 'tm-msg bot'; d.id = 'tm-typing-indicator';
-    d.innerHTML = `<div class="tm-msg-avatar">🤖</div><div class="tm-bubble tm-typing"><span></span><span></span><span></span></div>`;
-    msgs.appendChild(d);
-    msgs.scrollTop = msgs.scrollHeight;
-  }
-
-  function removeTyping() {
-    document.getElementById('tm-typing-indicator')?.remove();
-  }
-
-  // ── API CALL ──
-  async function callClaude(userMsg) {
-    history.push({ role: 'user', content: userMsg });
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-api-key': API_KEY,
-        'anthropic-version': '2023-06-01',
-        'anthropic-dangerous-direct-browser-access': 'true'
-      },
-      body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001',
-        max_tokens: 350,
-        system: SYSTEM_PROMPT,
-        messages: history.slice(-10)
-      })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error?.message || 'API error');
-    const reply = data.content[0].text;
-    history.push({ role: 'assistant', content: reply });
-    return reply;
-  }
-
-  // ── SEND ──
   async function send(text) {
-    if (!text.trim() || isTyping) return;
+    text = (text || '').trim();
+    if (!text || isTyping) return;
     isTyping = true;
-    document.getElementById('tm-send').disabled = true;
-    document.getElementById('tm-input').value = '';
-    document.getElementById('tm-input').style.height = 'auto';
-
-    // Hide chips after first message
-    document.getElementById('tm-chips').style.display = 'none';
-
-    appendMsg('user', text, true);
-    showTyping();
-
-    await new Promise(r => setTimeout(r, 700 + Math.random() * 600));
-
-    let reply;
-    if (USE_API) {
-      try { reply = await callClaude(text); }
-      catch(e) { reply = matchRule(text); }
-    } else {
-      reply = matchRule(text);
-    }
-
-    removeTyping();
-    appendMsg('bot', reply);
+    $('tm-send').disabled = true;
+    $('tm-input').value = ''; $('tm-input').style.height = 'auto';
+    $('tm-chips').style.display = 'none';
+    appendMsg('user', text);
+    const t = document.createElement('div');
+    t.className = 'tm-msg bot'; t.id = 'tm-typing-indicator';
+    t.innerHTML = '<div class="tm-bubble tm-typing"><span></span><span></span><span></span></div>';
+    $('tm-messages').appendChild(t);
+    $('tm-messages').scrollTop = $('tm-messages').scrollHeight;
+    await new Promise(r => setTimeout(r, 600 + Math.random() * 500));
+    t.remove();
+    const rule = RULES.find(r => r.k.test(text));
+    appendMsg('bot', rule ? rule.r : FALLBACK);
     isTyping = false;
-    document.getElementById('tm-send').disabled = false;
+    $('tm-send').disabled = false;
   }
 
-  // ── PUBLIC ──
   return {
     toggle() {
       isOpen = !isOpen;
-      document.getElementById('tm-launcher').classList.toggle('open', isOpen);
-      document.getElementById('tm-panel').classList.toggle('open', isOpen);
-      document.getElementById('tm-notif').style.display = 'none';
-
+      $('tm-launcher').classList.toggle('open', isOpen);
+      $('tm-launcher').setAttribute('aria-expanded', isOpen);
+      $('tm-panel').classList.toggle('open', isOpen);
+      $('tm-notif').style.display = 'none';
       if (isOpen && !welcomed) {
         welcomed = true;
-        setTimeout(() => {
-          appendMsg('bot', "👋 Hi! I'm **TechMunda's AI assistant**.\n\nI can help you with:\n• **Pricing & timelines** for any service\n• **Project scoping** questions\n• Connecting you with our team\n\nWhat can I help you with today?", true);
-        }, 350);
+        welcome("Hi! I'm **TechMunda's assistant**.\n\nI can help with:\n• **Pricing & timelines** for any service\n• **Project scoping** questions\n• Connecting you with our team\n\nWhat can I help you with today?");
       }
-      if (isOpen) setTimeout(() => document.getElementById('tm-input').focus(), 300);
+      if (isOpen) setTimeout(() => $('tm-input').focus(), 250);
     },
-    send(text) { send(text); },
+    send,
     clear() {
-      history = [];
-      welcomed = false;
-      document.getElementById('tm-messages').innerHTML = '';
-      document.getElementById('tm-chips').style.display = 'flex';
-      setTimeout(() => {
-        appendMsg('bot', "Chat cleared! 👋 How can I help you?", true);
-      }, 200);
+      $('tm-messages').innerHTML = '';
+      $('tm-chips').style.display = 'flex';
+      welcome("Chat cleared. How can I help?");
     }
   };
 })();
-
-// ── BINDINGS ──
-function toggleChat() { TM_AGENT.toggle(); }
-function clearChat()  { TM_AGENT.clear(); }
-function sendMessage() {
-  TM_AGENT.send(document.getElementById('tm-input').value);
-}
-function sendChip(el) {
-  TM_AGENT.send(el.textContent.replace(/^[^\w]+/, '').trim());
-}
-
+function toggleChat(){ TM_AGENT.toggle(); }
+function clearChat(){ TM_AGENT.clear(); }
+function sendMessage(){ TM_AGENT.send(document.getElementById('tm-input').value); }
+function sendChip(el){ TM_AGENT.send(el.textContent); }
 document.getElementById('tm-launcher').addEventListener('click', toggleChat);
 document.getElementById('tm-input').addEventListener('keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
 });
-document.getElementById('tm-input').addEventListener('input', function() {
-  this.style.height = 'auto';
-  this.style.height = Math.min(this.scrollHeight, 100) + 'px';
+document.getElementById('tm-input').addEventListener('input', function(){
+  this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 100) + 'px';
 });
-
-// Auto-open after 6 seconds with welcome prompt
 setTimeout(() => {
-  if (!document.getElementById('tm-panel').classList.contains('open')) {
-    document.getElementById('tm-notif').style.display = 'flex';
-  }
+  if (!document.getElementById('tm-panel').classList.contains('open')) document.getElementById('tm-notif').style.display = 'flex';
 }, 6000);
 </script>
 
 <script>
-  /* ── Year ── */
+(() => {
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  /* ── Hamburger menu ── */
-  const hamburger = document.getElementById('hamburger');
-  const mobileMenu = document.getElementById('mobileMenu');
-  let menuOpen = false;
-  function openMenu(){menuOpen=true;hamburger.classList.add('open');mobileMenu.classList.add('open');mobileMenu.style.display='flex';document.body.style.overflow='hidden';}
-  function closeMenu(){menuOpen=false;hamburger.classList.remove('open');mobileMenu.classList.remove('open');document.body.style.overflow='';setTimeout(()=>{if(!menuOpen)mobileMenu.style.display='none';},280);}
-  hamburger.addEventListener('click',()=>menuOpen?closeMenu():openMenu());
-  document.addEventListener('click',(e)=>{if(menuOpen&&!mobileMenu.contains(e.target)&&!hamburger.contains(e.target))closeMenu();});
+  /* Nav background on scroll + active link */
+  const nav = document.getElementById('nav');
+  const links = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 140) cur = '#' + s.id; });
+    links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === cur));
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  /* ── Active nav ── */
-  const sections=document.querySelectorAll('section[id]');
-  const navLinks=document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll',()=>{
-    let cur='';
-    sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id;});
-    navLinks.forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
-  },{passive:true});
+  /* Mobile menu */
+  const btn = document.getElementById('menuBtn');
+  const menu = document.getElementById('mobileMenu');
+  const setMenu = open => {
+    btn.setAttribute('aria-expanded', open);
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    menu.classList.toggle('open', open);
+    menu.setAttribute('aria-hidden', !open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 920) setMenu(false); });
 
-  /* ── Scroll animations ── */
-  const observer=new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target);}});
-  },{threshold:0.1});
-  document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
-
-  /* ── Contact form ── */
-  document.getElementById('contactForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    const status=document.getElementById('formStatus');
-    status.textContent="✓ Message sent! We'll respond within 24 hours.";
-    this.reset();
-    setTimeout(()=>status.textContent='',5000);
+  /* Reveal on scroll */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (el.parentElement.classList.contains('work') ? (i % 3) * 80 : 0) + 'ms';
+    io.observe(el);
   });
+
+  /* Contact form → /api/inquiries */
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+  const submit = document.getElementById('formSubmit');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    status.className = 'form-status';
+    if (!form.checkValidity()) {
+      status.textContent = 'Please add your name, a valid email and a message.';
+      status.classList.add('err');
+      form.querySelector(':invalid')?.focus();
+      return;
+    }
+    const data = Object.fromEntries(new FormData(form).entries());
+    submit.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/inquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(body.error || 'Request failed');
+      status.textContent = "Thanks! Your message is in — we'll reply within 24 hours.";
+      status.classList.add('ok');
+      form.reset();
+    } catch (err) {
+      status.innerHTML = 'Something went wrong sending your message. Please email <a href="mailto:Techmunda21@gmail.com" style="text-decoration:underline">Techmunda21@gmail.com</a> instead.';
+      status.classList.add('err');
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
 </script>
 </body>
 </html>

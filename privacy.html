@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy — TechMunda</title>
+  <meta name="description" content="How TechMunda handles career application data." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/careers/careers.css" />
+</head>
+<body>
+  <div id="shell-nav"></div>
+  <main id="main" class="page">
+    <div class="container" style="max-width:760px">
+      <p class="section-label">Legal</p>
+      <h1 class="page-title">Privacy information</h1>
+      <div class="prose">
+        <p>TechMunda collects the information you submit when applying for a role (name, contact details, location, experience, optional portfolio links, cover note, and CV) solely for recruitment.</p>
+        <p>CVs are stored privately and are not publicly listed. Only authorized TechMunda hiring staff can view applications and download attachments.</p>
+        <p>We retain application data for up to the configured retention period (default 365 days) or until an authorized staff member removes it earlier upon request or process completion.</p>
+        <p>We do not sell candidate data. We do not place real candidate information in analytics events, public page responses, or seed files.</p>
+        <p>To ask about your application data, contact us via the website contact form or email hiring@techmunda.co.in.</p>
+      </div>
+      <p style="margin-top:2rem"><a class="btn-secondary" href="/careers">Back to Careers</a></p>
+    </div>
+  </main>
+  <div id="shell-footer"></div>
+  <script src="/careers/shared.js"></script>
+  <script>
+    document.getElementById("shell-nav").innerHTML = TMCareers.navHtml("careers");
+    document.getElementById("shell-footer").innerHTML = TMCareers.footerHtml();
+    TMCareers.bindNav();
+  </script>
+</body>
+</html>

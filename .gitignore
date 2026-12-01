@@ -7,9 +7,15 @@ package-lock.json
 *.sqlite
 *.sqlite3
 
+# Private CV uploads (keep folder placeholder)
+uploads/**
+!uploads/cvs/
+!uploads/cvs/.gitkeep
+
 # Environment variables
 .env
 .env.local
+.env.*.local
 
 # Logs
 *.log

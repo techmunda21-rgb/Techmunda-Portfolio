@@ -12,6 +12,34 @@
       "dest": "/api/index.js"
     },
     {
+      "src": "/careers",
+      "dest": "/careers/index.html"
+    },
+    {
+      "src": "/careers/",
+      "dest": "/careers/index.html"
+    },
+    {
+      "src": "/careers/([^/.]+)",
+      "dest": "/careers/job.html"
+    },
+    {
+      "src": "/privacy",
+      "dest": "/privacy.html"
+    },
+    {
+      "src": "/admin/login",
+      "dest": "/admin/login.html"
+    },
+    {
+      "src": "/admin/hiring",
+      "dest": "/admin/hiring.html"
+    },
+    {
+      "src": "/admin/hiring/preview/([^/.]+)",
+      "dest": "/admin/preview.html"
+    },
+    {
       "src": "/(.*\\.(html|css|js|svg|png|jpg|jpeg|gif|ico|json))",
       "headers": {
         "cache-control": "public, max-age=31536000, immutable"
@@ -42,4 +70,3 @@
     }
   ]
 }
-

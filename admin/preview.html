@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job preview — TechMunda</title>
+  <meta name="robots" content="noindex,nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/careers/careers.css" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner warn">Staff preview — this page is not public unless the job is published.</div>
+    <div id="out" class="card">Loading preview…</div>
+  </div>
+  <script>
+    const id = location.pathname.split("/").pop();
+    (async () => {
+      const res = await fetch(`/api/admin/jobs/${id}`, { credentials: "include" });
+      if (res.status === 401) { location.href = "/admin/login"; return; }
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById("out").textContent = data.error || "Failed to load";
+        return;
+      }
+      const j = data.job;
+      document.getElementById("out").innerHTML = `
+        <p class="section-label" style="color:var(--lime)">Preview · ${j.status}</p>
+        <h1 class="page-title" style="font-size:2rem">${j.title}</h1>
+        <div class="job-meta" style="margin:1rem 0">
+          <span class="meta-chip">${j.location || "Location TBD"}</span>
+          <span class="meta-chip">${j.work_mode}</span>
+          <span class="meta-chip">${j.employment_type}</span>
+          ${j.department ? `<span class="meta-chip">${j.department}</span>` : ""}
+        </div>
+        <p style="color:#aaa;margin-bottom:1rem">${j.short_description || ""}</p>
+        <pre class="prose" style="white-space:pre-wrap;font-family:inherit">${j.description || ""}</pre>
+        ${j.requirements ? `<h3 style="margin-top:1rem">Requirements</h3><pre class="prose" style="white-space:pre-wrap;font-family:inherit">${j.requirements}</pre>` : ""}
+        ${j.benefits ? `<h3 style="margin-top:1rem">Benefits</h3><pre class="prose" style="white-space:pre-wrap;font-family:inherit">${j.benefits}</pre>` : ""}
+        <p style="margin-top:1.5rem"><a class="btn btn-secondary" href="/admin/hiring">Back to admin</a></p>
+      `;
+    })();
+  </script>
+</body>
+</html>
