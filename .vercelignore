@@ -1,0 +1,16 @@
+# Never upload private data or local-only files to Vercel.
+*.db
+*.sqlite
+*.sqlite3
+*.xlsx
+*.csv
+*.log
+.env
+.env.*
+!.env.example
+uploads/
+node_modules/
+.claude/
+.netlify/
+tests/
+scripts/
