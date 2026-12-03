@@ -4,59 +4,112 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Careers — TechMunda</title>
-  <meta name="description" content="Join TechMunda. Explore open roles in engineering, design, AI, and growth." />
+  <meta name="description" content="Join TechMunda. Open roles in engineering, design, cloud, data and AI — remote across India." />
   <meta property="og:title" content="Careers — TechMunda" />
-  <meta property="og:description" content="Build future-ready products with TechMunda." />
+  <meta property="og:description" content="Build future-ready products with TechMunda. See our open roles." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/logo.jpeg" />
+  <meta name="theme-color" content="#07080a" />
+  <link rel="icon" href="/assets/logo.jpeg" />
   <link rel="canonical" href="/careers" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/careers/careers.css" />
 </head>
 <body>
   <div id="shell-nav"></div>
+
   <main id="main" class="page">
-    <div class="container">
-      <p class="section-label">Careers</p>
-      <h1 class="page-title">Build with TechMunda.</h1>
-      <p class="page-sub">
-        We ship AI-first products for startups and enterprises. Join a small team that values craft,
-        ownership, and practical delivery — from cloud to code to campaigns.
-      </p>
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker">Careers</div>
+        <h1 class="page-title">Build what's next <span class="accent">with TechMunda</span>.</h1>
+        <p class="lead">We ship AI-first products for startups and enterprises. Join a small, senior team that values craft, ownership and practical delivery — from cloud to code to campaigns.</p>
+        <div class="hero-facts">
+          <span class="fact"><span class="dot"></span><b id="roleCount">—</b> open roles</span>
+          <span class="fact">Remote across India</span>
+          <span class="fact">Full-time</span>
+          <span class="fact">Quick online application</span>
+        </div>
+      </div>
+    </section>
 
-      <form class="filters" id="filters" role="search" aria-label="Filter open roles">
-        <label class="sr-only" for="q">Search</label>
-        <input id="q" name="q" type="search" placeholder="Search roles" autocomplete="off" />
-        <label class="sr-only" for="department">Department</label>
-        <select id="department" name="department">
-          <option value="">All departments</option>
-        </select>
-        <label class="sr-only" for="location">Location</label>
-        <select id="location" name="location">
-          <option value="">All locations</option>
-        </select>
-        <label class="sr-only" for="work_mode">Work mode</label>
-        <select id="work_mode" name="work_mode">
-          <option value="">All work modes</option>
-          <option value="remote">Remote</option>
-          <option value="hybrid">Hybrid</option>
-          <option value="onsite">Onsite</option>
-        </select>
-        <label class="sr-only" for="employment_type">Employment type</label>
-        <select id="employment_type" name="employment_type">
-          <option value="">All types</option>
-          <option value="full_time">Full time</option>
-          <option value="part_time">Part time</option>
-          <option value="contract">Contract</option>
-          <option value="internship">Internship</option>
-        </select>
-      </form>
+    <section class="section" id="roles" aria-labelledby="roles-heading">
+      <div class="wrap">
+        <h2 id="roles-heading" class="sr-only">Open roles</h2>
+        <form class="filters" id="filters" role="search" aria-label="Filter open roles">
+          <div class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="sr-only" for="q">Search roles</label>
+            <input id="q" name="q" type="search" placeholder="Search roles, e.g. Flutter" autocomplete="off" />
+          </div>
+          <label class="sr-only" for="department">Department</label>
+          <select id="department" name="department"><option value="">All departments</option></select>
+          <label class="sr-only" for="location">Location</label>
+          <select id="location" name="location"><option value="">All locations</option></select>
+          <label class="sr-only" for="work_mode">Work mode</label>
+          <select id="work_mode" name="work_mode">
+            <option value="">All work modes</option>
+            <option value="remote">Remote</option>
+            <option value="hybrid">Hybrid</option>
+            <option value="onsite">Onsite</option>
+          </select>
+          <label class="sr-only" for="employment_type">Employment type</label>
+          <select id="employment_type" name="employment_type">
+            <option value="">All types</option>
+            <option value="full_time">Full time</option>
+            <option value="part_time">Part time</option>
+            <option value="contract">Contract</option>
+            <option value="internship">Internship</option>
+          </select>
+        </form>
 
-      <div id="status" class="state-box" role="status" aria-live="polite">Loading open roles…</div>
-      <div id="jobs" class="job-list" hidden></div>
-    </div>
+        <div class="results-bar" id="resultsBar" hidden>
+          <span>Showing <b id="shown">0</b> of <b id="total">0</b> roles</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearFilters" hidden>Clear filters</button>
+        </div>
+
+        <div id="status" role="status" aria-live="polite">
+          <div class="job-list" aria-hidden="true"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+          <span class="sr-only">Loading open roles…</span>
+        </div>
+        <div id="jobs" class="job-list" hidden></div>
+      </div>
+    </section>
+
+    <section class="why" aria-labelledby="why-heading">
+      <div class="wrap">
+        <div class="why-head">
+          <div>
+            <div class="kicker">Why TechMunda</div>
+            <h2 class="h2" id="why-heading">Do the best work of <span class="accent">your career</span>.</h2>
+          </div>
+          <p>You'll work directly on client products across AI, cloud, web and mobile — with real ownership, fast feedback and people who care about doing it well.</p>
+        </div>
+        <div class="perks">
+          <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><h3>Real products</h3><p>Ship work clients use, not internal demos.</p></div>
+          <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><h3>Remote-friendly</h3><p>Flexible hours, working from anywhere in India.</p></div>
+          <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg><h3>Senior mentorship</h3><p>Small team, quick reviews, room to grow.</p></div>
+          <div class="perk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v15H6a2 2 0 0 0-2 2zM8 7h6"/></svg><h3>Learning budget</h3><p>Courses and certifications, on us.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:4.5rem">
+      <div class="wrap">
+        <div class="cta-band">
+          <div>
+            <h2>Don't see your role?</h2>
+            <p>We're always happy to meet great people. Send your CV and what you'd love to work on.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:Techmunda21@gmail.com?subject=General%20application%20%E2%80%94%20TechMunda">Email your CV
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+    </section>
   </main>
+
   <div id="shell-footer"></div>
   <script src="/careers/shared.js"></script>
   <script>
@@ -64,65 +117,65 @@
     document.getElementById("shell-footer").innerHTML = TMCareers.footerHtml();
     TMCareers.bindNav();
 
+    const esc = TMCareers.escapeHtml;
     const statusEl = document.getElementById("status");
     const jobsEl = document.getElementById("jobs");
     const filters = document.getElementById("filters");
+    const resultsBar = document.getElementById("resultsBar");
+    const clearBtn = document.getElementById("clearFilters");
     let allJobs = [];
 
     function fillOptions(selectId, values) {
       const el = document.getElementById(selectId);
-      const current = el.value;
       const unique = [...new Set(values.filter(Boolean))].sort();
-      el.innerHTML = el.options[0].outerHTML + unique.map(v =>
-        `<option value="${TMCareers.escapeHtml(v)}">${TMCareers.escapeHtml(v)}</option>`
-      ).join("");
-      el.value = current;
+      el.innerHTML = el.options[0].outerHTML + unique.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join("");
+    }
+
+    function showMessage(cls, html) {
+      jobsEl.hidden = true;
+      statusEl.hidden = false;
+      statusEl.className = cls;
+      statusEl.innerHTML = html;
     }
 
     function render(jobs) {
+      document.getElementById("shown").textContent = jobs.length;
       if (!jobs.length) {
-        jobsEl.hidden = true;
-        statusEl.hidden = false;
-        statusEl.className = "empty-box";
-        statusEl.textContent = "No open roles match your filters right now. Check back soon — or send a general note via Contact.";
+        showMessage("empty-box", 'No roles match your filters. <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById(\'clearFilters\').click()" style="margin-left:.5rem">Clear filters</button>');
         return;
       }
       statusEl.hidden = true;
       jobsEl.hidden = false;
       jobsEl.innerHTML = jobs.map(job => `
         <a class="job-item" href="/careers/${encodeURIComponent(job.slug)}">
-          <h2>${TMCareers.escapeHtml(job.title)}</h2>
+          ${job.department ? `<span class="job-dept">${esc(job.department)}</span>` : ""}
+          <h2>${esc(job.title)}</h2>
+          <p>${esc(job.short_description || "View role details and apply.")}</p>
           <div class="job-meta">
-            ${job.location ? `<span class="meta-chip">${TMCareers.escapeHtml(job.location)}</span>` : ""}
-            <span class="meta-chip">${TMCareers.escapeHtml(TMCareers.formatLabel(job.work_mode))}</span>
-            <span class="meta-chip">${TMCareers.escapeHtml(TMCareers.formatLabel(job.employment_type))}</span>
-            ${job.department ? `<span class="meta-chip">${TMCareers.escapeHtml(job.department)}</span>` : ""}
+            ${job.location ? `<span class="meta-chip">${esc(job.location)}</span>` : ""}
+            <span class="meta-chip">${esc(TMCareers.formatLabel(job.work_mode))}</span>
+            <span class="meta-chip">${esc(TMCareers.formatLabel(job.employment_type))}</span>
           </div>
-          <p>${TMCareers.escapeHtml(job.short_description || "View role details and apply.")}</p>
-          ${job.application_deadline ? `<div class="job-deadline">Closes ${TMCareers.escapeHtml(new Date(job.application_deadline).toLocaleDateString())}</div>` : ""}
-        </a>
-      `).join("");
+          <div class="job-foot">
+            <span class="job-deadline">${job.application_deadline ? `Closes ${esc(new Date(job.application_deadline).toLocaleDateString())}` : "Open until filled"}</span>
+            <span class="job-go">View &amp; apply ${TMCareers.ARROW}</span>
+          </div>
+        </a>`).join("");
     }
 
     function applyFilters() {
       const fd = new FormData(filters);
       const q = String(fd.get("q") || "").toLowerCase().trim();
-      const department = fd.get("department");
-      const location = fd.get("location");
-      const work_mode = fd.get("work_mode");
-      const employment_type = fd.get("employment_type");
-      const filtered = allJobs.filter(job => {
-        if (department && job.department !== department) return false;
-        if (location && job.location !== location) return false;
-        if (work_mode && job.work_mode !== work_mode) return false;
-        if (employment_type && job.employment_type !== employment_type) return false;
+      const f = Object.fromEntries(["department", "location", "work_mode", "employment_type"].map(k => [k, fd.get(k)]));
+      clearBtn.hidden = !(q || Object.values(f).some(Boolean));
+      render(allJobs.filter(job => {
+        for (const [k, v] of Object.entries(f)) if (v && job[k] !== v) return false;
         if (q) {
           const hay = `${job.title} ${job.short_description || ""} ${job.department || ""} ${job.location || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
-      });
-      render(filtered);
+      }));
     }
 
     async function load() {
@@ -131,22 +184,25 @@
         if (!res.ok) throw new Error("load failed");
         const data = await res.json();
         allJobs = data.jobs || [];
+        document.getElementById("roleCount").textContent = allJobs.length;
+        document.getElementById("total").textContent = allJobs.length;
         fillOptions("department", allJobs.map(j => j.department));
         fillOptions("location", allJobs.map(j => j.location));
         if (!allJobs.length) {
-          statusEl.className = "empty-box";
-          statusEl.textContent = "We do not have any open positions at the moment. Follow TechMunda or check back later.";
+          showMessage("empty-box", "We don't have open positions right now — but we'd still love to hear from you. Email your CV to <a href=\"mailto:Techmunda21@gmail.com\" style=\"color:var(--lime)\">Techmunda21@gmail.com</a>.");
           return;
         }
+        resultsBar.hidden = false;
         applyFilters();
       } catch {
-        statusEl.className = "error-box";
-        statusEl.textContent = "Could not load open roles. Please refresh and try again.";
+        showMessage("error-box", "Could not load open roles. Please refresh and try again.");
       }
     }
 
     filters.addEventListener("input", applyFilters);
     filters.addEventListener("change", applyFilters);
+    filters.addEventListener("submit", e => e.preventDefault());
+    clearBtn.addEventListener("click", () => { filters.reset(); applyFilters(); });
     load();
   </script>
 </body>
