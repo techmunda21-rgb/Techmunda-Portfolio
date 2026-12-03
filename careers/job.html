@@ -6,77 +6,117 @@
   <title>Role — TechMunda Careers</title>
   <meta name="description" content="TechMunda open role details and application." />
   <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/logo.jpeg" />
+  <meta name="theme-color" content="#07080a" />
+  <link rel="icon" href="/assets/logo.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/careers/careers.css" />
 </head>
 <body>
   <div id="shell-nav"></div>
+
   <main id="main" class="page">
-    <div class="container">
+    <div class="wrap" id="statusWrap" style="padding-top:4rem;padding-bottom:6rem">
       <div id="status" class="state-box" role="status" aria-live="polite">Loading role…</div>
-      <div id="content" hidden>
-        <div id="closed" class="closed-banner" hidden role="status"></div>
-        <div class="job-hero">
-          <p class="section-label"><a href="/careers">Careers</a> / Role</p>
+    </div>
+
+    <div id="content" hidden>
+      <section class="hero role-hero">
+        <div class="wrap">
+          <nav class="crumbs" aria-label="Breadcrumb">
+            <a href="/careers">Careers</a>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg>
+            <span id="crumbDept">Role</span>
+          </nav>
+          <div id="closed" class="closed-banner" hidden role="status"></div>
           <h1 class="page-title" id="title"></h1>
+          <p class="lead" id="short" style="margin-top:1rem"></p>
           <div class="job-meta" id="meta"></div>
-          <p id="short" style="color:var(--gray);max-width:700px"></p>
+          <div class="role-actions" id="roleActions">
+            <a class="btn btn-primary" href="#apply">Apply now
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a class="btn btn-ghost" href="/careers">All roles</a>
+          </div>
         </div>
+      </section>
+
+      <div class="wrap">
         <div class="job-body">
-          <article class="prose" id="body"></article>
-          <aside class="apply-panel" aria-labelledby="apply-heading">
-            <h2 id="apply-heading">Apply</h2>
+          <article id="body"></article>
+
+          <aside class="apply-panel" id="apply" aria-labelledby="apply-heading">
             <div id="apply-closed" hidden>
-              <p style="color:var(--gray);font-size:.88rem">Applications are closed for this role.</p>
-              <a class="btn-secondary" href="/careers" style="margin-top:1rem">View other roles</a>
+              <h2>Applications closed</h2>
+              <p>This role is no longer accepting applications.</p>
+              <a class="btn btn-ghost" href="/careers" style="width:100%">View other roles</a>
             </div>
-            <form id="apply-form" novalidate>
-              <label class="field"><span>Full name *</span>
-                <input name="full_name" required autocomplete="name" aria-required="true" />
-              </label>
-              <label class="field"><span>Email *</span>
-                <input name="email" type="email" required autocomplete="email" aria-required="true" />
-              </label>
-              <div style="display:grid;grid-template-columns:.7fr 1.3fr;gap:.6rem">
-                <label class="field"><span>Country code *</span>
-                  <input name="phone_country_code" value="+91" required aria-required="true" />
+
+            <div id="apply-success" class="apply-success" hidden role="status">
+              <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+              <h3>Application sent!</h3>
+              <p id="success-text">Thanks for applying. Our team will review it and get back to you.</p>
+              <a class="btn btn-ghost" href="/careers" style="width:100%">See other roles</a>
+            </div>
+
+            <div id="apply-open">
+              <h2 id="apply-heading">Apply for this role</h2>
+              <p class="apply-intro">Takes about two minutes. Fields marked * are required.</p>
+              <form id="apply-form" novalidate>
+                <label class="field"><span>Full name *</span>
+                  <input name="full_name" required autocomplete="name" placeholder="Your full name" />
                 </label>
-                <label class="field"><span>Phone *</span>
-                  <input name="phone" type="tel" required autocomplete="tel-national" aria-required="true" />
+                <label class="field"><span>Email *</span>
+                  <input name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
                 </label>
-              </div>
-              <label class="field"><span>Current location *</span>
-                <input name="current_location" required aria-required="true" />
-              </label>
-              <label class="field"><span>Years of experience *</span>
-                <input name="years_experience" type="number" min="0" max="60" step="0.5" required aria-required="true" />
-              </label>
-              <label class="field"><span>Portfolio / LinkedIn (optional)</span>
-                <input name="portfolio_url" type="url" placeholder="https://" />
-              </label>
-              <label class="field"><span>Short note (optional)</span>
-                <textarea name="cover_note" rows="4" maxlength="4000"></textarea>
-              </label>
-              <label class="field"><span>CV (PDF or DOCX, max 4MB) *</span>
-                <input name="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-required="true" />
-              </label>
-              <div class="honeypot" aria-hidden="true">
-                <label>Company website<input name="company_website" tabindex="-1" autocomplete="off" /></label>
-              </div>
-              <label class="checkbox-field">
-                <input type="checkbox" name="consent" value="true" required />
-                <span>I consent to TechMunda processing my application data as described in the <a href="/privacy" style="color:var(--lime);text-decoration:underline">privacy information</a>.</span>
-              </label>
-              <button class="btn-primary" type="submit" id="submit-btn">Submit application</button>
-              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-            </form>
+                <div class="field-row">
+                  <label class="field"><span>Code *</span>
+                    <input name="phone_country_code" value="+91" required autocomplete="tel-country-code" />
+                  </label>
+                  <label class="field"><span>Phone *</span>
+                    <input name="phone" type="tel" required autocomplete="tel-national" placeholder="98765 43210" />
+                  </label>
+                </div>
+                <div class="field-row stack-sm" style="grid-template-columns:1.3fr .7fr">
+                  <label class="field"><span>Current location *</span>
+                    <input name="current_location" required autocomplete="address-level2" placeholder="City" />
+                  </label>
+                  <label class="field"><span>Experience (yrs) *</span>
+                    <input name="years_experience" type="number" min="0" max="60" step="0.5" required placeholder="0" />
+                  </label>
+                </div>
+                <label class="field"><span>Portfolio / LinkedIn</span>
+                  <input name="portfolio_url" type="url" placeholder="https://" />
+                </label>
+                <label class="field"><span>Why you? (optional)</span>
+                  <textarea name="cover_note" rows="4" maxlength="4000" placeholder="A few lines about you and what you'd like to work on"></textarea>
+                </label>
+                <div class="field"><span>CV *</span>
+                  <label class="file-drop">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 17v-6M9.5 13.5 12 11l2.5 2.5"/></svg>
+                    <span class="file-text" id="file-text"><b>Upload your CV</b><br>PDF or DOCX, up to 4 MB</span>
+                    <input name="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-label="Upload CV (PDF or DOCX, up to 4 MB)" />
+                  </label>
+                </div>
+                <div class="honeypot" aria-hidden="true">
+                  <label>Company website<input name="company_website" tabindex="-1" autocomplete="off" /></label>
+                </div>
+                <label class="checkbox-field">
+                  <input type="checkbox" name="consent" value="true" required />
+                  <span>I agree to TechMunda processing my application as described in the <a href="/privacy">privacy policy</a>. *</span>
+                </label>
+                <button class="btn btn-primary" type="submit" id="submit-btn">Submit application
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              </form>
+            </div>
           </aside>
         </div>
       </div>
     </div>
   </main>
+
   <div id="shell-footer"></div>
   <script src="/careers/shared.js"></script>
   <script>
@@ -84,13 +124,18 @@
     document.getElementById("shell-footer").innerHTML = TMCareers.footerHtml();
     TMCareers.bindNav();
 
+    const esc = TMCareers.escapeHtml;
+    const MAX_CV = 4 * 1024 * 1024;
     const slug = decodeURIComponent(location.pathname.replace(/^\/careers\/?/, "").replace(/\/$/, ""));
     const statusEl = document.getElementById("status");
-    const content = document.getElementById("content");
     let submitting = false;
 
+    function fail(msg) {
+      statusEl.className = "error-box";
+      statusEl.innerHTML = `${esc(msg)}<br><a class="btn btn-ghost btn-sm" href="/careers" style="margin-top:1rem">See all roles</a>`;
+    }
+
     function setJobPostingJsonLd(job) {
-      if (!job || !job.is_open) return;
       const data = {
         "@context": "https://schema.org",
         "@type": "JobPosting",
@@ -99,42 +144,29 @@
         datePosted: job.published_at || undefined,
         validThrough: job.application_deadline || undefined,
         employmentType: String(job.employment_type || "").toUpperCase(),
-        hiringOrganization: {
-          "@type": "Organization",
-          name: "TechMunda",
-          sameAs: location.origin
-        },
-        jobLocation: {
-          "@type": "Place",
-          address: job.location || "Remote"
-        },
-        url: location.href
+        hiringOrganization: { "@type": "Organization", name: "TechMunda", sameAs: location.origin },
+        jobLocation: { "@type": "Place", address: job.location || "India" },
+        url: location.href,
       };
       if (job.work_mode === "remote") {
         data.jobLocationType = "TELECOMMUTE";
+        data.applicantLocationRequirements = { "@type": "Country", name: "India" };
       }
-      const script = document.createElement("script");
-      script.type = "application/ld+json";
-      script.textContent = JSON.stringify(data);
-      document.head.appendChild(script);
+      const s = document.createElement("script");
+      s.type = "application/ld+json";
+      s.textContent = JSON.stringify(data);
+      document.head.appendChild(s);
     }
 
     async function load() {
-      if (!slug) {
-        statusEl.className = "error-box";
-        statusEl.textContent = "Invalid job URL.";
-        return;
-      }
+      if (!slug) return fail("This job link is invalid.");
       try {
         const res = await fetch(`/api/careers/jobs/${encodeURIComponent(slug)}`);
-        const data = await res.json();
-        if (res.status === 404) {
-          statusEl.className = "error-box";
-          statusEl.textContent = "This role could not be found.";
-          return;
-        }
+        const data = await res.json().catch(() => ({}));
+        if (res.status === 404) return fail("This role could not be found. It may have been filled.");
         if (!res.ok) throw new Error("fail");
         const job = data.job;
+
         document.title = `${job.title} — TechMunda Careers`;
         document.querySelector('meta[name="description"]').setAttribute("content", job.short_description || job.title);
         const link = document.createElement("link");
@@ -142,95 +174,102 @@
         link.href = `/careers/${job.slug}`;
         document.head.appendChild(link);
 
+        document.getElementById("crumbDept").textContent = job.department || "Role";
         document.getElementById("title").textContent = job.title;
         document.getElementById("short").textContent = job.short_description || "";
         document.getElementById("meta").innerHTML = [
-          job.location && `<span class="meta-chip">${TMCareers.escapeHtml(job.location)}</span>`,
-          `<span class="meta-chip">${TMCareers.escapeHtml(TMCareers.formatLabel(job.work_mode))}</span>`,
-          `<span class="meta-chip">${TMCareers.escapeHtml(TMCareers.formatLabel(job.employment_type))}</span>`,
-          job.department && `<span class="meta-chip">${TMCareers.escapeHtml(job.department)}</span>`,
-          job.show_salary && job.salary_display && `<span class="meta-chip">${TMCareers.escapeHtml(job.salary_display)}</span>`,
-          job.application_deadline && `<span class="meta-chip">Closes ${TMCareers.escapeHtml(new Date(job.application_deadline).toLocaleDateString())}</span>`
+          job.department && `<span class="meta-chip lime">${esc(job.department)}</span>`,
+          job.location && `<span class="meta-chip">${esc(job.location)}</span>`,
+          `<span class="meta-chip">${esc(TMCareers.formatLabel(job.work_mode))}</span>`,
+          `<span class="meta-chip">${esc(TMCareers.formatLabel(job.employment_type))}</span>`,
+          job.show_salary && job.salary_display && `<span class="meta-chip">${esc(job.salary_display)}</span>`,
+          job.application_deadline && `<span class="meta-chip">Closes ${esc(new Date(job.application_deadline).toLocaleDateString())}</span>`,
         ].filter(Boolean).join("");
 
         const sections = [];
-        if (job.description) sections.push(`<h3>About the role</h3>${TMCareers.escapeHtml(job.description)}`);
-        if (job.requirements) sections.push(`<h3>Requirements</h3>${TMCareers.escapeHtml(job.requirements)}`);
-        if (job.benefits) sections.push(`<h3>Benefits</h3>${TMCareers.escapeHtml(job.benefits)}`);
-        document.getElementById("body").innerHTML = sections.join("") || "<p>Details coming soon.</p>";
+        if (job.description) sections.push(`<section class="role-section"><h2>About the role</h2>${TMCareers.linesToHtml(job.description)}</section>`);
+        if (job.requirements) sections.push(`<section class="role-section"><h2>What you'll bring</h2>${TMCareers.linesToHtml(job.requirements)}</section>`);
+        if (job.benefits) sections.push(`<section class="role-section"><h2>What you'll get</h2>${TMCareers.linesToHtml(job.benefits)}</section>`);
+        sections.push(`<section class="role-section"><h2>How hiring works</h2><ol class="process">
+          <li><span><b>Apply</b> — send the form with your CV.</span></li>
+          <li><span><b>Review</b> — our team reads every application.</span></li>
+          <li><span><b>Conversation</b> — an intro call and a practical, role-focused discussion.</span></li>
+          <li><span><b>Offer</b> — we share the details and welcome you aboard.</span></li>
+        </ol></section>`);
+        document.getElementById("body").innerHTML = sections.join("");
 
         if (data.closed || !job.is_open) {
-          document.getElementById("closed").hidden = false;
-          document.getElementById("closed").textContent = data.message || "This position is closed and is no longer accepting applications.";
-          document.getElementById("apply-form").hidden = true;
+          const banner = document.getElementById("closed");
+          banner.hidden = false;
+          banner.textContent = data.message || "This position is closed and is no longer accepting applications.";
+          document.getElementById("apply-open").hidden = true;
           document.getElementById("apply-closed").hidden = false;
+          document.querySelector('#roleActions .btn-primary').hidden = true;
         } else {
           setJobPostingJsonLd(job);
         }
 
-        statusEl.hidden = true;
-        content.hidden = false;
+        document.getElementById("statusWrap").hidden = true;
+        document.getElementById("content").hidden = false;
       } catch {
-        statusEl.className = "error-box";
-        statusEl.textContent = "Could not load this role. Please try again.";
+        fail("Could not load this role. Please try again.");
       }
     }
 
-    document.getElementById("apply-form").addEventListener("submit", async (e) => {
+    const form = document.getElementById("apply-form");
+    const fileInput = form.cv;
+    const fileText = document.getElementById("file-text");
+    fileInput.addEventListener("change", () => {
+      const f = fileInput.files?.[0];
+      fileText.innerHTML = f
+        ? `<b>${esc(f.name)}</b><br>${(f.size / 1024 / 1024).toFixed(2)} MB · click to change`
+        : "<b>Upload your CV</b><br>PDF or DOCX, up to 4 MB";
+    });
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (submitting) return;
-      const form = e.target;
       const status = document.getElementById("form-status");
       const btn = document.getElementById("submit-btn");
       status.className = "form-status";
       status.textContent = "";
+      const error = (msg, el) => {
+        status.className = "form-status error";
+        status.textContent = msg;
+        el?.focus();
+      };
 
-      if (!form.consent.checked) {
-        status.className = "form-status error";
-        status.textContent = "Please accept the privacy consent to continue.";
-        return;
-      }
-      if (!form.cv.files?.[0]) {
-        status.className = "form-status error";
-        status.textContent = "Please attach your CV as PDF or DOCX.";
-        return;
-      }
+      const invalid = [...form.querySelectorAll("input[required]:not([type=file]):not([type=checkbox])")].find(i => !i.checkValidity());
+      if (invalid) return error("Please fill in all required fields correctly.", invalid);
+      const cv = fileInput.files?.[0];
+      if (!cv) return error("Please attach your CV (PDF or DOCX).", fileInput);
+      if (!/\.(pdf|docx)$/i.test(cv.name)) return error("Your CV must be a PDF or DOCX file.", fileInput);
+      if (cv.size > MAX_CV) return error("Your CV is larger than 4 MB. Please upload a smaller file.", fileInput);
+      if (!form.consent.checked) return error("Please accept the privacy policy to continue.", form.consent);
 
       submitting = true;
       btn.disabled = true;
-      status.textContent = "Submitting your application…";
-
+      status.textContent = "Sending your application…";
       const fd = new FormData(form);
       fd.set("consent", "true");
 
       try {
-        const res = await fetch(`/api/careers/jobs/${encodeURIComponent(slug)}/apply`, {
-          method: "POST",
-          body: fd
-        });
+        const res = await fetch(`/api/careers/jobs/${encodeURIComponent(slug)}/apply`, { method: "POST", body: fd });
         const data = await res.json().catch(() => ({}));
         if (!res.ok) {
-          status.className = "form-status error";
-          status.textContent = data.error || "Submission failed.";
+          error(res.status === 413 ? "Your CV is too large. Please upload a file under 4 MB." : (data.error || "Submission failed. Please try again."));
           submitting = false;
           btn.disabled = false;
           return;
         }
-        status.className = "form-status success";
-        let msg = "Application received. Thank you.";
-        if (data.email?.candidateConfirmation === "pending_setup") {
-          msg += " Email confirmation is pending setup — your application was still saved.";
-        } else if (data.email?.candidateConfirmation === "sent") {
-          msg += " A confirmation email is on its way.";
+        if (data.email?.candidateConfirmation === "sent") {
+          document.getElementById("success-text").textContent = "Thanks for applying. We've emailed you a confirmation, and our team will get back to you.";
         }
-        status.textContent = msg;
-        form.reset();
-        form.phone_country_code.value = "+91";
-        btn.disabled = true;
-        btn.textContent = "Submitted";
+        document.getElementById("apply-open").hidden = true;
+        document.getElementById("apply-success").hidden = false;
+        document.getElementById("apply").scrollIntoView({ behavior: "smooth", block: "start" });
       } catch {
-        status.className = "form-status error";
-        status.textContent = "Network error. Please try again.";
+        error("Network error. Please check your connection and try again.");
         submitting = false;
         btn.disabled = false;
       }

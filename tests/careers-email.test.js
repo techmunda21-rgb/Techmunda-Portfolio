@@ -79,3 +79,27 @@ test("applying emails the hiring inbox every detail with the CV attached", async
   const candidate = sent.find((m) => m.to === "asha@example.com");
   assert.ok(candidate, "candidate confirmation was sent");
 });
+
+test("a homepage contact message is emailed to the inbox with Reply-To", async () => {
+  await db.ready;
+  sent.length = 0;
+  const res = await request(app).post("/api/inquiries").send({
+    name: "Ravi Shah",
+    email: "ravi@example.com",
+    phone: "+91 90000 00000",
+    company: "Shah Exports",
+    service: "Logistics & Import-Export CRM",
+    message: "We need a CRM for <shipments>.",
+  });
+  assert.equal(res.status, 201, JSON.stringify(res.body));
+  assert.equal(res.body.emailed, true);
+
+  const mail = sent.find((m) => m.to === "hiring-inbox@test.local");
+  assert.ok(mail, "inquiry email was sent");
+  assert.equal(mail.replyTo, "ravi@example.com");
+  assert.match(mail.subject, /Logistics & Import-Export CRM — Ravi Shah/);
+  for (const v of ["Ravi Shah", "ravi@example.com", "+91 90000 00000", "Shah Exports", "We need a CRM"]) {
+    assert.ok(mail.text.includes(v), `text includes ${v}`);
+  }
+  assert.ok(mail.html.includes("&lt;shipments&gt;"), "html is escaped");
+});

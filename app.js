@@ -5,6 +5,7 @@ const cookieParser = require("cookie-parser");
 const { addInquiry, listInquiries, ready } = require("./db");
 const { ensureUploadDir } = require("./lib/storage");
 const { requireAdmin } = require("./lib/auth");
+const { isEmailConfigured, notifyNewInquiry } = require("./lib/email");
 const careersRoutes = require("./routes/careers");
 const authRoutes = require("./routes/auth");
 const adminRoutes = require("./routes/admin");
@@ -86,15 +87,26 @@ function createApp({ serveStatic = true } = {}) {
         preferredTime,
         description,
       },
-      (err, result) => {
-        if (err) {
-          console.error("Error saving inquiry");
+      async (err, result) => {
+        if (err) console.error("Error saving inquiry");
+
+        // Email is the durable record on serverless hosts, so send it even if
+        // the (temporary) database save failed, and finish before responding.
+        let emailed = false;
+        if (isEmailConfigured()) {
+          const sent = await notifyNewInquiry({ name, email, phone, company, service, project, message, description });
+          emailed = sent.ok;
+          if (!sent.ok) console.error("Inquiry notification email failed:", sent.reason);
+        }
+
+        if (err && !emailed) {
           return res.status(500).json({ error: "Failed to save inquiry." });
         }
         return res.status(201).json({
-          message: "Inquiry saved successfully.",
-          id: result.id,
-          created_at: result.created_at,
+          message: "Inquiry received.",
+          id: result?.id,
+          created_at: result?.created_at,
+          emailed,
         });
       }
     );
