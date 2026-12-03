@@ -72,7 +72,7 @@
             <li><a href="mailto:Techmunda21@gmail.com">Email</a></li>
             <li><a href="tel:+917976701222">Call us</a></li>
             <li><a href="https://www.instagram.com/techmunda.in/" target="_blank" rel="noreferrer">Instagram</a></li>
-            <li><a href="https://www.linkedin.com/in/techmunda21/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+            <li><a href="https://www.linkedin.com/company/techmunda/" target="_blank" rel="noreferrer">LinkedIn</a></li>
           </ul></div>
         </div>
         <div class="footer-bottom">
