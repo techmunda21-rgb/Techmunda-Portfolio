@@ -68,7 +68,7 @@ function createApp({ serveStatic = true } = {}) {
     const body = req.body || {};
 
     // Bots get an ordinary success reply, but nothing is saved or emailed.
-    const bot = botReason({ honeypot: body.website, formStarted: body.form_started });
+    const bot = botReason({ honeypot: body.website, formElapsed: body.form_elapsed });
     if (bot) {
       console.warn("Contact form spam dropped:", bot);
       return res.status(201).json({ message: "Inquiry received.", emailed: false });
