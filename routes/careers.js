@@ -108,7 +108,7 @@ router.post("/jobs/:slug/apply", applyLimiter, (req, res) => {
       // Bots get an ordinary success reply, but nothing is saved or emailed.
       const bot = botReason({
         honeypot: req.body?.company_website,
-        formStarted: req.body?.form_started,
+        formElapsed: req.body?.form_elapsed,
       });
       if (bot) {
         deleteCvFile(storedName);

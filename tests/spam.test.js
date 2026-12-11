@@ -34,7 +34,7 @@ const app = createApp({ serveStatic: false });
 // Each test uses its own visitor address so the per-visitor limit stays separate.
 let ipCounter = 10;
 const nextIp = () => `203.0.113.${ipCounter++}`;
-const slowStart = () => String(Date.now() - 20_000);
+const slowStart = () => "20000";
 
 function countInquiries() {
   return new Promise((resolve, reject) =>
@@ -47,7 +47,7 @@ function contact(ip, fields) {
     name: "Real Person",
     email: "person@example.com",
     message: "We would like a quote for a website.",
-    form_started: slowStart(),
+    form_elapsed: slowStart(),
     ...fields,
   });
 }
@@ -56,9 +56,11 @@ test("spam rules: trap field, speed and links", () => {
   const now = 1_000_000;
   assert.equal(botReason({ honeypot: "http://spam.example" }, now), "honeypot");
   assert.equal(botReason({ honeypot: "   " }, now), null);
-  assert.equal(botReason({ formStarted: String(now - 500) }, now), "too_fast");
-  assert.equal(botReason({ formStarted: "not-a-number" }, now), "too_fast");
-  assert.equal(botReason({ formStarted: String(now - MIN_FILL_MS - 1) }, now), null);
+  assert.equal(botReason({ formElapsed: "500" }), "too_fast");
+  assert.equal(botReason({ formElapsed: "-5" }), "too_fast");
+  assert.equal(botReason({ formElapsed: "not-a-number" }), "too_fast");
+  assert.equal(botReason({ formElapsed: String(MIN_FILL_MS) }), null);
+  assert.equal(botReason({ formElapsed: String(10 * 60 * 1000) }), null, "slow typists are fine");
   assert.equal(botReason({}, now), null, "old cached pages without the field still work");
   assert.equal(linkError(["see https://a.example and www.b.example"]), null);
   assert.match(linkError(["http://1.x http://2.x http://3.x", "www.4.x"]), /at most 3 links/);
@@ -82,7 +84,7 @@ test("bots get a normal reply, but nothing is saved or emailed", async () => {
 
   const trapped = await contact(nextIp(), { website: "https://cheap-pills.example" });
   assert.equal(trapped.status, 201);
-  const fast = await contact(nextIp(), { form_started: String(Date.now()) });
+  const fast = await contact(nextIp(), { form_elapsed: "800" });
   assert.equal(fast.status, 201);
 
   assert.equal(await countInquiries(), before, "nothing saved");
@@ -151,9 +153,9 @@ test("bot job applications are dropped quietly and their CV is deleted", async (
   const filesBefore = fs.existsSync(cvDir) ? fs.readdirSync(cvDir).length : 0;
   const appsBefore = (await db.listApplications({})).length;
 
-  const trapped = await apply(nextIp(), { company_website: "https://spam.example", form_started: slowStart() });
+  const trapped = await apply(nextIp(), { company_website: "https://spam.example", form_elapsed: slowStart() });
   assert.equal(trapped.status, 201);
-  const fast = await apply(nextIp(), { form_started: String(Date.now()) });
+  const fast = await apply(nextIp(), { form_elapsed: "800" });
   assert.equal(fast.status, 201);
 
   assert.equal((await db.listApplications({})).length, appsBefore, "nothing saved");
@@ -162,7 +164,7 @@ test("bot job applications are dropped quietly and their CV is deleted", async (
   assert.equal(filesAfter, filesBefore, "uploaded CVs removed");
 
   const links = await apply(nextIp(), {
-    form_started: slowStart(),
+    form_elapsed: slowStart(),
     cover_note: "http://a.x http://b.x http://c.x http://d.x",
   });
   assert.equal(links.status, 400);
@@ -172,7 +174,7 @@ test("bot job applications are dropped quietly and their CV is deleted", async (
 test("a real job application still goes through", async () => {
   await db.ready;
   sent.length = 0;
-  const res = await apply(nextIp(), { form_started: slowStart() });
+  const res = await apply(nextIp(), { form_elapsed: slowStart() });
   assert.equal(res.status, 201, JSON.stringify(res.body));
   assert.ok(res.body.id, "application saved");
   assert.ok(sent.some((m) => m.to === "inbox@test.local"), "hiring email sent");

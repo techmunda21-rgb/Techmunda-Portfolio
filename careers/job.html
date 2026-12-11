@@ -254,6 +254,8 @@
       status.textContent = "Sending your application…";
       const fd = new FormData(form);
       fd.set("consent", "true");
+      fd.set("form_elapsed", String(Date.now() - Number(form.elements.form_started.value)));
+      fd.delete("form_started");
 
       try {
         const res = await fetch(`/api/careers/jobs/${encodeURIComponent(slug)}/apply`, { method: "POST", body: fd });

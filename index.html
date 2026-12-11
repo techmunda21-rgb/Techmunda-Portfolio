@@ -978,6 +978,8 @@ setTimeout(() => {
       return;
     }
     const data = Object.fromEntries(new FormData(form).entries());
+    data.form_elapsed = String(Date.now() - Number(started.value));
+    delete data.form_started;
     submit.disabled = true;
     status.textContent = 'Sending…';
     try {
