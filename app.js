@@ -6,6 +6,37 @@ const { addInquiry, listInquiries, ready } = require("./db");
 const { ensureUploadDir } = require("./lib/storage");
 const { requireAdmin } = require("./lib/auth");
 const { isEmailConfigured, notifyNewInquiry } = require("./lib/email");
+const config = require("./lib/config");
+const { rateLimit, getClientIp } = require("./lib/rateLimit");
+const { botReason, linkError } = require("./lib/spam");
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Longest value each contact field may hold.
+const INQUIRY_LIMITS = {
+  name: 120, email: 200, phone: 40, company: 160, service: 120, project: 160,
+  type: 60, projectType: 120, budget: 120, timeline: 120, topic: 160,
+  preferredTime: 120, message: 5000, description: 5000,
+};
+
+const contactLimiter = rateLimit({
+  windowMs: config.RATE_LIMIT_WINDOW_MS,
+  max: config.RATE_LIMIT_MAX_CONTACT,
+  keyFn: (req) => `contact:${getClientIp(req)}`,
+});
+
+function inquiryFieldError(body) {
+  for (const [field, max] of Object.entries(INQUIRY_LIMITS)) {
+    const value = body[field];
+    if (value == null || value === "") continue;
+    if (typeof value !== "string") return "Please check the form and try again.";
+    if (value.length > max) return `Your ${field === "message" || field === "description" ? "message" : field} is too long.`;
+  }
+  if (/[\r\n]/.test(body.name) || /[\r\n]/.test(body.email)) {
+    return "Please check your name and email.";
+  }
+  if (!EMAIL_RE.test(String(body.email).trim())) return "Please enter a valid email address.";
+  return null;
+}
 const careersRoutes = require("./routes/careers");
 const authRoutes = require("./routes/auth");
 const adminRoutes = require("./routes/admin");
@@ -33,7 +64,16 @@ function createApp({ serveStatic = true } = {}) {
     }
   });
 
-  app.post("/api/inquiries", (req, res) => {
+  app.post("/api/inquiries", contactLimiter, (req, res) => {
+    const body = req.body || {};
+
+    // Bots get an ordinary success reply, but nothing is saved or emailed.
+    const bot = botReason({ honeypot: body.website, formStarted: body.form_started });
+    if (bot) {
+      console.warn("Contact form spam dropped:", bot);
+      return res.status(201).json({ message: "Inquiry received.", emailed: false });
+    }
+
     const {
       name,
       email,
@@ -49,10 +89,14 @@ function createApp({ serveStatic = true } = {}) {
       topic,
       preferredTime,
       description,
-    } = req.body || {};
+    } = body;
 
     if (!name || !email) {
       return res.status(400).json({ error: "Name and email are required." });
+    }
+    const fieldErr = inquiryFieldError(body) || linkError([message, description, project, company]);
+    if (fieldErr) {
+      return res.status(400).json({ error: fieldErr });
     }
     if (!type && !project && !description && !message) {
       return res.status(400).json({

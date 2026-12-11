@@ -99,6 +99,7 @@
                     <input name="cv" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required aria-label="Upload CV (PDF or DOCX, up to 4 MB)" />
                   </label>
                 </div>
+                <input type="hidden" name="form_started" />
                 <div class="honeypot" aria-hidden="true">
                   <label>Company website<input name="company_website" tabindex="-1" autocomplete="off" /></label>
                 </div>
@@ -217,6 +218,7 @@
     }
 
     const form = document.getElementById("apply-form");
+    form.elements.form_started.value = Date.now();
     const fileInput = form.cv;
     const fileText = document.getElementById("file-text");
     fileInput.addEventListener("change", () => {

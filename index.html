@@ -36,6 +36,7 @@
   ::selection{background:var(--lime);color:var(--lime-ink)}
   :focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:4px}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
   .skip{position:absolute;left:16px;top:-60px;z-index:300;background:var(--lime);color:var(--lime-ink);padding:.6rem 1rem;border-radius:var(--r-sm);font-weight:600}
   .skip:focus{top:12px}
 
@@ -656,6 +657,8 @@
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
             <small>By sending, you agree to our <a href="/privacy">privacy policy</a>.</small>
           </div>
+          <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          <input type="hidden" name="form_started" />
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -963,6 +966,8 @@ setTimeout(() => {
   const form = document.getElementById('contactForm');
   const status = document.getElementById('formStatus');
   const submit = document.getElementById('formSubmit');
+  const started = form.elements.form_started;
+  started.value = Date.now();
   form.addEventListener('submit', async e => {
     e.preventDefault();
     status.className = 'form-status';
@@ -982,10 +987,19 @@ setTimeout(() => {
         body: JSON.stringify(data)
       });
       const body = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(body.error || 'Request failed');
+      if (!res.ok) {
+        // Show the server's reason (too many links, too many messages) when it gives one.
+        if (res.status === 400 || res.status === 429) {
+          status.textContent = body.error || 'Please check the form and try again.';
+          status.classList.add('err');
+          return;
+        }
+        throw new Error(body.error || 'Request failed');
+      }
       status.textContent = "Thanks! Your message is in — we'll reply within 24 hours.";
       status.classList.add('ok');
       form.reset();
+      started.value = Date.now();
     } catch (err) {
       status.innerHTML = 'Something went wrong sending your message. Please email <a href="mailto:Techmunda21@gmail.com" style="text-decoration:underline">Techmunda21@gmail.com</a> instead.';
       status.classList.add('err');
