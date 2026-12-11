@@ -3,6 +3,7 @@ const express = require("express");
 const config = require("../lib/config");
 const { rateLimit, getClientIp } = require("../lib/rateLimit");
 const { validateApplicationPayload } = require("../lib/validate");
+const { botReason, linkError } = require("../lib/spam");
 const {
   uploadCv,
   sanitizeFilename,
@@ -103,6 +104,26 @@ router.post("/jobs/:slug/apply", applyLimiter, (req, res) => {
       if (uploadErr) {
         return res.status(400).json({ error: uploadErr.message || "Invalid CV upload." });
       }
+
+      // Bots get an ordinary success reply, but nothing is saved or emailed.
+      const bot = botReason({
+        honeypot: req.body?.company_website,
+        formStarted: req.body?.form_started,
+      });
+      if (bot) {
+        deleteCvFile(storedName);
+        console.warn("Job application spam dropped:", bot);
+        return res.status(201).json({
+          message: "Application submitted successfully.",
+          email: { configured: isEmailConfigured() },
+        });
+      }
+      const linkErr = linkError([req.body?.cover_note]);
+      if (linkErr) {
+        deleteCvFile(storedName);
+        return res.status(400).json({ error: linkErr });
+      }
+
       if (!req.file) {
         return res.status(400).json({ error: "CV upload is required (PDF or DOCX)." });
       }
