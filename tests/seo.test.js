@@ -70,3 +70,29 @@ test("public pages share with a full-address preview image and a canonical link"
   }
   assert.ok(fs.existsSync(path.join(root, "assets/logo.jpeg")), "preview image exists");
 });
+
+test("homepage describes the company for search engines and AI assistants", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+  assert.equal(blocks.length, 1, "one company details block");
+  const data = JSON.parse(blocks[0][1]); // must be valid JSON
+  const byType = Object.fromEntries(data["@graph"].map((n) => [n["@type"], n]));
+
+  const org = byType.Organization;
+  assert.equal(org.name, "TechMunda");
+  assert.equal(org.url, `${SITE}/`);
+  assert.equal(org.logo.url, `${SITE}/assets/logo.jpeg`);
+  assert.ok(org.sameAs.includes("https://www.linkedin.com/company/techmunda/"));
+  assert.ok(org.sameAs.includes("https://www.instagram.com/techmunda.in/"));
+  for (const url of org.sameAs) assert.match(url, /^https:\/\//);
+
+  // The founder and website point back at the same company.
+  assert.equal(org.founder["@id"], byType.Person["@id"]);
+  assert.equal(byType.Person.worksFor["@id"], org["@id"]);
+  assert.equal(byType.WebSite.publisher["@id"], org["@id"]);
+
+  // Matches the visible page, so search engines trust it.
+  const meta = html.match(/<meta name="description" content="([^"]+)"/)[1];
+  assert.ok(meta.length > 0);
+  assert.ok(html.includes("Keshav Purohit"));
+});
