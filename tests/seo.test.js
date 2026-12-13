@@ -84,6 +84,7 @@ test("homepage describes the company for search engines and AI assistants", () =
   assert.equal(org.logo.url, `${SITE}/assets/logo.jpeg`);
   assert.ok(org.sameAs.includes("https://www.linkedin.com/company/techmunda/"));
   assert.ok(org.sameAs.includes("https://www.instagram.com/techmunda.in/"));
+  assert.ok(org.sameAs.includes("https://www.crunchbase.com/organization/techmunda"));
   for (const url of org.sameAs) assert.match(url, /^https:\/\//);
 
   // The founder and website point back at the same company.
