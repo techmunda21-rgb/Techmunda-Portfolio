@@ -9,6 +9,8 @@ const { isEmailConfigured, notifyNewInquiry } = require("./lib/email");
 const config = require("./lib/config");
 const { rateLimit, getClientIp } = require("./lib/rateLimit");
 const { botReason, linkError } = require("./lib/spam");
+const { buildSitemap, buildRobots } = require("./lib/seo");
+const db = require("./db");
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // Longest value each contact field may hold.
@@ -171,6 +173,26 @@ function createApp({ serveStatic = true } = {}) {
   app.use("/api/auth", authRoutes);
   app.use("/api/admin", adminRoutes);
 
+  // Unknown API addresses answer in JSON, not with Express's HTML page.
+  app.use("/api", (_req, res) => {
+    res.status(404).json({ error: "Not found." });
+  });
+
+  // For search engines. Served by this app on Vercel too (see vercel.json).
+  app.get("/robots.txt", (_req, res) => {
+    res.type("text/plain").set("Cache-Control", "public, max-age=3600").send(buildRobots());
+  });
+  app.get("/sitemap.xml", async (_req, res) => {
+    let jobs = [];
+    try {
+      await db.ready;
+      jobs = (await db.listPublishedJobs()).filter((j) => db.isJobOpen(j));
+    } catch {
+      console.error("sitemap: could not load jobs");
+    }
+    res.type("application/xml").set("Cache-Control", "public, max-age=3600").send(buildSitemap(jobs));
+  });
+
   // Never serve private CV uploads as static files
   app.use("/uploads", (_req, res) => {
     res.status(404).json({ error: "Not found." });
@@ -211,6 +233,12 @@ function createApp({ serveStatic = true } = {}) {
     app.get(["/", ...publicFiles.map((f) => `/${f}`)], (req, res) => {
       const file = req.path === "/" ? "index.html" : req.path.slice(1);
       res.sendFile(path.join(root, file));
+    });
+
+    // Anything else gets the site's own "page not found" page.
+    // (On Vercel, 404.html at the project root does the same job.)
+    app.use((_req, res) => {
+      res.status(404).sendFile(path.join(root, "404.html"));
     });
   }
 

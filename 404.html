@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page not found — TechMunda</title>
+  <meta name="description" content="This page doesn't exist. Head back to TechMunda's homepage, services or open roles." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#07080a" />
+  <link rel="icon" href="/assets/logo.jpeg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/careers/careers.css" />
+  <style>
+    .nf { text-align: center; padding-top: clamp(3rem, 10vw, 7rem); padding-bottom: clamp(3rem, 10vw, 7rem); }
+    .nf-code { font-family: "JetBrains Mono", monospace; font-size: clamp(4rem, 18vw, 8rem); line-height: 1; margin: 0 0 1rem; opacity: .9; }
+    .nf p { max-width: 34rem; margin: 0 auto 2rem; }
+    .nf-links { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <div id="shell-nav"></div>
+  <main id="main" class="page">
+    <div class="container nf">
+      <p class="nf-code" aria-hidden="true">404</p>
+      <h1 class="page-title">This page took a wrong turn</h1>
+      <p>The page you're looking for doesn't exist or has moved. Try one of these instead.</p>
+      <div class="nf-links">
+        <a class="btn btn-primary" href="/">Go to homepage</a>
+        <a class="btn btn-ghost" href="/#services">Our services</a>
+        <a class="btn btn-ghost" href="/careers">Open roles</a>
+        <a class="btn btn-ghost" href="/#contact">Contact us</a>
+      </div>
+    </div>
+  </main>
+  <div id="shell-footer"></div>
+  <script src="/careers/shared.js"></script>
+  <script>
+    document.getElementById("shell-nav").innerHTML = TMCareers.navHtml("");
+    document.getElementById("shell-footer").innerHTML = TMCareers.footerHtml();
+    TMCareers.bindNav();
+  </script>
+</body>
+</html>

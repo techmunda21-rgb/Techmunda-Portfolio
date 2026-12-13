@@ -8,6 +8,8 @@
   },
   "rewrites": [
     { "source": "/api/:path*", "destination": "/api/index.js" },
+    { "source": "/robots.txt", "destination": "/api/index.js" },
+    { "source": "/sitemap.xml", "destination": "/api/index.js" },
     { "source": "/careers", "destination": "/careers/index.html" },
     { "source": "/careers/:slug", "destination": "/careers/job.html" },
     { "source": "/privacy", "destination": "/privacy.html" },
