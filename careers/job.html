@@ -6,7 +6,15 @@
   <title>Role — TechMunda Careers</title>
   <meta name="description" content="TechMunda open role details and application." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="/assets/logo.jpeg" />
+  <meta property="og:title" content="Open role — TechMunda Careers" />
+  <meta property="og:description" content="Join TechMunda. See the role details and apply in about two minutes." />
+  <meta property="og:site_name" content="TechMunda" />
+  <meta property="og:image" content="https://www.techmunda.co.in/assets/logo.jpeg" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="1280" />
+  <meta property="og:image:alt" content="TechMunda logo" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:image" content="https://www.techmunda.co.in/assets/logo.jpeg" />
   <meta name="theme-color" content="#07080a" />
   <link rel="icon" href="/assets/logo.jpeg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -164,7 +172,14 @@
       try {
         const res = await fetch(`/api/careers/jobs/${encodeURIComponent(slug)}`);
         const data = await res.json().catch(() => ({}));
-        if (res.status === 404) return fail("This role could not be found. It may have been filled.");
+        if (res.status === 404) {
+          // Keep removed roles out of Google.
+          const robots = document.createElement("meta");
+          robots.name = "robots";
+          robots.content = "noindex";
+          document.head.appendChild(robots);
+          return fail("This role could not be found. It may have been filled.");
+        }
         if (!res.ok) throw new Error("fail");
         const job = data.job;
 
@@ -172,7 +187,7 @@
         document.querySelector('meta[name="description"]').setAttribute("content", job.short_description || job.title);
         const link = document.createElement("link");
         link.rel = "canonical";
-        link.href = `/careers/${job.slug}`;
+        link.href = `https://www.techmunda.co.in/careers/${encodeURIComponent(job.slug)}`;
         document.head.appendChild(link);
 
         document.getElementById("crumbDept").textContent = job.department || "Role";
